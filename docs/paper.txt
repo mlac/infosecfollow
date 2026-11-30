@@ -1,377 +1,243 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Hackers breached the Air Force's Cloud One platform as New Balance Japan disclosed 3.74 million exposed customer records.
+Britain's Department for Work and Pensions pulls systems offline after a deliberate cyberattack, as breaches hit Jagex and easyDNS.
 
-*Edition:* Sunday, November 29, 2026, 7:36 PM EST
+*Edition:* Monday, November 30, 2026, 7:06 AM EST
 
-*Inside:* 8 security, 17 business and local, 4 sports, 3 reading.
+*Inside:* 7 security, 10 business and local, 3 reading.
 
-*1 big thing:* Air Force Breach Spared Critical Cloud Systems
+*1 big thing:* Jagex Resets Tokens After RuneScape Breach
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Trusted outsiders keep failing: obfuscator[.]tools backdoors uploaded PHP, New Balance Japan loses 3.74 million records, and Air Force Cloud One gets breached.
+*Trend:* Attackers keep chasing tokens: the MadApe kit hijacks Microsoft 365 without passwords, Jagex reset RuneScape authenticators, and easyDNS lost customer AWS keys.
 
-*Trend:* AI now sits on both sides of the budget, with Xalgorix re-exploiting its own pen-test findings and Matters.AI banking India's largest cybersecurity pre-Series A.
+*Trend:* Developer infrastructure keeps cracking: RubyGems patched critical registry code execution, and Erlang/OTP fixed CVE-2026-124286, a 9.1 flaw that fakes TLS authentication.
 
-*New:* Musk nears a record SpaceX and Tesla merger, OPEC+ punts its 2027 output targets, and Spain's Vox edges into government power.
+*Trend:* Commodity crimeware now ships with AI: Godfather Tech spoofs 182 banks and ranks infected phones by balance so renters hit rich victims first.
 
-*New:* Federal regulators seized United Fidelity Bank on Sunday, even as record online buying pushed Black Friday spending up nearly 6%.
+*New:* Britain's Department for Work and Pensions pulled systems offline Monday after confirming a deliberate cyberattack on the benefits agency.
 
-*New:* Water main breaks hit Bethel Park and South Park Township, rain and wind soak Pittsburgh overnight, and the Santa Trolley returns for December.
+*Trend:* Data center demand lands on local bills as Duquesne Light lifts supply rates Tuesday and Davidson Kempner surfaces behind the Springdale project.
 
 SECURITY | DATA BREACHES
-Air Force Breach Spared Critical Cloud Systems
+Jagex Resets Tokens After RuneScape Breach
 
-Hackers got into the United States Air Force's Cloud One computing platform without affecting critical parts, and the White House National Security Council is helping investigate.
+Jagex confirmed attackers accessed RuneScape and Old School RuneScape account information, reset authentication tokens, and told players to change their passwords.
 
-*Why it matters:* The intrusion extends a run of federal compromises at the FBI, CIA, and Treasury Department, deepening questions about government cloud defenses.
+*Why it matters:* Exposed email addresses, hashed passwords, and authenticator token data give attackers material for credential stuffing against players' other accounts.
 
-*The big picture:* The White House Homeland Security Council joined the National Security Council on the review. Cloud One hosts Air Force applications.
+*What to do:* Change the RuneScape password, re-enroll multi-factor authentication, and retire that password everywhere else it appears.
 
-Sources: SecurityWeek, BleepingComputer
+*Yes, but:* Jagex said initial investigations found no access to game information or payment details.
+
+Sources: Help Net Security, BleepingComputer
 
-SECURITY | VULNERABILITIES AND EXPLOITS
-Wireshark Patches 39 Flaws in 4.6.10
+SECURITY | CRITICAL INFRASTRUCTURE SECURIT
+UK Pensions Department Takes Systems Offline
 
-The SANS Internet Storm Center flagged Wireshark 4.6.10, which fixes 39 vulnerabilities and 14 bugs in the packet analyzer.
+The United Kingdom's Department for Work and Pensions confirmed a deliberate cyberattack and took its systems offline, SecurityWeek reported Monday.
 
-*Why it matters:* Wireshark sits on analyst workstations across most security teams, so 39 open flaws leave a large and trusted footprint exposed.
+*Why it matters:* The department pays state pensions and benefits to millions, so an outage stalls payments and puts citizen records at risk.
 
-*What to do:* Upgrade Wireshark to 4.6.10. Detection teams can also move to YARA-X 1.25.0, which follows the 1.24.0 release and its 8 improvements and 15 bugfixes.
+*The big picture:* Work and Pensions spends more money than any other United Kingdom government department.
 
-Sources: SANS Internet Storm Center
+*What to watch:* The department has not said which data attackers reached or when it will restore services.
+
+Sources: SecurityWeek
 
-SECURITY | DATA BREACHES
-New Balance Japan Discloses Third-Party Breach
+SECURITY | RANSOMWARE AND CYBERCRIME
+Godfather Tech Malware Impersonates 182 Banks
 
-New Balance Japan said a third-party data breach exposed 3.74 million customer records from its online store.
+CloudSEK detailed Godfather Tech, Android banking malware that impersonates 182 banks across 56 countries and territories plus 38 crypto and payment platforms.
 
-*Why it matters:* Supplier compromises hand attackers entire customer databases, leaving the retailer to notify millions of shoppers it never exposed directly.
+*Why it matters:* The malware uses AI to pick out the infected devices holding the most money, concentrating fraud on high-value accounts.
 
-*Yes, but:* The announcement does not name the breached third party or spell out which data fields the records hold.
+*Zoom in:* CloudSEK found the kit in an exposed folder of development files. It sells as a commercial remote-access offering.
 
-Sources: BleepingComputer
+Sources: The Hacker News
 
-SECURITY | VULNERABILITIES AND EXPLOITS
-Obfuscator Site Backdoors PHP Code Uploads
+SECURITY | RANSOMWARE AND CYBERCRIME
+MadApe Kit Hijacks Microsoft 365 Accounts
 
-The SANS Internet Storm Center reported that the free web tool obfuscator[.]tools plants a hidden backdoor in the PHP code users submit to it.
+Group-IB disclosed MadApe, a previously undocumented phishing kit that takes over Microsoft 365 accounts by abusing Device Code authentication and never requesting a password.
 
-*Why it matters:* Developers who reach for a web obfuscator to protect their code ship an attacker's remote access into production with it.
+*Why it matters:* Operators collect access and refresh tokens that open the victim's mailbox and files, so a password reset alone fails to evict them.
 
-*Zoom in:* Patrick Scholing of DNSBunker.org, a reader of the SANS Internet Storm Center, spotted the site and reported the behavior.
-
-*What to do:* Keep PHP obfuscation off third-party websites. Audit any code already passed through obfuscator[.]tools for injected backdoors.
-
-Sources: SANS Internet Storm Center
-
-SECURITY | AI SECURITY
-Xalgorix Makes AI Pen Testing Prove Itself
-
-Help Net Security detailed Xalgorix, an open-source AI penetration testing tool that makes a second agent re-exploit any bug its main agent reports.
-
-*Why it matters:* False positives sink AI security testing, and a verification step lets teams act on findings instead of triaging agent noise.
-
-*Zoom in:* When the second agent cannot prove or rule out a bug, Xalgorix keeps the finding and flags it for a person.
-
-*The big picture:* The same weekly roundup flagged an exploited Microsoft Entra Connect Health flaw and the compromise of GL.iNet's cloud service.
+*What to do:* Restrict device code authentication through access control policies and revoke refresh tokens on any account suspected of compromise.
 
 Sources: Help Net Security
 
-SECURITY | POLICY AND REGULATION
-Venues Worldwide Restrict Meta Smart Glasses
+SECURITY | SOFTWARE SUPPLY CHAIN SECURITY
+RubyGems Fixes Critical Registry Code Execution
 
-Wired published a guide to the global crackdown on Ray-Ban Meta smart glasses, with businesses and institutions from the United States to Australia restricting them.
+RubyGems.org fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into gem upload metadata.
 
-*Why it matters:* Camera-equipped eyewear walks into offices and facilities unchecked, so security teams face a recording device that visitor policies never anticipated.
+*Why it matters:* Maintainers chained the bug with memory corruption in Ruby's regexp compiler to reach remote code execution on the registry itself.
 
-*What to do:* Review visitor and badge-in rules for wearable cameras. Tell staff how to handle glasses in sensitive rooms.
+*The big picture:* RubyGems.org sits at the center of Ruby's software supply chain, so one server compromise could taint packages for every downstream project.
 
-Sources: Wired Security
+Sources: The Hacker News
 
-SECURITY | SECURITY INDUSTRY AND MARKETS
-Matters.AI Raises India's Largest Pre-Series A
+SECURITY | VULNERABILITIES AND EXPLOITS
+Erlang/OTP Patches Critical TLS Client Flaw
 
-Matters.AI landed what Dark Reading calls India's largest cybersecurity pre-Series A round, for a platform that traces sensitive data lineage and remediates threats automatically.
+Researchers disclosed CVE-2026-124286, rated 9.1, in the Erlang/Open Telecom Platform TLS client, which completes handshakes even when full server authentication fails.
 
-*Why it matters:* Investors are paying up for tools that police how AI systems touch sensitive enterprise data.
+*Why it matters:* An attacker can impersonate a legitimate HTTPS server and intercept traffic that Erlang applications treat as encrypted and verified.
 
-*Zoom in:* The platform consolidates four legacy security tools and uses context-aware AI to analyze user intent across enterprise environments.
+*What to do:* Upgrade Erlang/OTP to the fixed release and audit every TLS client configuration that relies on server authentication.
 
-*Yes, but:* The announcement withholds the size of the round.
-
-Sources: Dark Reading
+Sources: The Hacker News
 
-SECURITY | SECURITY INDUSTRY AND MARKETS
-SANS Opens 2026 Holiday Hack Challenge
+SECURITY | DATA BREACHES
+easyDNS Breach Exposes Customer AWS Keys
 
-SANS opened the 2026 Holiday Hack Challenge, themed The Pyramid on the Ice, and published the entry link Sunday.
+easyDNS, the Canadian domain name registrar, said attackers breached its Amazon Web Services account last week and stole some customers' personal information and AWS keys.
 
-*Why it matters:* The annual challenge gives practitioners hands-on exercises to sharpen offensive and forensic skills through the holiday season.
+*Why it matters:* Stolen cloud keys give attackers a path into customers' own Amazon environments, extending the damage well past the registrar.
 
-*When:* Open now, announced November 29, 2026.
+*What to do:* Rotate any AWS keys shared with easyDNS and review cloud account activity for unauthorized use.
 
-*Where:* Online, through the link in the SANS Internet Storm Center diary.
-
-Sources: SANS Internet Storm Center
+Sources: BleepingComputer
 
 BUSINESS AND POLITICS
-Spain's Vox Edges Toward Government Power
+Sanchez Quits as Spain Turns Right
 
-Spain's conservative People's Party won Sunday's election alongside the hard-right Vox, securing a parliamentary majority that ends Prime Minister Pedro Sanchez's eight years of Socialist rule.
+Pedro Sanchez quit as Socialist leader Monday after Spain's People's Party and the hard-right Vox secured a parliamentary majority, and the euro fell to a one-week low.
 
-*Why it matters:* A People's Party-Vox government would reshape migration, housing, and European Union policy in the eurozone's fourth-largest economy.
+*Why it matters:* Vox wins a chance to govern the European Union's fourth-largest economy, pushing Madrid right and pressuring the euro as Brussels negotiates its next long-term budget.
 
-*The big picture:* The Financial Times said the result will embolden nationalists and conservatives elsewhere in the European Union ahead of a run of national elections.
+*By the numbers:* Spanish banks, real estate investment trusts, developers, and companies tied to data centers led Monday's stock-market gains.
 
-*By the numbers:* Turnout was massive, The Economist reported, as Spain became the latest European country to swing right.
+*What to watch:* ING expects the incoming government to shift policy toward tax relief, employer incentives, and greater labor market flexibility.
 
-Sources: FT Home, WSJ World News, The Economist, FT World
+Sources: FT Home, WSJ World News, WSJ Markets
 
 BUSINESS AND POLITICS
-SpaceX and Tesla Near Record Merger
+Seoul Taps Pledged Fund to Steady Markets
 
-SpaceX and Tesla are closing in on a merger to consolidate Elon Musk's empire in what would rank as the biggest deal ever, the Wall Street Journal reported Sunday.
+South Korea asked financial institutions to hand over capital they pledged to a market stabilization fund created six years ago, and Korean stocks surged Monday.
 
-*Why it matters:* Tesla shareholders would absorb a private rocket company, and a transaction that size resets valuation and exposure benchmarks for every bank and fund holding the stock.
+*Why it matters:* The capital call signals that November's artificial-intelligence selloff still threatens Asian markets, and investors now watch Seoul for the size of any intervention.
 
-*What's next:* The Wall Street Journal said the deal could come before the end of the year.
+*The big picture:* United States indexes pointed higher Monday as a bruising November ended, with Nvidia's developer conference the week's focus.
 
-Sources: WSJ US Business
+Sources: WSJ Markets
 
 BUSINESS AND POLITICS
-OPEC+ Delays 2027 Output Decision
+Pakistan Sends First Troops to Saudi Arabia
 
-OPEC and its allies ended Sunday's meeting without disclosing 2027 production targets, extending their output review and warning of continued interruptions to global energy flows.
+Pakistan deployed its first troops to Saudi Arabia under the two countries' defense pact as Yemen's Houthi militants step up missile and drone attacks on the kingdom.
 
-*Why it matters:* Traders, refiners, and airlines enter 2027 with no supply baseline, leaving crude prices exposed to each new disruption in shipping.
+*Why it matters:* A nuclear-armed state now shares Gulf defense duties, raising the escalation risk behind every Houthi strike for oil supply and Red Sea shipping.
 
-*Between the lines:* The Wall Street Journal reported the war is testing the group's cohesion as members face diverging economic priorities and uneven production capacity.
+*Between the lines:* Houthi strikes have shaken Crown Prince Mohammed bin Salman's economic plans, the Financial Times reported Monday.
 
-Sources: WSJ World News
-
-BUSINESS AND POLITICS
-Brussels Weighs Rolling Over Covid Debt
-
-Brussels is weighing a rollover of debt raised for the European Union's Covid-19 recovery fund to secure a deal on the next long-term budget, the Financial Times reported Sunday.
-
-*Why it matters:* Delaying repayment would keep the bloc's joint borrowing outstanding longer, changing the outlook for European Union bond supply that banks and funds hold.
-
-Sources: FT World
-
-BUSINESS AND POLITICS
-Russian Strikes Halt Ukraine's Steel Output
-
-Russian bombing has halted production at Ukraine's steel plants for the first time in the country's post-Soviet history, the Financial Times reported Sunday, November 29.
-
-*Why it matters:* Ukraine loses one of its largest export earners, and the steel towns that depend on the mills now face mass job losses.
-
-*What they're saying:* The Financial Times reported fears that idled plants will leave "zombie cities" behind them.
-
-Sources: FT World
+Sources: FT Home
 
 PITTSBURGH BUSINESS
-Regulators Seize United Fidelity Bank
+Electric Supply Rates Rise Tuesday
 
-Federal regulators seized and shut down United Fidelity Bank on Sunday, November 29, saying it risked failing to meet depositors' demands, TribLive reported.
+Electric supply rates climb Tuesday, December 1, for some Pittsburgh-area customers, WPXI reported, carrying out the default service increase Duquesne Light tied to data center demand.
 
-*Why it matters:* Depositors and borrowers at branches in four states and the United States Virgin Islands now deal with a federally controlled bank.
+*Why it matters:* Households and small businesses on default service pay more for power as winter heating season starts.
 
-*The big picture:* The seizure marks the largest United States bank failure in more than two years.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Black Friday Spending Climbs Nearly 6%
-
-United States consumers spent a record amount online on Black Friday, lifting overall spending nearly 6%, WTAE and WPXI reported Sunday, November 29.
-
-*Why it matters:* Stores that depend on foot traffic lost ground, because fewer people shopped in person on the year's busiest brick-and-mortar day.
-
-*Zoom in:* Electronics and software drove much of the increase, with spending surging in mid-November, the same stretch "Grand Theft Auto VI" went on sale.
-
-Sources: WTAE, WPXI
-
-PITTSBURGH BUSINESS
-TribLive Editorial Asks Who Funds Data Centers
-
-TribLive's editorial board asked Sunday, November 29, who should cover the costs new data centers bring, noting that any other business start has to price out its expenses first.
-
-*Why it matters:* Electricity customers and host municipalities across Western Pennsylvania stand to absorb those costs if developers do not.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Fraud Losses Quintuple for Older Americans
-
-Americans 60 and older lost five times more to fraud in 2025 than in 2020, with investment scams driving the biggest losses, WTAE reported Sunday, November 29.
-
-*Why it matters:* Retirement accounts now sit at the center of the costliest schemes, putting older savers and the families who manage their money at risk.
-
-*By the numbers:* Reported losses by consumers 60 and older reached about $3 billion.
-
-*What to do:* FBI Pittsburgh asked families to talk with older relatives about scams over the holidays, in a TribLive op-ed by Richard Evanchec.
-
-Sources: WTAE, TribLive
-
-PITTSBURGH BUSINESS
-Greensburg Runs Shop Small Scavenger Hunt
-
-The City of Greensburg marked Small Business Saturday on November 28 with a Shop Small Saturday scavenger hunt that routed shoppers through downtown merchants, WPXI reported.
-
-*Why it matters:* Greensburg's independent retailers get a second shot at holiday traffic after Black Friday sends spending to chains and online sellers.
+*What to do:* Customers who have never compared supplier offers can shop competitive rates before the higher default price lands on December bills.
 
 Sources: WPXI
 
-AROUND TOWN
-Water Main Breaks Hit Bethel Park, South Park
+PITTSBURGH BUSINESS
+Davidson Kempner Backs Springdale Data Center
 
-A water main break cut service across Bethel Park on Sunday, November 29, while crews worked a second break affecting about 200 customers in South Park Township.
+PublicSource reported Monday, November 30, that Davidson Kempner, a New York investment firm with global reach, sits behind the proposed Springdale data center.
 
-*Why it matters:* Homes and businesses in both Allegheny County municipalities face low pressure or no water, and the Bethel Park repair could run all day Sunday.
+*Why it matters:* Springdale's neighbors are negotiating with a financial owner that may sell or lease the permitted site rather than run it.
 
-*Flashback:* The South Park break started early Saturday, November 28, on Church Street and flooded several homes before crews reached the line.
+*Between the lines:* Financial firms in the artificial-intelligence buildout range from quick site sales once permits clear to long-term leases with big-name tech tenants.
 
-Sources: WTAE, WPXI
+Sources: PublicSource
+
+PITTSBURGH BUSINESS
+Ten New Restaurants Open Around Pittsburgh
+
+NEXTpittsburgh counted 10 new restaurants Monday, November 30, including Greek seafood and custard-filled pastries Downtown, Hungarian paprikash in Carnegie, and an Oaxacan pop-up that finally has a kitchen.
+
+*Why it matters:* Diners get fresh options for the holidays, and three closings in the same roundup show how fast the region's restaurant market turns over.
+
+*Zoom in:* The crop also brings build-your-own malatang bowls, dessert-inspired lattes, a Mad Mex makeover, and a bakery betting on tiny cakes.
+
+Sources: NEXTpittsburgh
 
 AROUND TOWN
-Garfield Concept Home Tests Housing Fix
+Blawnox, Aleppo Hold 2027 Taxes Flat
 
-Pittsburgh Magazine reported Sunday, November 29, that "The Picket Fence," a two-unit townhouse at 237 North Aiken Avenue in Garfield, offers a template for filling vacant lots.
+Blawnox and Aleppo each plan 2027 budgets with no real estate tax increase, TribLive reported Monday, November 30, though Blawnox is putting paving and capital improvements on hold.
 
-*Why it matters:* Pittsburgh holds more than 20,000 vacant lots inside city limits, and the design shows how to put two households on each one.
-
-*Flashback:* The lot sat empty until 2024, when crews built the concept home on the site.
-
-Sources: Pittsburgh Magazine
-
-AROUND TOWN
-Lewis Attacks Pittsburgh's Fair Share Tax
-
-Andrew Lewis argued in TribLive Sunday, November 29, that Pittsburgh's proposed Fair Share Tax on investment income is a riskier gamble than Pennsylvania skill games.
-
-*Why it matters:* Lewis said city businesses and residents will leave, and that Pittsburgh cannot tax its way out of a spending problem.
+*Why it matters:* Property owners in both municipalities avoid higher bills, and Blawnox residents wait longer for street work.
 
 Sources: TribLive
 
 AROUND TOWN
-Franklin Regional Opens Healthcare Career Academy
+Hempfield Pursues Its Own Mailing Address
 
-Franklin Regional School District launched its Advanced Healthcare Career Academy with the Northern Westmoreland Career and Technology Center and Allegheny Health Network, TribLive reported Sunday, November 29.
+Hempfield is working with the United States Postal Service to establish a mail address identity for the township, TribLive reported Monday, November 30.
 
-*Why it matters:* Franklin Regional students can train for health care jobs before graduation, tied directly to a hospital system that hires in Westmoreland County.
+*Why it matters:* Hempfield residents and businesses could list their own township on mail instead of a neighboring community's name.
 
 Sources: TribLive
 
 AROUND TOWN
-Pantry Collects Goods for Arnold Family
+Pitt Volleyball Earns No. 1 NCAA Seed
 
-Speedy Family Blessing Box and Pantry is gathering donated items for a family of 12 whose Arnold home a fire destroyed Friday morning, November 27, KDKA reported.
+The Pitt women's volleyball team drew a No. 1 seed at the NCAA tournament bracket reveal Sunday, November 29, after a record fifth straight ACC championship.
 
-*Why it matters:* Twelve people need clothing and household basics as temperatures drop, and the Westmoreland County nonprofit is the collection point.
+*Why it matters:* Pittsburgh carries a top seed for a fourth consecutive year, keeping the program among the national title favorites.
 
-*Zoom in:* Every member of the family escaped the house safely, WTAE reported, and community organizations stepped in to help.
-
-Sources: KDKA, WTAE
-
-AROUND TOWN
-Heavy Rain Hits Pittsburgh Overnight Sunday
-
-Steady rain and gusty winds move into the Pittsburgh region Sunday evening, November 29, and the showers exit early Monday as temperatures tumble, WTAE and WPXI forecast.
-
-*Why it matters:* Monday morning commuters face wet roads and a sharp drop into colder air across Western Pennsylvania.
-
-*By the numbers:* Sunday opened near freezing with frost across much of the area before highs reached the mid-50s, WPXI reported.
-
-Sources: WTAE, WPXI, KDKA
+Sources: WPXI, TribLive
 
 EVENTS
-Santa Trolley Returns for December Weekends
+Minion House Returns for Holiday Season
 
-The Pennsylvania Trolley Museum will put Santa Claus aboard its streetcars for its annual Santa Trolley event, WPXI reported Sunday, November 29.
+Minion House Pittsburgh, the yard display built around Minion inflatables, has reopened for the holiday season with more inflatables than ever, WTAE reported Sunday, November 29.
 
-*Why it matters:* Families get several December dates to choose from, each pairing a vintage streetcar ride with a visit from Santa.
+*Why it matters:* The display gives families another free-standing holiday stop to walk past around Pittsburgh this December.
 
-*When:* Six weekend dates in December leading up to Christmas.
+*When:* Open now and running through the holiday season.
 
-*Where:* Pennsylvania Trolley Museum in Washington, Pennsylvania.
-
-Sources: WPXI
+Sources: WTAE
 
 PITTSBURGH
 Weather
 
-Tonight: Light Rain, low 44F.
+Today: Slight Chance Light Rain then Mostly Cloudy, high 47F.
 
-Monday: Light Rain then Mostly Cloudy, high 47F.
+Tonight: Mostly Cloudy, low 30F.
 
-Monday Night: Mostly Cloudy, low 30F.
+Tuesday: Partly Sunny, high 44F.
 
 SPORTS
 Scoreboard
 
 *Steelers (7-4):* Next: Texans @ Steelers, Sun Dec 6, 8:20 PM.
 
-*Penguins (9-15):* Sat Nov 28: Maple Leafs 2 - Penguins 3 - Final (OT). Next: Blue Jackets @ Penguins, Mon Nov 30, 7:00 PM.
+*Penguins (9-15):* Next: Blue Jackets @ Penguins, Mon Nov 30, 7:00 PM.
 
-AROUND THE TEAMS
-Heyward's Podcast Revisits Steelers-Ravens Lore
+READING | STRATECHERY
+Agentic Commerce and Cart Construction
 
-Not Just Football with Cam Heyward posted clips Saturday, November 28, retelling how Joey Porter Sr. wanted to fight all 53 Baltimore Ravens players and debating Ryan Clark's hardest hit.
-
-*Why it matters:* Heyward, still a Steelers captain, is feeding the Baltimore rivalry's history to fans as Pittsburgh plays out its December schedule.
-
-Sources: Not Just Football with Cam Heyward
-
-TEAM USA
-Shiffrin Takes Third in Killington Slalom
-
-Mikaela Shiffrin finished third in her first slalom of the season at Killington on Sunday, November 29, after losing time on the bottom half of her second run.
-
-*Why it matters:* Shiffrin leaves her home-crowd weekend in Vermont without a win, after placing second in Saturday's giant slalom on the same slope.
-
-*Zoom in:* Camille Rast of Switzerland, an Olympic silver medalist, won the race for her fifth World Cup victory.
-
-Sources: ESPN Olympics
-
-TEAM USA
-ESPN Says USWNT's Hard Work Starts Now
-
-ESPN argued Saturday, November 28, that qualifying was the easy part for Emma Hayes' United States women's national team after its 8-0 win over El Salvador sealed a 2027 World Cup place.
-
-*Why it matters:* Hayes has roughly seven months to turn a dominant qualifying side into a title contender for next summer's tournament in Brazil.
-
-Sources: ESPN Soccer
-
-TEAM USA
-Pochettino Links Draw USMNT Players to United
-
-ESPN assessed Sunday, November 29, which United States men's national team players could help Mauricio Pochettino at Manchester United, which sits 19th in the Premier League after a home thrashing by Brentford.
-
-*Why it matters:* A January move to a relegation fight would put USMNT starters on the worst defensive team in Europe's top five leagues.
-
-*By the numbers:* Manchester United has conceded 40 goals in 18 matches across all competitions, more than any other club in Europe's big five leagues.
-
-*What they're saying:* Pochettino warned the club it is not too big to go down, saying "you cannot win only with the badge and with the history."
-
-Sources: ESPN Soccer
+Ben Thompson argues agentic commerce turns on an assistant that solves problems and builds carts, and calls that opportunity Meta's to take.
 
 READING | ED ZITRON
 Defective Accelerationism
 
-Zitron cuts a planned week off to attack the accelerationist case driving the artificial-intelligence boom, calling the movement behind it defective.
-
-READING | STRATECHERY
-The Individual Exception
-
-Ben Thompson argues Jensen Huang won an exception from managerial oversight, and that artificial intelligence will produce more leaders like him.
+Zitron breaks a planned week off to attack the accelerationist case for pushing artificial-intelligence products out faster.
 
 READING | CAL NEWPORT
 The Anthropic IPO Concerns Me
 
-Newport argues that Anthropic's record-setting initial public offering entrenches company beliefs about artificial intelligence he has long criticized.
+Newport argues Anthropic's record initial public offering deepens the commercial pressure behind the artificial-intelligence claims he has long criticized.
