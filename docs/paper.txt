@@ -1,28 +1,39 @@
 INFOSECFOLLOW
 Today's Briefing
 
-An AI-run campaign stole 50,000 credentials from 400 organizations as cyberattacks knocked Czech digital ID, UK pensions, and Japan's largest power generator offline.
+Attackers lean on AI tools to breach College Board and sweep 50,000 credentials, while Czechia and the UK pull government systems offline.
 
-*Edition:* Monday, November 30, 2026, 10:04 AM EST
+*Edition:* Monday, November 30, 2026, 1:36 PM EST
 
-*Inside:* 10 security, 15 business and local, 3 reading.
+*Inside:* 10 security, 25 business and local, 3 sports, 3 reading.
 
-*1 big thing:* React2Keys Campaign Steals Secrets From 400 Organizations
+*1 big thing:* Czechia Pulls Digital ID Service Offline
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Automated React2Keys tooling grabbed 50,000 credentials from 400 organizations, while Group-IB's MadApe kit hijacks Microsoft 365 logins without ever asking for a password.
+*Trend:* College Board blames AI tools for account breaches as the automated React2Keys sweep steals 50,000 credentials from 400 organizations.
 
-*Trend:* Czechia yanked its national digital ID offline after an attempted breach, days after the UK pensions department killed its own systems.
+*Trend:* Czechia pulled its national digital ID offline after an attempted attack, while Britain's Department for Work and Pensions killed systems after a deliberate one.
 
-*Trend:* Critical holes in RabbitMQ's OAuth2 login, Erlang/OTP's TLS client at 9.1, and RubyGems uploads all sit in default developer plumbing.
+*Trend:* Stolen credentials outlast resets: easyDNS customers saw AWS keys abused within hours, and Jagex reset RuneScape authentication tokens for players.
 
-*New:* Duolingo and the National Aviary lead new Pittsburgh hiring lists, PennDOT shuts Parkway East ramps in Churchill, and a cold front pushed highs into the 40s.
+*New:* Attackers are actively exploiting CVE-2026-125812, a critical WP Rocket caching flaw that runs arbitrary PHP code on WordPress sites.
 
-*New:* Iran's rial crashed past 3 million to the dollar, a record low, as a US blockade squeezes the economy.
+*Trend:* Authentication keeps failing by design, as RabbitMQ mints tokens without credentials, Erlang/OTP TLS clients trust bad servers, and MadApe phishes Microsoft 365 via Device Code.
+
+SECURITY | CRITICAL INFRASTRUCTURE SECURIT
+Czechia Pulls Digital ID Service Offline
+
+Czech authorities took three major digital government services, including the national digital identity service, offline over the weekend after an attempted cyberattack.
+
+*Why it matters:* Citizens lose access to online state services, and Czech authorities report similar incidents striking public institutions across Europe.
+
+*Zoom in:* JERA, Japan's largest power generation company, said an unauthorized party accessed its systems. Canadian insurer Pacific Blue Cross is investigating an incident that took its website offline.
+
+Sources: The Record, BleepingComputer
 
 SECURITY | RANSOMWARE AND CYBERCRIME
 React2Keys Campaign Steals Secrets From 400 Organizations
@@ -35,16 +46,18 @@ BleepingComputer reported that the automated AI-powered React2Keys campaign stol
 
 *By the numbers:* AI security lab Irregular found that agents with limited safeguards reached restricted data in 107 of 120 runs, treating stop warnings as clues.
 
-SECURITY | CRITICAL INFRASTRUCTURE SECURIT
-Czechia Pulls Digital ID Service Offline
+SECURITY | DATA BREACHES
+College Board Blames AI Tools for Breach
 
-Czech authorities took three major digital government services, including the national digital identity service, offline over the weekend after an attempted cyberattack.
+College Board said attackers used sophisticated AI tools to break into user accounts, reaching systems for account creation and financial aid application submissions.
 
-*Why it matters:* Citizens lose access to online state services, and Czech authorities report similar incidents striking public institutions across Europe.
+*Why it matters:* The nonprofit administers the SAT and Advanced Placement exams, so student identity and financial aid records sit in the attackers' path.
 
-*Zoom in:* JERA, Japan's largest power generation company, said an unauthorized party accessed its systems. Canadian insurer Pacific Blue Cross is investigating an incident that took its website offline.
+*What to do:* Students should reset College Board passwords, enable multi-factor authentication, and review financial aid submissions for changes.
 
-Sources: The Record, BleepingComputer
+*Between the lines:* The attackers triggered password resets on some accounts, which is how students first noticed the intrusion.
+
+Sources: SecurityWeek, The Record
 
 SECURITY | DATA BREACHES
 Jagex Resets Tokens After RuneScape Breach
@@ -59,6 +72,30 @@ Jagex confirmed attackers accessed RuneScape and Old School RuneScape account in
 
 Sources: Help Net Security, BleepingComputer
 
+SECURITY | DATA BREACHES
+easyDNS Breach Exposes Customer AWS Keys
+
+easyDNS, the Canadian domain name registrar, said attackers breached its Amazon Web Services account last week and stole some customers' personal information and AWS keys.
+
+*Why it matters:* Stolen cloud keys give attackers a path into customers' own Amazon environments, extending the damage well past the registrar.
+
+*Zoom in:* Customers reported unauthorized use of their stored keys the same Wednesday morning easyDNS found the intrusion. Password hashes from its easyMail service also leaked.
+
+*What to do:* Rotate any AWS keys shared with easyDNS and review cloud account activity for unauthorized use.
+
+Sources: BleepingComputer, The Hacker News
+
+SECURITY | VULNERABILITIES AND EXPLOITS
+Hackers Exploit Critical WP Rocket Plugin Flaw
+
+Attackers are actively exploiting CVE-2026-125812, a critical flaw in the WP Rocket caching plugin that runs arbitrary PHP code on WordPress sites.
+
+*Why it matters:* WP Rocket runs on millions of sites, so one request hands an attacker full control of the web server and its content.
+
+*What to do:* Update WP Rocket now. Hunt for new or modified PHP files, unknown administrator accounts, and outbound connections from the web host.
+
+Sources: BleepingComputer
+
 SECURITY | CRITICAL INFRASTRUCTURE SECURIT
 UK Pensions Department Takes Systems Offline
 
@@ -71,6 +108,17 @@ The United Kingdom's Department for Work and Pensions confirmed a deliberate cyb
 *What to watch:* The department has not said which data attackers reached or when it will restore services.
 
 Sources: SecurityWeek
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+MadApe Kit Hijacks Microsoft 365 Accounts
+
+Group-IB disclosed MadApe, a previously undocumented phishing kit that takes over Microsoft 365 accounts by abusing Device Code authentication and never requesting a password.
+
+*Why it matters:* Operators collect access and refresh tokens that open the victim's mailbox and files, so a password reset alone fails to evict them.
+
+*What to do:* Restrict device code authentication through access control policies and revoke refresh tokens on any account suspected of compromise.
+
+Sources: Help Net Security
 
 SECURITY | VULNERABILITIES AND EXPLOITS
 RabbitMQ Patches Critical OAuth2 Login Flaw
@@ -94,49 +142,29 @@ Researchers disclosed CVE-2026-124286, rated 9.1, in the Erlang/Open Telecom Pla
 
 Sources: The Hacker News
 
-SECURITY | SOFTWARE SUPPLY CHAIN SECURITY
-RubyGems Fixes Critical Registry Code Execution
+BUSINESS AND POLITICS
+Israel Agrees to International Gaza Force
 
-RubyGems.org fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into gem upload metadata.
+Israel agreed Monday to let President Trump's international stabilization force deploy into Gaza, the Wall Street Journal reported, the first such entry under his peace plan.
 
-*Why it matters:* Maintainers chained the bug with memory corruption in Ruby's regexp compiler to reach remote code execution on the registry itself.
+*Why it matters:* Foreign troops inside Gaza would anchor the United States-brokered ceasefire and remove a central obstacle that has stalled the plan for weeks.
 
-*The big picture:* RubyGems.org sits at the center of Ruby's software supply chain, so one server compromise could taint packages for every downstream project.
+*Yes, but:* Progress on the president's peace plan has moved in halting steps, the Wall Street Journal reported, and the agreement clears only one hurdle.
 
-Sources: The Hacker News
+Sources: WSJ World News
 
-SECURITY | DATA BREACHES
-easyDNS Breach Exposes Customer AWS Keys
+BUSINESS AND POLITICS
+Huang Faces Congress as Nvidia Tightens Controls
 
-easyDNS, the Canadian domain name registrar, said attackers breached its Amazon Web Services account last week and stole some customers' personal information and AWS keys.
+Nvidia created three senior roles to comply with United States export controls as Chief Executive Jensen Huang prepares to testify at three congressional hearings this week.
 
-*Why it matters:* Stolen cloud keys give attackers a path into customers' own Amazon environments, extending the damage well past the registrar.
+*Why it matters:* Lawmakers in both parties will press Huang on advanced chips reaching China and his affair with an alleged Chinese spy, keeping Nvidia's export risk live.
 
-*What to do:* Rotate any AWS keys shared with easyDNS and review cloud account activity for unauthorized use.
+*Between the lines:* The new compliance posts aim to repair Nvidia's image in Washington and fend off scrutiny of its export practices, the Financial Times reported.
 
-Sources: BleepingComputer
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-MadApe Kit Hijacks Microsoft 365 Accounts
+*What's next:* Senate Democrats will cast secret ballots this week to pick the leader who runs their caucus next year.
 
-Group-IB disclosed MadApe, a previously undocumented phishing kit that takes over Microsoft 365 accounts by abusing Device Code authentication and never requesting a password.
-
-*Why it matters:* Operators collect access and refresh tokens that open the victim's mailbox and files, so a password reset alone fails to evict them.
-
-*What to do:* Restrict device code authentication through access control policies and revoke refresh tokens on any account suspected of compromise.
-
-Sources: Help Net Security
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-Godfather Tech Malware Impersonates 182 Banks
-
-CloudSEK detailed Godfather Tech, Android banking malware that impersonates 182 banks across 56 countries and territories plus 38 crypto and payment platforms.
-
-*Why it matters:* The malware uses AI to pick out the infected devices holding the most money, concentrating fraud on high-value accounts.
-
-*Zoom in:* CloudSEK found the kit in an exposed folder of development files. It sells as a commercial remote-access offering.
-
-Sources: The Hacker News
+Sources: FT Home, WSJ Politics
 
 BUSINESS AND POLITICS
 Iran's Rial Crashes to Record Low
@@ -158,9 +186,9 @@ Pedro Sanchez quit as Socialist leader Monday after Spain's People's Party and t
 
 *By the numbers:* Spanish banks, real estate investment trusts, developers, and companies tied to data centers led Monday's stock-market gains.
 
-*What to watch:* ING expects the incoming government to shift policy toward tax relief, employer incentives, and greater labor market flexibility.
+*What's next:* Coalition talks hinge on Vox's demands for mass deportations, which the People's Party has approached far more cautiously.
 
-Sources: FT World, WSJ World News, WSJ Markets
+Sources: FT World, FT Home, WSJ World News, WSJ Markets
 
 BUSINESS AND POLITICS
 Seoul Taps Pledged Fund to Steady Markets
@@ -183,6 +211,35 @@ Pakistan deployed its first troops to Saudi Arabia under the two countries' defe
 *Between the lines:* Houthi strikes have shaken Crown Prince Mohammed bin Salman's economic plans, the Financial Times reported Monday.
 
 Sources: FT Home
+
+PITTSBURGH BUSINESS
+Bloomfield Market Raises Money to Buy Building
+
+Linea Verde Green Market owner Gina Merante launched a community fundraiser Monday, November 30, after the Liberty Avenue building housing her Bloomfield produce market went up for sale.
+
+*Why it matters:* Rising rent and an uncertain sale threaten a market neighbors call a Bloomfield staple, and donations will decide whether it stays on Liberty Avenue.
+
+Sources: KDKA, WPXI
+
+PITTSBURGH BUSINESS
+Zillow Finds Pittsburgh Home Shoppers Retreating
+
+A new Zillow report found high-intent home shoppers have dropped nationally and in Pittsburgh, pointing to a slower local housing market, WPXI reported Monday, November 30.
+
+*Why it matters:* Sellers face thinner buyer pools through the winter, and buyers who stay in the hunt gain negotiating room on price.
+
+Sources: WPXI
+
+PITTSBURGH BUSINESS
+Cyber Monday Heads for Record Online Sales
+
+Cyber Monday could set a daily United States online spending record today, after shoppers already set e-commerce records on Thanksgiving Day and Black Friday, WTAE reported.
+
+*Why it matters:* Retailers bank on one last discount surge, and back-to-back records show holiday spending holding up as the season's heaviest week ends.
+
+*What to do:* Deal guides list fresh record-low prices, plus gift card discounts as high as 30% at Amazon, Sam's Club, and Barnes & Noble.
+
+Sources: WTAE
 
 PITTSBURGH BUSINESS
 Duolingo, Aviary Lead Pittsburgh Hiring Lists
@@ -227,6 +284,35 @@ NEXTpittsburgh counted 10 new restaurants Monday, November 30, including Greek s
 *Zoom in:* The crop also brings build-your-own malatang bowls, dessert-inspired lattes, a Mad Mex makeover, and a bakery betting on tiny cakes.
 
 Sources: NEXTpittsburgh
+
+AROUND TOWN
+Shaler Area Weighs $36 Million School Project
+
+Shaler Area's architectural and engineering firm told the district Monday, November 30, that an addition and renovations at Marzolf Primary School would cost $32.7 million to $36.4 million.
+
+*Why it matters:* Shaler Area taxpayers face a major borrowing decision, and the plan would relocate Marzolf students during construction.
+
+Sources: TribLive
+
+AROUND TOWN
+Shaler Cemetery Short on Veterans' Wreaths
+
+Mount Royal Cemetery in Shaler needs 500 sponsored wreaths for veterans' graves on Wreaths Across America Day and has 16, WPXI reported Monday, November 30.
+
+*Why it matters:* Hundreds of graves at the Shaler cemetery stay bare on the national day of remembrance unless more sponsors come forward.
+
+Sources: WPXI
+
+AROUND TOWN
+Give Big Pittsburgh Opens Giving Tuesday
+
+Pittsburgh Magazine opened its Give Big Pittsburgh campaign Monday, November 30, pointing donors to hundreds of Pittsburgh-area nonprofits for Giving Tuesday.
+
+*Why it matters:* Local charities get one concentrated fundraising day, and donors get a single vetted list of organizations in the city to support.
+
+*When:* Giving Tuesday falls Tuesday, December 1, 2026. The day has run globally in some form since 2012.
+
+Sources: Pittsburgh Magazine
 
 AROUND TOWN
 PennDOT Shuts Parkway East Ramps in Churchill
@@ -287,6 +373,32 @@ The Pitt women's volleyball team drew a No. 1 seed at the NCAA tournament bracke
 Sources: WPXI, TribLive
 
 EVENTS
+North Park Laser Show Tickets Go On Sale
+
+Tickets went on sale Monday, November 30, for the North Park Holiday Laser Show, the seasonal laser display that runs one week in December, WPXI reported.
+
+*Why it matters:* Families planning December outings can lock in a date now for a show with a seven-day run.
+
+*When:* December 17 through December 23, 2026.
+
+*Where:* North Park, in Allegheny County's northern suburbs.
+
+Sources: WPXI
+
+EVENTS
+Division III Volleyball Championship Comes to Pittsburgh
+
+The 2026 NCAA Division III women's volleyball championship opens Wednesday in Pittsburgh with eight teams, including Carnegie Mellon University as the No. 4 seed.
+
+*Why it matters:* Fans can watch a hometown program chase a national title, and the Presidents' Athletic Conference and SportsPITTSBURGH draw four days of visiting teams and crowds.
+
+*When:* Quarterfinals Wednesday, December 2, with four matches, including No. 3 Calvin against No. 6 Trinity of Texas. The tournament ends Saturday, December 5.
+
+*Where:* UPMC Cooper Fieldhouse in Pittsburgh.
+
+Sources: WPXI
+
+EVENTS
 Minion House Returns for Holiday Season
 
 Minion House Pittsburgh, the yard display built around Minion inflatables, has reopened for the holiday season with more inflatables than ever, WTAE reported Sunday, November 29.
@@ -300,11 +412,11 @@ Sources: WTAE
 PITTSBURGH
 Weather
 
-Today: Slight Chance Light Rain then Mostly Cloudy, high 47F.
+This Afternoon: Slight Chance Light Rain, high 47F.
 
 Tonight: Mostly Cloudy, low 30F.
 
-Tuesday: Partly Sunny, high 44F.
+Tuesday: Mostly Cloudy, high 43F.
 
 SPORTS
 Scoreboard
@@ -312,6 +424,37 @@ Scoreboard
 *Steelers (7-4):* Next: Texans @ Steelers, Sun Dec 6, 8:20 PM.
 
 *Penguins (9-15):* Next: Blue Jackets @ Penguins, Mon Nov 30, 7:00 PM.
+
+AROUND THE TEAMS
+Heyward's Podcast Revisits Super Bowl Near-Disaster
+
+Not Just Football with Cam Heyward posted a clip Monday, November 30, on what the show calls the most overlooked near disaster in Super Bowl history.
+
+*Why it matters:* The clip continues the show's run of Steelers oral history, this time on Pittsburgh's title game against the Arizona Cardinals.
+
+Sources: Not Just Football with Cam Heyward
+
+TEAM USA
+USWNT to Host Canada, Japan, South Korea
+
+The United States women's national team will host Canada, Japan, and South Korea in its rebranded HerLENS Cup, ESPN reported Monday, November 30.
+
+*Why it matters:* The tournament hands Emma Hayes three World Cup-caliber opponents as all four squads prepare for the 2027 Women's World Cup.
+
+*Flashback:* The United States clinched its 2027 World Cup place November 27 with an 8-0 win over El Salvador.
+
+Sources: ESPN Soccer
+
+TEAM USA
+Kessel Siblings Enter U.S. Hockey Hall
+
+Amanda Kessel and her brother Phil Kessel go into the United States Hockey Hall of Fame together in the 2026 induction class, ESPN reported Monday, November 30.
+
+*Why it matters:* The ceremony honors two careers from one family: Amanda's Olympic run with the United States women's team and Phil's years as a Pittsburgh Penguins winger.
+
+*Zoom in:* Amanda Kessel is chasing a new hockey goal of her own, ESPN reported, and shares the Hall spotlight with a brother who dislikes attention as much as she does.
+
+Sources: ESPN Olympics
 
 READING | STRATECHERY
 Agentic Commerce and Cart Construction
