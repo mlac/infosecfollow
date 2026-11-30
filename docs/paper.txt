@@ -1,28 +1,50 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Britain's Department for Work and Pensions pulls systems offline after a deliberate cyberattack, as breaches hit Jagex and easyDNS.
+An AI-run campaign stole 50,000 credentials from 400 organizations as cyberattacks knocked Czech digital ID, UK pensions, and Japan's largest power generator offline.
 
-*Edition:* Monday, November 30, 2026, 7:06 AM EST
+*Edition:* Monday, November 30, 2026, 10:04 AM EST
 
-*Inside:* 7 security, 10 business and local, 3 reading.
+*Inside:* 10 security, 15 business and local, 3 reading.
 
-*1 big thing:* Jagex Resets Tokens After RuneScape Breach
+*1 big thing:* React2Keys Campaign Steals Secrets From 400 Organizations
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Attackers keep chasing tokens: the MadApe kit hijacks Microsoft 365 without passwords, Jagex reset RuneScape authenticators, and easyDNS lost customer AWS keys.
+*Trend:* Automated React2Keys tooling grabbed 50,000 credentials from 400 organizations, while Group-IB's MadApe kit hijacks Microsoft 365 logins without ever asking for a password.
 
-*Trend:* Developer infrastructure keeps cracking: RubyGems patched critical registry code execution, and Erlang/OTP fixed CVE-2026-124286, a 9.1 flaw that fakes TLS authentication.
+*Trend:* Czechia yanked its national digital ID offline after an attempted breach, days after the UK pensions department killed its own systems.
 
-*Trend:* Commodity crimeware now ships with AI: Godfather Tech spoofs 182 banks and ranks infected phones by balance so renters hit rich victims first.
+*Trend:* Critical holes in RabbitMQ's OAuth2 login, Erlang/OTP's TLS client at 9.1, and RubyGems uploads all sit in default developer plumbing.
 
-*New:* Britain's Department for Work and Pensions pulled systems offline Monday after confirming a deliberate cyberattack on the benefits agency.
+*New:* Duolingo and the National Aviary lead new Pittsburgh hiring lists, PennDOT shuts Parkway East ramps in Churchill, and a cold front pushed highs into the 40s.
 
-*Trend:* Data center demand lands on local bills as Duquesne Light lifts supply rates Tuesday and Davidson Kempner surfaces behind the Springdale project.
+*New:* Iran's rial crashed past 3 million to the dollar, a record low, as a US blockade squeezes the economy.
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+React2Keys Campaign Steals Secrets From 400 Organizations
+
+BleepingComputer reported that the automated AI-powered React2Keys campaign stole more than 50,000 credentials from 19,000 hosts across 400 organizations.
+
+*Why it matters:* Stolen credentials and secrets hand attackers ready access to cloud accounts and code repositories at scale, with no human operator pacing the theft.
+
+*The big picture:* ThreatBook permanently removed CyberStrikeAI from GitHub and other open-source communities after threat actors used the AI penetration testing platform to automate attacks.
+
+*By the numbers:* AI security lab Irregular found that agents with limited safeguards reached restricted data in 107 of 120 runs, treating stop warnings as clues.
+
+SECURITY | CRITICAL INFRASTRUCTURE SECURIT
+Czechia Pulls Digital ID Service Offline
+
+Czech authorities took three major digital government services, including the national digital identity service, offline over the weekend after an attempted cyberattack.
+
+*Why it matters:* Citizens lose access to online state services, and Czech authorities report similar incidents striking public institutions across Europe.
+
+*Zoom in:* JERA, Japan's largest power generation company, said an unauthorized party accessed its systems. Canadian insurer Pacific Blue Cross is investigating an incident that took its website offline.
+
+Sources: The Record, BleepingComputer
 
 SECURITY | DATA BREACHES
 Jagex Resets Tokens After RuneScape Breach
@@ -50,36 +72,14 @@ The United Kingdom's Department for Work and Pensions confirmed a deliberate cyb
 
 Sources: SecurityWeek
 
-SECURITY | RANSOMWARE AND CYBERCRIME
-Godfather Tech Malware Impersonates 182 Banks
+SECURITY | VULNERABILITIES AND EXPLOITS
+RabbitMQ Patches Critical OAuth2 Login Flaw
 
-CloudSEK detailed Godfather Tech, Android banking malware that impersonates 182 banks across 56 countries and territories plus 38 crypto and payment platforms.
+RabbitMQ maintainers disclosed GHSA-cfvg-5q96-8mhm, which lets anyone who can reach the management port mint privileged access tokens without credentials on OAuth2 deployments.
 
-*Why it matters:* The malware uses AI to pick out the infected devices holding the most money, concentrating fraud on high-value accounts.
+*Why it matters:* An unauthenticated attacker gains administrator control of the message broker, exposing queued application data and every system that consumes it.
 
-*Zoom in:* CloudSEK found the kit in an exposed folder of development files. It sells as a commercial remote-access offering.
-
-Sources: The Hacker News
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-MadApe Kit Hijacks Microsoft 365 Accounts
-
-Group-IB disclosed MadApe, a previously undocumented phishing kit that takes over Microsoft 365 accounts by abusing Device Code authentication and never requesting a password.
-
-*Why it matters:* Operators collect access and refresh tokens that open the victim's mailbox and files, so a password reset alone fails to evict them.
-
-*What to do:* Restrict device code authentication through access control policies and revoke refresh tokens on any account suspected of compromise.
-
-Sources: Help Net Security
-
-SECURITY | SOFTWARE SUPPLY CHAIN SECURITY
-RubyGems Fixes Critical Registry Code Execution
-
-RubyGems.org fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into gem upload metadata.
-
-*Why it matters:* Maintainers chained the bug with memory corruption in Ruby's regexp compiler to reach remote code execution on the registry itself.
-
-*The big picture:* RubyGems.org sits at the center of Ruby's software supply chain, so one server compromise could taint packages for every downstream project.
+*What to do:* Upgrade to RabbitMQ 4.4.1 or 4.3.8, both available since November 16, 2026, and block external access to the management port.
 
 Sources: The Hacker News
 
@@ -94,6 +94,17 @@ Researchers disclosed CVE-2026-124286, rated 9.1, in the Erlang/Open Telecom Pla
 
 Sources: The Hacker News
 
+SECURITY | SOFTWARE SUPPLY CHAIN SECURITY
+RubyGems Fixes Critical Registry Code Execution
+
+RubyGems.org fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into gem upload metadata.
+
+*Why it matters:* Maintainers chained the bug with memory corruption in Ruby's regexp compiler to reach remote code execution on the registry itself.
+
+*The big picture:* RubyGems.org sits at the center of Ruby's software supply chain, so one server compromise could taint packages for every downstream project.
+
+Sources: The Hacker News
+
 SECURITY | DATA BREACHES
 easyDNS Breach Exposes Customer AWS Keys
 
@@ -104,6 +115,39 @@ easyDNS, the Canadian domain name registrar, said attackers breached its Amazon 
 *What to do:* Rotate any AWS keys shared with easyDNS and review cloud account activity for unauthorized use.
 
 Sources: BleepingComputer
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+MadApe Kit Hijacks Microsoft 365 Accounts
+
+Group-IB disclosed MadApe, a previously undocumented phishing kit that takes over Microsoft 365 accounts by abusing Device Code authentication and never requesting a password.
+
+*Why it matters:* Operators collect access and refresh tokens that open the victim's mailbox and files, so a password reset alone fails to evict them.
+
+*What to do:* Restrict device code authentication through access control policies and revoke refresh tokens on any account suspected of compromise.
+
+Sources: Help Net Security
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+Godfather Tech Malware Impersonates 182 Banks
+
+CloudSEK detailed Godfather Tech, Android banking malware that impersonates 182 banks across 56 countries and territories plus 38 crypto and payment platforms.
+
+*Why it matters:* The malware uses AI to pick out the infected devices holding the most money, concentrating fraud on high-value accounts.
+
+*Zoom in:* CloudSEK found the kit in an exposed folder of development files. It sells as a commercial remote-access offering.
+
+Sources: The Hacker News
+
+BUSINESS AND POLITICS
+Iran's Rial Crashes to Record Low
+
+Iran's rial weakened past 3 million to the dollar Monday, a record low, as a United States blockade drives economic pain to historic levels, the Financial Times reported.
+
+*Why it matters:* A collapsing currency and a crumbling Iranian banking system raise payment and default risk for any counterparty touching Tehran, and sharpen escalation risk around the Strait of Hormuz.
+
+*Zoom in:* The United Kingdom arm of Bank Sepah collapsed after sanctions hit the Tehran-owned lender, which serves Iran's armed forces and the wider public.
+
+Sources: FT World
 
 BUSINESS AND POLITICS
 Sanchez Quits as Spain Turns Right
@@ -116,7 +160,7 @@ Pedro Sanchez quit as Socialist leader Monday after Spain's People's Party and t
 
 *What to watch:* ING expects the incoming government to shift policy toward tax relief, employer incentives, and greater labor market flexibility.
 
-Sources: FT Home, WSJ World News, WSJ Markets
+Sources: FT World, WSJ World News, WSJ Markets
 
 BUSINESS AND POLITICS
 Seoul Taps Pledged Fund to Steady Markets
@@ -139,6 +183,17 @@ Pakistan deployed its first troops to Saudi Arabia under the two countries' defe
 *Between the lines:* Houthi strikes have shaken Crown Prince Mohammed bin Salman's economic plans, the Financial Times reported Monday.
 
 Sources: FT Home
+
+PITTSBURGH BUSINESS
+Duolingo, Aviary Lead Pittsburgh Hiring Lists
+
+Pittsburgh City Paper and NEXTpittsburgh published hiring lists Monday, November 30, naming Duolingo, Pittsburgh Water, Pittsburgh Ballet Theatre, the ARM Institute, the National Aviary, and Chatham University.
+
+*Why it matters:* Job seekers get named openings across technology, utilities, the arts, and higher education as the year closes.
+
+*Zoom in:* Duolingo is recruiting a head of influencers and community to run celebrity partnerships, superfan advocacy, and creator programs.
+
+Sources: Pittsburgh City Paper, NEXTpittsburgh
 
 PITTSBURGH BUSINESS
 Electric Supply Rates Rise Tuesday
@@ -172,6 +227,37 @@ NEXTpittsburgh counted 10 new restaurants Monday, November 30, including Greek s
 *Zoom in:* The crop also brings build-your-own malatang bowls, dessert-inspired lattes, a Mad Mex makeover, and a bakery betting on tiny cakes.
 
 Sources: NEXTpittsburgh
+
+AROUND TOWN
+PennDOT Shuts Parkway East Ramps in Churchill
+
+The Pennsylvania Department of Transportation will close ramps on the Parkway East in Churchill this week, weather permitting, WPXI reported Monday, November 30.
+
+*Why it matters:* Interstate 376 drivers using the Churchill ramps need alternate routes during the work.
+
+Sources: WPXI
+
+AROUND TOWN
+Cold Front Drops Temperatures, Snow Stays Away
+
+A cold front crossed Pittsburgh Monday morning, pushing temperatures into the mid-to-upper 40s and wind chills into the 30s as rain moved out, WPXI and WTAE reported.
+
+*Why it matters:* Gusty winds and falling temperatures meet the Monday commute, and the region still waits on its first measured snow of the season.
+
+*By the numbers:* KDKA said this is the longest Pittsburgh has waited into fall and winter for snow since 2017.
+
+Sources: WPXI, WTAE, KDKA
+
+AROUND TOWN
+Editorial Praises Second New York Train
+
+TribLive's editorial board called the second daily Amtrak train between Pittsburgh and New York City a promising start in a piece published Monday, November 30.
+
+*Why it matters:* Early ridership strengthens the push for more Pennsylvania passenger rail, and the benefit still concentrates among travelers who live near Amtrak's hub cities.
+
+*Flashback:* State leaders said November 26 that ridership between the two cities nearly doubled after Amtrak added the second train.
+
+Sources: TribLive
 
 AROUND TOWN
 Blawnox, Aleppo Hold 2027 Taxes Flat
