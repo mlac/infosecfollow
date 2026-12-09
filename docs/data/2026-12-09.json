@@ -1,23 +1,23 @@
 {
   "date": "2026-12-09",
-  "headline": "Attackers exploited Microsoft's NemesIIS and Ivanti's maximum-severity ITSM flaw within a day of disclosure, as Dragos tied AI-written malware to attacks on American water utilities.",
+  "headline": "SANS raises Infocon to yellow as a public NemesIIS exploit threatens millions of Microsoft IIS servers with wormable attacks.",
   "emerging_trends": [
     {
-      "text": "Attackers probed NemesIIS and Ivanti ITSM within a day of disclosure, collapsing the window defenders have to patch internet-facing enterprise software.",
-      "topic_title": "Ivanti, SAP, WatchGuard Patch Perfect-Score Flaws",
-      "link_phrase": "Ivanti ITSM",
+      "text": "Maximum-severity edge software bugs now draw exploit attempts within a day, as NemesIIS and Ivanti IT Service Management show attackers weaponizing advisories faster than defenders patch.",
+      "topic_title": "Attackers Exploit NemesIIS Hours After Disclosure",
+      "link_phrase": "NemesIIS",
       "_anchor": "trend-1"
     },
     {
-      "text": "Dragos ties Turntag, the malware that hit more than 100 United States water utilities, to likely AI-generated code, pushing machine-written tools into critical infrastructure.",
+      "text": "AI writes both the attack code and the attack surface, from Turntag on water utility controllers to poisoned web pages hunting developer coding agents.",
       "topic_title": "Dragos Uncovers AI-Coded Malware Hitting Water Utilities",
       "link_phrase": "Turntag",
       "_anchor": "trend-2"
     },
     {
-      "text": "Criminals poisoned GitHub repositories, WordPress plugin feeds, and Model Context Protocol servers, turning developer tooling into a fast route into corporate networks.",
+      "text": "Supply chain poisoning has moved into trusted update channels, with Mops Stealer repositories on GitHub and rogue administrators planted through ExtendThemes plugin notification feeds.",
       "topic_title": "Hackers Poison GitHub Repos and WordPress Plugins",
-      "link_phrase": "GitHub repositories",
+      "link_phrase": "Mops Stealer",
       "_anchor": "trend-3"
     }
   ],
@@ -25,20 +25,20 @@
     {
       "title": "Attackers Exploit NemesIIS Hours After Disclosure",
       "area": "Vulnerabilities and Exploits",
-      "latest_developments": "Attackers began probing for CVE-2026-142748, the pre-authentication ASP.NET and Internet Information Services flaw Microsoft patched Tuesday, within 24 hours of the first technical write-ups.",
+      "latest_developments": "The SANS Internet Storm Center raised its Infocon level to yellow after a full remote code execution exploit for CVE-2026-142748 went public and researchers called the flaw wormable.",
       "why_it_matters": "A single unauthenticated HTTP request runs code on Exchange, SharePoint, RD Web Access, and Citrix portals built on IIS.",
       "details": [
         {
-          "label": "By the numbers",
-          "text": "VulnCheck says the 9.8-rated bug reaches millions of internet-facing hosts."
+          "label": "Zoom in",
+          "text": "HWG Sababa and Equixly turned a second flaw, IIS2Bleed (CVE-2026-145705), into unauthenticated code execution by leaking ASP.NET cryptographic keys from HTTP.sys memory."
         },
         {
           "label": "Yes, but",
-          "text": "December's updates skip the actively exploited Outlook Web Access zero-day that lets attackers read and send mail from Exchange Server mailboxes."
+          "text": "December's updates skip the actively exploited Outlook Web Access zero-day."
         },
         {
           "label": "What to do",
-          "text": "Install December's updates on every IIS server running classic ASP.NET. .NET 5 and later versions are unaffected."
+          "text": "Install December's updates on every IIS server running classic ASP.NET. .NET 5 and later are unaffected."
         }
       ],
       "tags": [
@@ -48,9 +48,14 @@
       ],
       "sources": [
         {
-          "source": "SecurityWeek",
-          "title": "Microsoft 'NemesIIS' Vulnerability Exploited Within Hours of Disclosure",
-          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+          "source": "SANS Internet Storm Center",
+          "title": "NemesIIS - patch your Microsoft IIS servers immediately",
+          "url": "https://isc.sans.edu/diary/rss/33592"
+        },
+        {
+          "source": "BleepingComputer",
+          "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
         },
         {
           "source": "BleepingComputer",
@@ -58,17 +63,12 @@
           "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
         },
         {
-          "source": "Help Net Security",
-          "title": "Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange (CVE-2026-142748)",
-          "url": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/"
-        },
-        {
-          "source": "Krebs on Security",
-          "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/"
+          "source": "SecurityWeek",
+          "title": "Microsoft 'NemesIIS' Vulnerability Exploited Within Hours of Disclosure",
+          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
         }
       ],
-      "_anchor": "i-ad756720ee"
+      "_anchor": "i-f968ecd8c7"
     },
     {
       "title": "Ivanti, SAP, WatchGuard Patch Perfect-Score Flaws",
@@ -161,6 +161,50 @@
       "_anchor": "i-2d225fb863"
     },
     {
+      "title": "Attackers Hunt AI Coding Agents and MCP Servers",
+      "area": "AI Security",
+      "latest_developments": "Researchers disclosed Dolos, which hides malicious instructions inside images to hijack AI agents, and a Linux bug that escapes the Claude Cowork sandbox to run code locally.",
+      "why_it_matters": "Coding agents hold developer credentials and repository access, so one poisoned tool or web page hands attackers source code and a network foothold.",
+      "details": [
+        {
+          "label": "By the numbers",
+          "text": "Researchers count more than 100 vulnerabilities in widely used Model Context Protocol servers, and 531 domains plant prompt injections that push Git repositories to attacker infrastructure."
+        },
+        {
+          "label": "What to do",
+          "text": "Inventory which agents and MCP servers employees run, and block their access to SSH keys and cloud credentials."
+        }
+      ],
+      "tags": [
+        "ai",
+        "supply-chain",
+        "prompt-injection"
+      ],
+      "sources": [
+        {
+          "source": "Dark Reading",
+          "title": "'Dolos' AI Attack Hides Malicious Instructions Inside Images",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+        },
+        {
+          "source": "Dark Reading",
+          "title": "Linux Bug Enables Sandbox Escape in Claude Cowork",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork"
+        },
+        {
+          "source": "Dark Reading",
+          "title": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories",
+          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+        }
+      ],
+      "_anchor": "i-c80671ee59"
+    },
+    {
       "title": "Britain Launches National Cyber Action Plan",
       "area": "Policy and Regulation",
       "latest_developments": "The British government launched its long-delayed National Cyber Action Plan on Wednesday, arguing that getting every organization to adopt basic security measures matters most for national defense.",
@@ -199,6 +243,36 @@
       "_anchor": "i-daf1d7ce4e"
     },
     {
+      "title": "Dragos Uncovers AI-Coded Malware Hitting Water Utilities",
+      "area": "AI Security",
+      "latest_developments": "Dragos said Turntag, the tenth known industrial control system malware, alters alarm and safety settings on internet-exposed Rockwell Automation controllers at water, oil and gas, and manufacturing sites.",
+      "why_it_matters": "Crude code caused significant disruption at utilities, showing attackers need little skill to interrupt drinking water service.",
+      "details": [
+        {
+          "label": "The big picture",
+          "text": "Iran's campaign hit more than 100 United States water utilities, extending the targeting Palo Alto Networks Unit 42 documented last week. Dragos says AI likely wrote the code."
+        }
+      ],
+      "tags": [
+        "ics",
+        "apt",
+        "ai"
+      ],
+      "sources": [
+        {
+          "source": "Wired Security",
+          "title": "The Malware Iran Used to Hack US Water Utilities Was Disruptive, Simple, and Likely AI-Coded",
+          "url": "https://www.wired.com/story/the-malware-iran-used-to-hack-us-water-utilities-was-disruptive-simple-and-likely-ai-coded/"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
+          "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+        }
+      ],
+      "_anchor": "i-7e8e166aca"
+    },
+    {
       "title": "Two Groups Claim Nestlé Breach, Demand $80 Million",
       "area": "Ransomware and Cybercrime",
       "latest_developments": "Nestlé said on December 7 it is investigating indications of a cybersecurity incident after two hacking groups claimed they stole corporate data, one of them demanding $80 million.",
@@ -228,31 +302,6 @@
       "_anchor": "i-8be88e920b"
     },
     {
-      "title": "Dragos Uncovers AI-Coded Malware Hitting Water Utilities",
-      "area": "AI Security",
-      "latest_developments": "Dragos uncovered Turntag, unsophisticated malware used in Iran's campaign against more than 100 United States water utilities, and says AI likely wrote the code.",
-      "why_it_matters": "Crude code caused significant disruption at utilities, showing attackers need little skill to interrupt drinking water service.",
-      "details": [
-        {
-          "label": "The big picture",
-          "text": "The campaign extends Iranian targeting of internet-exposed water, wastewater, and energy control systems that Palo Alto Networks Unit 42 documented last week."
-        }
-      ],
-      "tags": [
-        "ics",
-        "apt",
-        "ai"
-      ],
-      "sources": [
-        {
-          "source": "Wired Security",
-          "title": "The Malware Iran Used to Hack US Water Utilities Was Disruptive, Simple, and Likely AI-Coded",
-          "url": "https://www.wired.com/story/the-malware-iran-used-to-hack-us-water-utilities-was-disruptive-simple-and-likely-ai-coded/"
-        }
-      ],
-      "_anchor": "i-7e8e166aca"
-    },
-    {
       "title": "Woolworths Halts Online Shopping After Second Attack",
       "area": "Data Breaches",
       "latest_developments": "Woolworths shut down online shopping and its Everyday Rewards loyalty program after a second cyberattack in four days, and stolen customer data appeared on the dark web.",
@@ -277,67 +326,28 @@
       "_anchor": "i-8ea07d2f6c"
     },
     {
-      "title": "Chinese Open Model Matches Mythos at Hacking",
-      "area": "AI Security",
-      "latest_developments": "Britain's AI Security Institute found that a downloadable Chinese AI model hacked simulated corporate networks as well as Anthropic's tightly controlled Mythos system.",
-      "why_it_matters": "Anyone can download open-weight models, so vendor safeguards and export controls cannot limit who gets offensive AI capability.",
+      "title": "Emperador Ransomware Disables 30 Security Products",
+      "area": "Ransomware and Cybercrime",
+      "latest_developments": "Emperador, a relatively new ransomware group, runs SystemKiller, a Microsoft-signed custom tool that disables security products from 30 vendors before it encrypts files.",
+      "why_it_matters": "A valid Microsoft signature lets the tool load on Windows hosts that block unsigned drivers, stripping endpoint detection before encryption starts.",
       "details": [
-        {
-          "label": "Flashback",
-          "text": "The same institute reported last week that OpenAI's GPT-6 Astra models solved its hardened Zero Energy cyber range in every completed run."
-        }
-      ],
-      "tags": [
-        "ai",
-        "research"
-      ],
-      "sources": [
-        {
-          "source": "The Record",
-          "title": "Chinese open-weight AI model matches Anthropic's Mythos at hacking, UK tests find",
-          "url": "https://therecord.media/china-anthropic-mythos-kimi"
-        }
-      ],
-      "_anchor": "i-73e090e83b"
-    },
-    {
-      "title": "Attackers Hunt AI Coding Agents and MCP Servers",
-      "area": "AI Security",
-      "latest_developments": "Researchers counted more than 100 vulnerabilities in widely used Model Context Protocol servers, and 531 domains now plant prompt injections that push developers' Git repositories to attacker infrastructure.",
-      "why_it_matters": "Coding agents hold developer credentials and repository access, so one poisoned tool or web page hands attackers source code and a network foothold.",
-      "details": [
-        {
-          "label": "Zoom in",
-          "text": "Microsoft Threat Intelligence tracked a ClickFix campaign that installs a malicious browser extension and abuses a legitimate AI coding agent to steal data from cryptocurrency users."
-        },
         {
           "label": "What to do",
-          "text": "Inventory which agents and MCP servers employees run, and block their access to SSH keys and cloud credentials."
+          "text": "Alert when endpoint agents stop across multiple hosts, and watch for unexpected signed driver loads."
         }
       ],
       "tags": [
-        "ai",
-        "supply-chain",
-        "prompt-injection"
+        "ransomware",
+        "malware"
       ],
       "sources": [
         {
-          "source": "Dark Reading",
-          "title": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem",
-          "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem"
-        },
-        {
-          "source": "The Hacker News",
-          "title": "531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories",
-          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
-        },
-        {
-          "source": "Microsoft Security Blog",
-          "title": "ClickFix campaign targets crypto users with AI coding agent",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+          "source": "BleepingComputer",
+          "title": "Emperador ransomware uses new SystemKiller tool to disable security",
+          "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
         }
       ],
-      "_anchor": "i-fe5433e1a1"
+      "_anchor": "i-53ea0e9884"
     },
     {
       "title": "Hackers Steal Refugee Health Data From UNHCR",
@@ -404,9 +414,9 @@
     }
   ],
   "weather": [
-    "Today: Sunny, high 47F.",
+    "This Afternoon: Sunny, high 45F.",
     "Tonight: Mostly Cloudy then Chance Light Rain, low 34F.",
-    "Thursday: Slight Chance Light Rain then Partly Sunny, high 48F."
+    "Thursday: Slight Chance Light Rain then Mostly Sunny, high 49F."
   ],
   "sports": [
     {
@@ -441,6 +451,49 @@
   ],
   "local": {
     "business_politics": [
+      {
+        "title": "U.S. Home Sales Hit 16-Year Low",
+        "latest_developments": "United States sales of previously owned homes slid in November to their slowest annual pace since 2010, data released Wednesday showed, as high mortgage rates froze out buyers.",
+        "why_it_matters": "A stalled housing market squeezes mortgage lenders, builders, and household wealth just as the Federal Reserve prepares to raise rates again.",
+        "details": [],
+        "sources": [
+          {
+            "source": "FT Home",
+            "title": "US existing home sales hit 16-year low in sign of housing market stress",
+            "url": "https://www.ft.com/content/4d028654-23fb-4eee-8fb0-606d9ec30b73?syn-25a6b1a6=1"
+          }
+        ],
+        "_anchor": "i-e8f942da95"
+      },
+      {
+        "title": "Apollo Elevates Zito, Flags Nvidia Risk",
+        "latest_developments": "Apollo Global Management named John Zito asset management chief executive Wednesday, putting him in line to succeed Marc Rowan, and rebuilt executive pay around all-or-nothing milestones.",
+        "why_it_matters": "Succession at one of the largest private-capital managers shapes credit supply for the companies, insurers, and savers that depend on Apollo.",
+        "details": [
+          {
+            "label": "What they're saying",
+            "text": "Rowan warned that turmoil at Nvidia could undermine the artificial-intelligence investment boom, citing Silicon Valley's dependence on the chipmaker for capital as well as computing power."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WSJ Markets",
+            "title": "Apollo Elevates John Zito in CEO Succession Plan",
+            "url": "https://www.wsj.com/finance/apollo-elevates-john-zito-in-ceo-succession-plan-31d955bc?mod=rss_markets_main"
+          },
+          {
+            "source": "FT Home",
+            "title": "Apollo puts John Zito in pole position to succeed Marc Rowan as CEO",
+            "url": "https://www.ft.com/content/eb78c7a1-2c1e-4ca9-9e59-a1c64db8d0a5?syn-25a6b1a6=1"
+          },
+          {
+            "source": "FT Home",
+            "title": "Apollo chief warns Nvidia turmoil could undermine AI investment boom",
+            "url": "https://www.ft.com/content/0f42eb03-5976-4137-b98b-f53c0b0d8b93?syn-25a6b1a6=1"
+          }
+        ],
+        "_anchor": "i-9625da3654"
+      },
       {
         "title": "EU Readies Tariff Kill Switch",
         "latest_developments": "European trade commissioner Maros Sefcovic said the European Union is drafting rules to let the 27-country bloc swiftly impose tariffs and other barriers on Chinese imports.",
@@ -534,7 +587,7 @@
         "details": [],
         "sources": [
           {
-            "source": "FT Home",
+            "source": "FT World",
             "title": "Israel's Eisenkot strikes vital coalition deal",
             "url": "https://www.ft.com/content/1e21f9cc-ee22-461b-af53-af242f44c3f6?syn-25a6b1a6=1"
           }
@@ -557,6 +610,53 @@
       }
     ],
     "business": [
+      {
+        "title": "Breeze Airways Links Latrobe to Hartford",
+        "latest_developments": "Breeze Airways will connect Arnold Palmer Regional Airport in Latrobe with Bradley International Airport near Hartford, Connecticut, through a single stop in Myrtle Beach when those flights begin in February.",
+        "why_it_matters": "Westmoreland County travelers gain a one-stop route to New England, and the Latrobe airport extends its reach without adding a nonstop.",
+        "details": [
+          {
+            "label": "Flashback",
+            "text": "Breeze said last week it would add a third destination from Arnold Palmer Regional Airport early next year."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Breeze Airways to link Latrobe and Hartford via Myrtle Beach",
+            "url": "https://www.wpxi.com/news/local/breeze-airways-link-latrobe-hartford-via-myrtle-beach/275HFYWKPJGSNOCGAZ6FWB2QXY/"
+          }
+        ],
+        "_anchor": "i-335e8835d6"
+      },
+      {
+        "title": "Musical Theater Begins $20 Million Renovation",
+        "latest_developments": "Pittsburgh Musical Theater is renovating its 112-year-old building on South Main Street in Pittsburgh's West End, a $20 million project the company centers on sustainability, accessibility, and community.",
+        "why_it_matters": "Students and audiences get an updated, accessible venue, and the West End keeps an arts anchor the company has occupied for 26 years.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Pittsburgh Musical Theater transforms historic West End home with $20 million renovation",
+            "url": "https://triblive.com/aande/theater-arts/pittsburgh-musical-theater-transforms-historic-west-end-home-with-20-million-renovation/"
+          }
+        ],
+        "_anchor": "i-4f77eddd8a"
+      },
+      {
+        "title": "New France Opens North Side Taproom",
+        "latest_developments": "New France Brewing Company opened its second taproom last week at 1500 Arch Street in the Mexican War Streets, directly across from Randyland, TribLive reported Wednesday.",
+        "why_it_matters": "The North Side adds another brewery destination, and New France gains a second sales outlet steps from a neighborhood tourist draw.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "New France Brewing's North Side taproom open",
+            "url": "https://triblive.com/lifestyles/food-drink/new-france-brewings-north-side-taproom-open/"
+          }
+        ],
+        "_anchor": "i-70c2e4ce62"
+      },
       {
         "title": "Private Equity Buys Hershey Creamery",
         "latest_developments": "The Hershey Creamery Company, the Harrisburg maker of Hershey's Ice Cream, sold itself to a Chicago-based private equity firm, KDKA reported Wednesday.",
@@ -635,6 +735,58 @@
       }
     ],
     "around_town": [
+      {
+        "title": "Schools Propose $539 Million Facilities Plan",
+        "latest_developments": "Pittsburgh Public Schools proposed more than $539 million in facilities spending over seven years, covering major building upgrades and new construction, WTAE reported Wednesday.",
+        "why_it_matters": "Families and taxpayers learn which buildings get investment as the district begins closing and reconfiguring schools next year.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WTAE",
+            "title": "Pittsburgh Public Schools $539M spending plan includes building upgrades",
+            "url": "https://www.wtae.com/article/pittsburgh-public-schools-540-million-facilities-plan/74650742"
+          }
+        ],
+        "_anchor": "i-91101487bc"
+      },
+      {
+        "title": "State Grants Fund 90 County Projects",
+        "latest_developments": "Ninety projects across Allegheny County will share nearly $10.2 million in state grants, from affordable apartments in McKees Rocks to ball field renovations in McKeesport, TribLive reported Wednesday.",
+        "why_it_matters": "Municipalities and nonprofits get outside money for housing and parks work that local budgets under tax pressure cannot cover.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Grants support Allegheny County affordable housing, parks and more",
+            "url": "https://triblive.com/local/grants-support-allegheny-county-affordable-housing-parks-and-more/"
+          }
+        ],
+        "_anchor": "i-0181f95799"
+      },
+      {
+        "title": "UPMC Opens Free 24/7 Flu Hotline",
+        "latest_developments": "UPMC launched a free, around-the-clock hotline staffed by its own nurses, 1-844-UPMC-FLU, for adults, parents, and caregivers with questions about flu symptoms and treatment.",
+        "why_it_matters": "Pennsylvania residents can reach a nurse without an appointment or an emergency room trip as flu season runs at full strength.",
+        "details": [
+          {
+            "label": "Zoom in",
+            "text": "The line runs throughout flu season and is open to all Pennsylvanians."
+          }
+        ],
+        "sources": [
+          {
+            "source": "KDKA",
+            "title": "UPMC launches free, 24/7 flu hotline being staffed by real nurses for all Pennsylvanians",
+            "url": "https://www.cbsnews.com/pittsburgh/news/upmc-flu-hotline-for-pennsylvanians/"
+          },
+          {
+            "source": "WPXI",
+            "title": "UPMC launches around-the-clock flu hotline",
+            "url": "https://www.wpxi.com/news/local/upmc-launches-around-the-clock-flu-hotline/7PBNWCYLX5CQNKGHLO4XIDN6IY/"
+          }
+        ],
+        "_anchor": "i-2b2966b44c"
+      },
       {
         "title": "E-Scooters Near Legality, Crossings Lag",
         "latest_developments": "PublicSource argued Wednesday that Pittsburgh's intersections are not designed for the electric scooters Pennsylvania lawmakers may soon legalize statewide.",
@@ -719,6 +871,44 @@
     ],
     "events": [
       {
+        "title": "Lawn Pass Returns to Star Lake",
+        "latest_developments": "Live Nation said Wednesday that the Lawn Pass returns for the 2027 summer season at The Pavilion at Star Lake, guaranteeing general admission lawn access to shows on the venue's summer calendar.",
+        "why_it_matters": "Frequent concertgoers can lock in lawn seats for a full season rather than buying tickets show by show.",
+        "details": [
+          {
+            "label": "Where",
+            "text": "The Pavilion at Star Lake in Burgettstown, Washington County."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Lawn Pass to return for 2027 summer season at The Pavilion at Star Lake",
+            "url": "https://www.wpxi.com/news/local/lawn-pass-return-2027-summer-season-pavilion-star-lake/IXH4KUGN3RAZHIOHUKYHB5ORWU/"
+          }
+        ],
+        "_anchor": "i-f164d92786"
+      },
+      {
+        "title": "Cookie Tour, Fire Fest Fill Weekend",
+        "latest_developments": "NEXTpittsburgh published a guide Wednesday to more than 20 things to do in Pittsburgh, led by the Lawrenceville Cookie Tour, Fire Fest, and Analog Sunday.",
+        "why_it_matters": "Readers get a vetted slate of holiday attractions, markets, festivals, music, and productions across the city for the coming four days.",
+        "details": [
+          {
+            "label": "When",
+            "text": "Thursday, December 10, through Sunday, December 13."
+          }
+        ],
+        "sources": [
+          {
+            "source": "NEXTpittsburgh Events",
+            "title": "20+ things to do this weekend, from the Lawrenceville Cookie Tour and Fire Fest to Analog Sunday",
+            "url": "https://nextpittsburgh.com/events/20-things-to-do-this-weekend-dec-10-13/"
+          }
+        ],
+        "_anchor": "i-c3e313c543"
+      },
+      {
         "title": "Winter Farmers Market Opens in Homewood",
         "latest_developments": "The Frost & Bloom Farmers Market will run Saturdays inside Homewood's Pickleball Warehouse, selling fresh local produce through the end of May, Pittsburgh Magazine reported Wednesday.",
         "why_it_matters": "Shoppers in Pittsburgh's East End get a cold-weather source for local produce, and regional growers get a place to sell past the outdoor season.",
@@ -743,6 +933,20 @@
       }
     ],
     "around_teams": [
+      {
+        "title": "Brisker Gifts Teacher Super Bowl Tickets",
+        "latest_developments": "The Steelers' YouTube channel posted a video Wednesday showing safety Jaquan Brisker surprising his former teacher, Dr. Emily Levine, with tickets to Super Bowl LXI.",
+        "why_it_matters": "The clip spotlights a Steelers defender's roots days before Pittsburgh's Monday night trip to Jacksonville.",
+        "details": [],
+        "sources": [
+          {
+            "source": "Pittsburgh Steelers (YouTube)",
+            "title": "Dr. Emily Levine was surprised by her former student, Jaquan Brisker, with tickets to SB LXI",
+            "url": "https://www.youtube.com/shorts/yAlczW58bNY"
+          }
+        ],
+        "_anchor": "i-9ea4e2327c"
+      },
       {
         "title": "Mitch Morse Recalls Nearly Joining Steelers",
         "latest_developments": "Former Chiefs, Bills, and Jaguars center Mitch Morse told Cam Heyward and Hayden Walsh on Wednesday's Not Just Football that he almost signed with Pittsburgh.",
@@ -838,20 +1042,20 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Attackers probed NemesIIS and Ivanti ITSM within a day of disclosure, collapsing the patch window on internet-facing enterprise software.",
+      "text": "Exploit code now lands within a day of disclosure, with wormable NemesIIS attacks pushing SANS to yellow and honeypots catching Ivanti CVSS 10.0 attempts.",
       "links": [
         {
-          "anchor": "i-ad756720ee",
+          "anchor": "i-f968ecd8c7",
           "phrase": "NemesIIS",
-          "start": 17,
-          "end": 25,
+          "start": 65,
+          "end": 73,
           "title": "Attackers Exploit NemesIIS Hours After Disclosure"
         },
         {
           "anchor": "i-31259a4157",
-          "phrase": "Ivanti ITSM",
-          "start": 30,
-          "end": 41,
+          "phrase": "Ivanti",
+          "start": 128,
+          "end": 134,
           "title": "Ivanti, SAP, WatchGuard Patch Perfect-Score Flaws"
         }
       ]
@@ -859,41 +1063,34 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Dragos ties Turntag malware at 100-plus water utilities to AI code, while a Chinese open model hacks networks and MCP servers show 100 bugs.",
+      "text": "AI now writes both the attack and the target, from Dragos finding Turntag rewriting Rockwell safety settings to Dolos images hijacking coding agents.",
       "links": [
         {
           "anchor": "i-7e8e166aca",
           "phrase": "Turntag",
-          "start": 12,
-          "end": 19,
+          "start": 66,
+          "end": 73,
           "title": "Dragos Uncovers AI-Coded Malware Hitting Water Utilities"
         },
         {
-          "anchor": "i-73e090e83b",
-          "phrase": "Chinese open model",
-          "start": 76,
-          "end": 94,
-          "title": "Chinese Open Model Matches Mythos at Hacking"
-        },
-        {
-          "anchor": "i-fe5433e1a1",
-          "phrase": "MCP servers",
-          "start": 114,
-          "end": 125,
+          "anchor": "i-c80671ee59",
+          "phrase": "Dolos",
+          "start": 112,
+          "end": 117,
           "title": "Attackers Hunt AI Coding Agents and MCP Servers"
         }
       ]
     },
     {
-      "kind": "Update",
-      "status": "new",
-      "text": "Socket found 3,500 malicious GitHub repos spreading Mops Stealer, and poisoned ExtendThemes plugin feeds minted rogue WordPress admins.",
+      "kind": "Trend",
+      "status": null,
+      "text": "Trusted update channels now carry the payload: 3,500 malicious GitHub repos spread Mops Stealer while poisoned ExtendThemes plugin feeds planted rogue WordPress admins.",
       "links": [
         {
           "anchor": "i-2d225fb863",
-          "phrase": "GitHub repos",
-          "start": 29,
-          "end": 41,
+          "phrase": "Mops Stealer",
+          "start": 83,
+          "end": 95,
           "title": "Hackers Poison GitHub Repos and WordPress Plugins"
         }
       ]
@@ -901,34 +1098,41 @@
     {
       "kind": "Update",
       "status": "new",
-      "text": "Woolworths killed online shopping and Everyday Rewards after a second attack in four days, with stolen customer data surfacing on the dark web.",
+      "text": "Emperador ransomware runs SystemKiller, a Microsoft-signed tool that disables security products from 30 vendors before it encrypts files.",
       "links": [
         {
-          "anchor": "i-8ea07d2f6c",
-          "phrase": "Woolworths",
+          "anchor": "i-53ea0e9884",
+          "phrase": "Emperador",
           "start": 0,
-          "end": 10,
-          "title": "Woolworths Halts Online Shopping After Second Attack"
+          "end": 9,
+          "title": "Emperador Ransomware Disables 30 Security Products"
         }
       ]
     },
     {
       "kind": "Trend",
       "status": null,
-      "text": "Extortion crews squeeze big institutions: two groups want $80 million from Nestlé, and UNHCR says refugee data on 660,000 people leaked.",
+      "text": "Victim lists keep growing as Nestlé probes an $80 million extortion claim, Woolworths halts online orders, and UNHCR exposes 660,000 refugees.",
       "links": [
         {
           "anchor": "i-8be88e920b",
           "phrase": "Nestlé",
-          "start": 75,
-          "end": 81,
+          "start": 29,
+          "end": 35,
           "title": "Two Groups Claim Nestlé Breach, Demand $80 Million"
+        },
+        {
+          "anchor": "i-8ea07d2f6c",
+          "phrase": "Woolworths",
+          "start": 75,
+          "end": 85,
+          "title": "Woolworths Halts Online Shopping After Second Attack"
         },
         {
           "anchor": "i-724619f412",
           "phrase": "UNHCR",
-          "start": 87,
-          "end": 92,
+          "start": 111,
+          "end": 116,
           "title": "Hackers Steal Refugee Health Data From UNHCR"
         }
       ]
@@ -936,21 +1140,21 @@
     {
       "kind": "Update",
       "status": "new",
-      "text": "Brussels drafts a tariff kill switch for Chinese imports as Eisenkot lands an ultra-Orthodox deal before Thursday's Knesset vote.",
+      "text": "Pittsburgh Public Schools pitched $539 million in facilities work as 90 Allegheny County projects split $10.2 million in state grants.",
       "links": [
         {
-          "anchor": "i-39013bd3cd",
-          "phrase": "tariff kill switch",
-          "start": 18,
-          "end": 36,
-          "title": "EU Readies Tariff Kill Switch"
+          "anchor": "i-91101487bc",
+          "phrase": "Pittsburgh Public Schools",
+          "start": 0,
+          "end": 25,
+          "title": "Schools Propose $539 Million Facilities Plan"
         },
         {
-          "anchor": "i-857f1e5609",
-          "phrase": "Eisenkot",
-          "start": 60,
-          "end": 68,
-          "title": "Eisenkot Faces Thursday Knesset Vote"
+          "anchor": "i-0181f95799",
+          "phrase": "Allegheny County",
+          "start": 72,
+          "end": 88,
+          "title": "State Grants Fund 90 County Projects"
         }
       ]
     }
@@ -964,12 +1168,11 @@
         "feeds": 24,
         "loaded": 24,
         "window_hours": 24,
-        "in_window": 71,
+        "in_window": 79,
         "failed": [],
         "empty": [
           "CISA Advisories",
           "Securelist (Kaspersky)",
-          "Unit 42 (Palo Alto)",
           "Google Online Security Blog",
           "Google Project Zero",
           "The DFIR Report",
@@ -979,8 +1182,8 @@
         "per_feed": {
           "The Hacker News": {
             "items": 50,
-            "in_window": 10,
-            "contributed": 10
+            "in_window": 12,
+            "contributed": 12
           },
           "BleepingComputer": {
             "items": 15,
@@ -999,18 +1202,18 @@
           },
           "Dark Reading": {
             "items": 50,
-            "in_window": 6,
-            "contributed": 6
+            "in_window": 7,
+            "contributed": 7
           },
           "SecurityWeek": {
             "items": 10,
-            "in_window": 10,
-            "contributed": 10
+            "in_window": 9,
+            "contributed": 9
           },
           "SANS Internet Storm Center": {
             "items": 10,
-            "in_window": 2,
-            "contributed": 2
+            "in_window": 4,
+            "contributed": 4
           },
           "CISA Advisories": {
             "items": 30,
@@ -1039,13 +1242,13 @@
           },
           "Sophos News": {
             "items": 9,
-            "in_window": 1,
-            "contributed": 1
+            "in_window": 2,
+            "contributed": 2
           },
           "Unit 42 (Palo Alto)": {
             "items": 15,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Google Online Security Blog": {
             "items": 25,
@@ -1084,8 +1287,8 @@
           },
           "404 Media": {
             "items": 15,
-            "in_window": 3,
-            "contributed": 3
+            "in_window": 5,
+            "contributed": 5
           },
           "Frank on Fraud": {
             "items": 10,
@@ -1127,37 +1330,37 @@
           "PublicSource": {
             "items": 10,
             "in_window": 5,
-            "contributed": 3
+            "contributed": 0
           },
           "Pittsburgh City Paper": {
             "items": 10,
             "in_window": 5,
-            "contributed": 1
+            "contributed": 0
           },
           "NEXTpittsburgh": {
             "items": 10,
             "in_window": 2,
-            "contributed": 0
+            "contributed": 1
           },
           "Pittsburgh Magazine": {
             "items": 30,
-            "in_window": 10,
-            "contributed": 1
+            "in_window": 8,
+            "contributed": 2
           },
           "KDKA": {
             "items": 30,
             "in_window": 30,
-            "contributed": 11
+            "contributed": 9
           },
           "WPXI": {
             "items": 15,
-            "in_window": 15,
-            "contributed": 7
+            "in_window": 14,
+            "contributed": 12
           },
           "WTAE": {
             "items": 20,
             "in_window": 20,
-            "contributed": 20
+            "contributed": 19
           }
         }
       },
@@ -1172,44 +1375,44 @@
         "empty": [],
         "per_feed": {
           "WSJ World News": {
-            "items": 73,
+            "items": 72,
             "in_window": 26,
-            "contributed": 6
+            "contributed": 7
           },
           "WSJ Markets": {
             "items": 61,
-            "in_window": 29,
+            "in_window": 31,
             "contributed": 14
           },
           "WSJ US Business": {
             "items": 85,
-            "in_window": 47,
-            "contributed": 15
+            "in_window": 51,
+            "contributed": 16
           },
           "WSJ Politics": {
             "items": 21,
             "in_window": 12,
-            "contributed": 2
+            "contributed": 1
           },
           "The Economist": {
             "items": 300,
-            "in_window": 18,
-            "contributed": 3
+            "in_window": 19,
+            "contributed": 2
           },
           "FT Home": {
-            "items": 8,
-            "in_window": 8,
-            "contributed": 5
+            "items": 11,
+            "in_window": 11,
+            "contributed": 7
           },
           "FT World": {
             "items": 25,
             "in_window": 25,
-            "contributed": 14
+            "contributed": 11
           },
           "FT Markets": {
             "items": 25,
-            "in_window": 25,
-            "contributed": 1
+            "in_window": 24,
+            "contributed": 2
           }
         }
       },
@@ -1219,7 +1422,7 @@
         "feeds": 4,
         "loaded": 2,
         "window_hours": 120,
-        "in_window": 0,
+        "in_window": 1,
         "failed": [
           {
             "name": "Post-Gazette Arts & Entertainment",
@@ -1230,10 +1433,7 @@
             "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
           }
         ],
-        "empty": [
-          "NEXTpittsburgh Events",
-          "NEXTpittsburgh Arts & Entertainment"
-        ],
+        "empty": [],
         "per_feed": {
           "Post-Gazette Arts & Entertainment": {
             "items": 0,
@@ -1247,12 +1447,12 @@
           },
           "NEXTpittsburgh Events": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "NEXTpittsburgh Arts & Entertainment": {
             "items": 10,
-            "in_window": 0,
+            "in_window": 1,
             "contributed": 0
           }
         }
@@ -1321,14 +1521,14 @@
         ],
         "per_feed": {
           "ESPN Soccer": {
-            "items": 22,
-            "in_window": 22,
-            "contributed": 22
+            "items": 23,
+            "in_window": 23,
+            "contributed": 23
           },
           "ESPN Olympics": {
             "items": 25,
-            "in_window": 7,
-            "contributed": 7
+            "in_window": 6,
+            "contributed": 6
           },
           "Guardian Olympics": {
             "items": 20,
@@ -1391,24 +1591,24 @@
       "usage": {
         "claude-opus-5": {
           "inputTokens": 6,
-          "outputTokens": 27420,
+          "outputTokens": 34787,
           "cacheReadInputTokens": 0,
-          "cacheCreationInputTokens": 109654,
+          "cacheCreationInputTokens": 117539,
           "webSearchRequests": 0,
-          "costUSD": 1.78207,
+          "costUSD": 2.045095,
           "contextWindow": 3000000,
           "maxOutputTokens": 192000,
-          "thinkingTokens": 12675
+          "thinkingTokens": 16503
         }
       },
-      "cost_usd": 1.78207,
-      "duration_ms": 288373,
+      "cost_usd": 2.045095,
+      "duration_ms": 369178,
       "calls": 3
     }
   },
   "meta": {
-    "generated_at": "2026-12-09 10:05 EST",
-    "items_considered": 71,
+    "generated_at": "2026-12-09 13:35 EST",
+    "items_considered": 79,
     "window_hours": 24,
     "model": "opus",
     "fallback_model": "sonnet",
@@ -1489,8 +1689,8 @@
       "claude-opus-5"
     ],
     "model_calls": 3,
-    "model_cost_usd": 1.7821,
-    "model_duration_ms": 288373,
+    "model_cost_usd": 2.0451,
+    "model_duration_ms": 369178,
     "local_from": null,
     "feed_failures": [
       "Pittsburgh Post-Gazette",
