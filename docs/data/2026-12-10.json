@@ -1,32 +1,76 @@
 {
   "date": "2026-12-10",
-  "headline": "Attackers exploit zero-days in Cisco, Fortinet, and F5 appliances as NemesIIS exploitation turns widespread and a second IIS flaw, IIS2Bleed, surfaces.",
+  "headline": "Attackers exploit NemesIIS on 2,200-plus hosts as Cisco, Fortinet, F5, and Palo Alto confirm in-the-wild attacks on edge products.",
   "emerging_trends": [
     {
-      "text": "Security appliances keep failing first: attackers exploited Cisco Secure Email Gateway, FortiManager, and BIG-IP this week, turning defensive hardware into the fastest route inside.",
+      "text": "Edge appliances from Cisco, Fortinet, F5, and Palo Alto Networks all fell to in-the-wild exploits this week, exposing mail flow, firewall management, and remote access.",
       "topic_title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws",
-      "link_phrase": "FortiManager",
+      "link_phrase": "Fortinet",
       "_anchor": "trend-1"
     },
     {
-      "text": "Dolos image attacks, a Claude Cowork sandbox escape, and hijacked OpenCode agents show adversaries now treat AI assistants as both target and weapon.",
-      "topic_title": "Attackers Hide Prompts in Images, Escape Claude Sandbox",
-      "link_phrase": "Dolos",
+      "text": "Attackers now lean on large language models to find and hit bugs, from Linux kernel exploitation to the strikes on state unemployment systems.",
+      "topic_title": "CISA Flags Exploited Linux Kernel Flaw",
+      "link_phrase": "Linux kernel",
       "_anchor": "trend-2"
     },
     {
-      "text": "Public benefit systems have become a soft target, with unemployment portals dark across 17 states and the United States Labor Department running a criminal probe.",
-      "topic_title": "Hackers Hijack Unemployment Portals in 17 States",
-      "link_phrase": "unemployment portals",
+      "text": "Patching no longer ends an intrusion: NemesIIS attackers steal ASP.NET machine keys that outlast Microsoft's fix and let them walk back in.",
+      "topic_title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges",
+      "link_phrase": "NemesIIS",
       "_anchor": "trend-3"
     }
   ],
   "topics": [
     {
+      "title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "Attackers have hit more than 2,200 hosts with ASP.NET flaw CVE-2026-142748, and some steal machine keys that let them return after patching.",
+      "why_it_matters": "Microsoft's update alone does not evict those attackers, so Internet Information Services operators must assume stolen secrets and hunt for earlier access.",
+      "details": [
+        {
+          "label": "Zoom in",
+          "text": "Researchers also disclosed IIS2Bleed, CVE-2026-145705, which leaks server memory and converts into remote code execution under some IIS and ASP.NET configurations."
+        },
+        {
+          "label": "What to do",
+          "text": "Install Microsoft's December 8 updates for both flaws, then rotate ASP.NET machine keys and other secrets on exposed servers."
+        }
+      ],
+      "tags": [
+        "exploitation",
+        "patch",
+        "zero-day"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
+        },
+        {
+          "source": "BleepingComputer",
+          "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        },
+        {
+          "source": "Help Net Security",
+          "title": "Attackers hit IIS servers via NemesIIS, steal keys that outlast the patch (CVE-2026-142748)",
+          "url": "https://www.helpnetsecurity.com/2026/12/10/nemesiis-cve-2026-142748-exploitation/"
+        }
+      ],
+      "_anchor": "i-e25416299e"
+    },
+    {
       "title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws",
       "area": "Vulnerabilities and Exploits",
-      "latest_developments": "Cisco, Fortinet, and F5 each warned this week that attackers are exploiting flaws in Secure Email Gateway, FortiManager, and BIG-IP Access Policy Manager.",
-      "why_it_matters": "All three products sit at the network edge and handle mail, firewall management, and remote access, giving attackers root or code execution without credentials.",
+      "latest_developments": "Palo Alto Networks joined Cisco, Fortinet, and F5 in confirming in-the-wild attacks, reporting attempts to exploit an improper signature validation flaw in PAN-OS.",
+      "why_it_matters": "These products sit at the network edge and handle mail, firewall management, and remote access, giving attackers root or code execution without credentials.",
       "details": [
         {
           "label": "What to do",
@@ -60,51 +104,11 @@
         },
         {
           "source": "Help Net Security",
-          "title": "Attackers exploit Cisco Secure Email Gateway flaw that enables root access (CVE-2026-131530)",
-          "url": "https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/"
+          "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products",
+          "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/"
         }
       ],
       "_anchor": "i-c7bf1a67ef"
-    },
-    {
-      "title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges",
-      "area": "Vulnerabilities and Exploits",
-      "latest_developments": "Threat actors escalated ASP.NET flaw CVE-2026-142748 to widespread attacks, and researchers disclosed a second Microsoft bug, IIS2Bleed, tracked as CVE-2026-145705.",
-      "why_it_matters": "IIS2Bleed leaks server memory and ASP.NET machine keys, which attackers convert into remote code execution on Windows web servers running Internet Information Services.",
-      "details": [
-        {
-          "label": "What to do",
-          "text": "Install Microsoft's December 8 updates for both flaws. Cisco Talos and Palo Alto Networks Unit 42 published patching and detection guidance for the pre-authentication exploitation."
-        }
-      ],
-      "tags": [
-        "exploitation",
-        "patch",
-        "zero-day"
-      ],
-      "sources": [
-        {
-          "source": "BleepingComputer",
-          "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
-        },
-        {
-          "source": "BleepingComputer",
-          "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
-          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
-        },
-        {
-          "source": "Cisco Talos",
-          "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-          "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
-        },
-        {
-          "source": "Unit 42 (Palo Alto)",
-          "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
-          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
-        }
-      ],
-      "_anchor": "i-e25416299e"
     },
     {
       "title": "Attackers Hide Prompts in Images, Escape Claude Sandbox",
@@ -150,6 +154,40 @@
       "_anchor": "i-c80671ee59"
     },
     {
+      "title": "Nestlé Confirms Theft of Employee Data",
+      "area": "Data Breaches",
+      "latest_developments": "Nestlé confirmed attackers accessed data on employees, consumers, and business partners, and said it is notifying affected individuals and authorities.",
+      "why_it_matters": "Two cybercrime groups claim the hack, setting up a public extortion fight over records held by the largest food and beverage company in the world.",
+      "details": [
+        {
+          "label": "Yes, but",
+          "text": "Nestlé has not said how many people the breach affects, which data the attackers took, or when the intrusion started."
+        }
+      ],
+      "tags": [
+        "breach",
+        "extortion"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Nestlé confirms cyberattack impacting customer, partner data",
+          "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/"
+        },
+        {
+          "source": "The Record",
+          "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+          "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+        },
+        {
+          "source": "SecurityWeek",
+          "title": "Nestle Confirms Hackers Accessed Employee and Consumer Data",
+          "url": "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/"
+        }
+      ],
+      "_anchor": "i-fc8150cb31"
+    },
+    {
       "title": "Researchers Break glibc, gVisor, and Apache Defenses",
       "area": "Vulnerabilities and Exploits",
       "latest_developments": "glibc maintainers disclosed CVE-2026-136270, a privilege escalation bug dating to November 2000, and Xint chained four gVisor flaws to gain root on the host.",
@@ -189,6 +227,40 @@
       "_anchor": "i-948d6f5b32"
     },
     {
+      "title": "Hackers Hijack Unemployment Portals in 17 States",
+      "area": "Public Sector Security",
+      "latest_developments": "An Associated Press source said AI-driven attacks hit unemployment systems in at least 17 states and pushed seven of them to pull portals offline.",
+      "why_it_matters": "Claimant accounts hold Social Security numbers and bank details, and the outages cut off benefit payments for people who depend on them weekly.",
+      "details": [
+        {
+          "label": "Zoom in",
+          "text": "The Texas Workforce Commission and Maryland confirmed cyber incidents, and the United States Labor Department opened a criminal probe."
+        },
+        {
+          "label": "Between the lines",
+          "text": "Reports of hijacked claimant accounts preceded the Texas confirmation. The portal there has been down for days."
+        }
+      ],
+      "tags": [
+        "breach",
+        "fraud",
+        "public sector"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+          "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+        },
+        {
+          "source": "SecurityWeek",
+          "title": "AI Attacks Hit at Least 17 States' Unemployment Systems and 7 Take Portals Offline, AP Source Says",
+          "url": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
+        }
+      ],
+      "_anchor": "i-081b0cf5ae"
+    },
+    {
       "title": "Caspian Raven Spies on Central Asian Energy",
       "area": "Nation-State Activity",
       "latest_developments": "Check Point Research exposed Caspian Raven, a Russian state-aligned espionage campaign against 36 energy, defense, government, and aviation organizations across Central Asia and the Caucasus.",
@@ -213,29 +285,33 @@
       "_anchor": "i-9bb4bb039a"
     },
     {
-      "title": "Hackers Hijack Unemployment Portals in 17 States",
-      "area": "Public Sector Security",
-      "latest_developments": "The Texas Workforce Commission and Maryland confirmed cyber incidents behind dark unemployment portals, and the United States Labor Department opened a criminal probe covering at least 17 states.",
-      "why_it_matters": "Claimant accounts hold Social Security numbers and bank details, and the outages cut off benefit payments for people who depend on them weekly.",
+      "title": "CISA Flags Exploited Linux Kernel Flaw",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "CISA added Linux kernel race condition CVE-2026-52910 to its Known Exploited Vulnerabilities catalog after attackers targeted it with large language model assistance.",
+      "why_it_matters": "The bug yields arbitrary code execution with root privileges, and the listing obliges federal agencies to remediate every affected Linux host.",
       "details": [
         {
+          "label": "What to do",
+          "text": "Apply your distribution's kernel updates, starting with internet-facing and multi-tenant Linux servers."
+        },
+        {
           "label": "Between the lines",
-          "text": "Reports of hijacked claimant accounts preceded the Texas confirmation. The portal there has been down for days."
+          "text": "Model-assisted exploitation has moved from research demonstrations into cataloged, confirmed abuse in the wild."
         }
       ],
       "tags": [
-        "breach",
-        "fraud",
-        "public sector"
+        "exploitation",
+        "patch",
+        "ai"
       ],
       "sources": [
         {
-          "source": "BleepingComputer",
-          "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
-          "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+          "source": "SecurityWeek",
+          "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
+          "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
         }
       ],
-      "_anchor": "i-081b0cf5ae"
+      "_anchor": "i-e0da274076"
     },
     {
       "title": "Border System Flaws Expose World Leaders' Passports",
@@ -333,6 +409,44 @@
   "local": {
     "business_politics": [
       {
+        "title": "Fed to Ease Bank Capital Rules",
+        "latest_developments": "The Federal Reserve moved Thursday to finalize rules letting United States banks hold billions of dollars less capital, over dissent from three Democratic-appointed governors.",
+        "why_it_matters": "Lighter requirements free balance-sheet capacity for lending and buybacks, and thin the buffer that absorbs losses in a downturn.",
+        "details": [
+          {
+            "label": "Between the lines",
+            "text": "Public dissent on capital rules is rare at the Fed, exposing a divided board as supervision loosens."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WSJ Markets",
+            "title": "The Fed Is Set to Finalize Bank Capital Rules Over Rare Dissent",
+            "url": "https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main"
+          }
+        ],
+        "_anchor": "i-0477f71a6c"
+      },
+      {
+        "title": "Trump Extends U.S.-China Trade Truce",
+        "latest_developments": "President Trump said Thursday the United States and China will extend their trade truce, holding off renewed tariff escalation between the world's two largest economies.",
+        "why_it_matters": "The extension buys time for importers, chipmakers, and shipping lines that had braced for a snapback of duties and export curbs.",
+        "details": [
+          {
+            "label": "What's next",
+            "text": "Trump meets Xi Jinping next week."
+          }
+        ],
+        "sources": [
+          {
+            "source": "FT World",
+            "title": "Trump says US and China will extend trade truce",
+            "url": "https://www.ft.com/content/00375092-f1a0-47d3-bb60-4b26c3ca1de6?syn-25a6b1a6=1"
+          }
+        ],
+        "_anchor": "i-48acfc95a5"
+      },
+      {
         "title": "Putin Vows Crimea Expansion, Kaliningrad Buildup",
         "latest_developments": "President Vladimir Putin used his annual year-end news conference Thursday to pledge an expanded Crimea land corridor and a fortified Kaliningrad, with a veiled nuclear threat to European states.",
         "why_it_matters": "The threats raise escalation risk on NATO's eastern flank and complicate any negotiated end to the nearly five-year war in Ukraine.",
@@ -363,12 +477,12 @@
       },
       {
         "title": "Hawkish Fed Projections Knock Global Markets",
-        "latest_developments": "Nasdaq 100 and S&P 500 futures pointed lower Thursday, the dollar firmed, and gold slipped below $3,800 a troy ounce after the Federal Reserve signaled more rate rises.",
+        "latest_developments": "Wall Street opened lower Thursday after the Federal Reserve's hawkish rate projections, and November consumer inflation held at 3.7%, leaving the dollar and Treasury yields without direction.",
         "why_it_matters": "Higher-for-longer United States rates lift funding costs worldwide and pressure the artificial-intelligence trade that has carried this year's equity gains.",
         "details": [
           {
             "label": "By the numbers",
-            "text": "Eurozone bond yields edged lower and the euro retreated. November inflation data due Thursday is expected to show cooling, with the annual rate still at 3.7%."
+            "text": "Hospitality prices propped up the November reading. Gold turned lower after the data landed in line with expectations."
           },
           {
             "label": "Yes, but",
@@ -376,6 +490,11 @@
           }
         ],
         "sources": [
+          {
+            "source": "FT World",
+            "title": "US inflation held steady at 3.7% in November",
+            "url": "https://www.ft.com/content/4e3aaec2-9a2c-4f4a-b178-18f5a59efe8d?syn-25a6b1a6=1"
+          },
           {
             "source": "FT World",
             "title": "US stocks set to fall as forecasts show more rate rises to come",
@@ -397,10 +516,24 @@
             "url": "https://www.wsj.com/finance/commodities-futures/gold-prices-fall-amid-inflation-concerns-4a6ffd3f?mod=rss_markets_main"
           }
         ],
-        "_anchor": "i-239a1c87ec"
+        "_anchor": "i-4a07b11c96"
       }
     ],
     "business": [
+      {
+        "title": "Energy Innovation Center Adds Rooftop Solar",
+        "latest_developments": "The Energy Innovation Center in Pittsburgh's Lower Hill District debuted a 291-kilowatt rooftop solar array, Pittsburgh Magazine reported Thursday.",
+        "why_it_matters": "The array cuts the building's draw on the grid and gives the Lower Hill a visible clean-energy project tied to workforce training.",
+        "details": [],
+        "sources": [
+          {
+            "source": "Pittsburgh Magazine",
+            "title": "Feel-Good Stories From 2026 to Make the Season Bright",
+            "url": "https://www.pittsburghmagazine.com/feel-good-stories-from-2026-to-make-the-season-bright/"
+          }
+        ],
+        "_anchor": "i-f54d988b47"
+      },
       {
         "title": "Westmoreland Mall Foot Traffic Rises 6%",
         "latest_developments": "Holiday foot traffic at Westmoreland Mall along Route 30 in Hempfield is running 6% higher than last season, TribLive reported Thursday, with shoppers noticing busier aisles Wednesday.",
@@ -450,6 +583,58 @@
       }
     ],
     "around_town": [
+      {
+        "title": "Blawnox Plans Return of Paid Parking",
+        "latest_developments": "Blawnox officials will bring back paid parking in the borough's business district, TribLive reported Thursday.",
+        "why_it_matters": "Shoppers and workers in the district will pay to park again, and the borough picks up a recurring revenue stream.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Blawnox officials to bring back paid parking in the business district",
+            "url": "https://triblive.com/local/fox-chapel/blawnox-officials-to-bring-back-paid-parking-in-the-business-district/"
+          }
+        ],
+        "_anchor": "i-2ce2518b2b"
+      },
+      {
+        "title": "Murrysville Resident Challenges $500 Video Fee",
+        "latest_developments": "A Murrysville resident is challenging the municipality's $500 charge for a copy of police body-camera footage, TribLive reported Thursday.",
+        "why_it_matters": "The price sets a steep bar for anyone in Murrysville who wants video of an encounter with local police.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Murrysville resident questioning $500 police body-camera recording fee",
+            "url": "https://triblive.com/local/westmoreland/murrysville-resident-questioning-500-police-body-camera-recording-fee/"
+          }
+        ],
+        "_anchor": "i-7be9d0ba13"
+      },
+      {
+        "title": "Snow Chances Return After 269 Days",
+        "latest_developments": "KDKA said Thursday the Pittsburgh area has a couple of snow chances over the next 10 days, 269 days since the region's last measurable snow.",
+        "why_it_matters": "Any accumulation would break a snowless stretch that has hurt Laurel Highlands ski operators and put December on pace for a record.",
+        "details": [
+          {
+            "label": "When",
+            "text": "WTAE forecasts a milder Thursday, with rain and snow chances arriving Friday."
+          }
+        ],
+        "sources": [
+          {
+            "source": "KDKA",
+            "title": "The Pittsburgh area will have a couple snow chances over the next 10 days",
+            "url": "https://www.cbsnews.com/pittsburgh/news/the-pittsburgh-area-will-have-a-couple-snow-chances-over-the-next-10-days/"
+          },
+          {
+            "source": "WTAE",
+            "title": "Milder Today, Rain/Snow Chances Friday",
+            "url": "https://www.wtae.com/article/milder-today-rainsnow-chances-friday/74660892"
+          }
+        ],
+        "_anchor": "i-79d82c0857"
+      },
       {
         "title": "Hallam Will Not Seek County Reelection",
         "latest_developments": "Allegheny County Councilwoman at-large Bethany Hallam said she will not run for reelection next year, WTAE reported Wednesday night.",
@@ -505,6 +690,29 @@
     ],
     "events": [
       {
+        "title": "Nutcracker Returns Before 2027 Revamp",
+        "latest_developments": "Pittsburgh Ballet Theatre is staging its current production of \"The Nutcracker\" this holiday season for the last time before the company revamps the ballet in 2027.",
+        "why_it_matters": "Families with a standing Nutcracker tradition get a final look at the staging Pittsburgh audiences have watched for decades.",
+        "details": [
+          {
+            "label": "Where",
+            "text": "The Benedum Center in Downtown Pittsburgh."
+          },
+          {
+            "label": "Flashback",
+            "text": "Pittsburgh Ballet Theatre has performed the ballet every holiday season since 1969."
+          }
+        ],
+        "sources": [
+          {
+            "source": "Pittsburgh Magazine",
+            "title": "Take a Bow: Catch 'The Nutcracker' Before Its 2027 Revamp",
+            "url": "https://www.pittsburghmagazine.com/pittsburgh-the-nutcracker-2026/"
+          }
+        ],
+        "_anchor": "i-b525c7f262"
+      },
+      {
         "title": "City Paper Lists Week's Top Events",
         "latest_developments": "Pittsburgh City Paper published its event picks Thursday, led by a Sufjan Stevens celebration, a burlesque show, a skating session with Santa, and a seasonal museum soiree.",
         "why_it_matters": "The roundup gives readers a curated slate of holiday-season concerts, shows, and skating for the week ahead.",
@@ -552,6 +760,20 @@
     ],
     "team_usa": [
       {
+        "title": "Malinin Leads Figure Skating Grand Prix Final",
+        "latest_developments": "American skater Ilia Malinin landed a quadruple axel in the short program and holds a narrow lead over Italy's Daniel Grassl at the Grand Prix Final.",
+        "why_it_matters": "A free-skate win would hand the United States the season's premier Grand Prix title in men's figure skating.",
+        "details": [],
+        "sources": [
+          {
+            "source": "ESPN Olympics",
+            "title": "Malinin lands quad axel, holds narrow lead at Grand Prix Final",
+            "url": "https://www.espn.com/olympics/figureskating/story/_/id/50741474/ilia-malinin-lands-quad-axel-leads-grand-prix-final"
+          }
+        ],
+        "_anchor": "i-52f13bb3d8"
+      },
+      {
         "title": "USWNT Enters Friday Draw, 29 Teams Set",
         "latest_developments": "ESPN reported Thursday that 29 of 32 teams are confirmed for the 2027 Women's World Cup, leaving three berths open when FIFA stages the draw Friday, December 11.",
         "why_it_matters": "The draw sets Emma Hayes' United States team's group and its route to the knockout rounds roughly six months before the tournament.",
@@ -597,20 +819,20 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Cisco, Fortinet and F5 bugs are under active attack while NemesIIS exploitation scales and IIS2Bleed emerges, turning defensive edge gear into the fastest way in.",
+      "text": "In-the-wild exploits hit Cisco, Fortinet, F5 and PAN-OS gear, while NemesIIS crews steal ASP.NET machine keys that survive Microsoft's patch.",
       "links": [
         {
           "anchor": "i-c7bf1a67ef",
-          "phrase": "Cisco",
-          "start": 0,
-          "end": 5,
+          "phrase": "PAN-OS",
+          "start": 49,
+          "end": 55,
           "title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws"
         },
         {
           "anchor": "i-e25416299e",
-          "phrase": "IIS2Bleed",
-          "start": 91,
-          "end": 100,
+          "phrase": "NemesIIS",
+          "start": 68,
+          "end": 76,
           "title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges"
         }
       ]
@@ -618,62 +840,48 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Sandbox walls are cracking: Dolos hides prompts in images to hijack AI agents, a Linux bug escapes Claude Cowork, and four gVisor flaws win host root.",
+      "text": "AI now drives offense: LLM-aided hits on Linux kernel CVE-2026-52910, unemployment portals in 17 states, and Dolos prompts hidden in images.",
       "links": [
         {
-          "anchor": "i-c80671ee59",
-          "phrase": "Dolos",
-          "start": 28,
-          "end": 33,
-          "title": "Attackers Hide Prompts in Images, Escape Claude Sandbox"
+          "anchor": "i-e0da274076",
+          "phrase": "CVE-2026-52910",
+          "start": 54,
+          "end": 68,
+          "title": "CISA Flags Exploited Linux Kernel Flaw"
         },
         {
-          "anchor": "i-948d6f5b32",
-          "phrase": "gVisor",
-          "start": 123,
-          "end": 129,
-          "title": "Researchers Break glibc, gVisor, and Apache Defenses"
-        }
-      ]
-    },
-    {
-      "kind": "Update",
-      "status": "new",
-      "text": "Hacked unemployment portals stay dark across 17 states under a Labor Department criminal probe, while Highlands stretches remote classes into a second week.",
-      "links": [
-        {
           "anchor": "i-081b0cf5ae",
-          "phrase": "unemployment portals",
-          "start": 7,
-          "end": 27,
+          "phrase": "17 states",
+          "start": 94,
+          "end": 103,
           "title": "Hackers Hijack Unemployment Portals in 17 States"
         },
         {
-          "anchor": "i-e57a71aa1c",
-          "phrase": "Highlands",
-          "start": 102,
-          "end": 111,
-          "title": "Highlands Extends Remote Classes Through Friday"
+          "anchor": "i-c80671ee59",
+          "phrase": "Dolos",
+          "start": 109,
+          "end": 114,
+          "title": "Attackers Hide Prompts in Images, Escape Claude Sandbox"
         }
       ]
     },
     {
-      "kind": "Update",
-      "status": "new",
-      "text": "Check Point tied Caspian Raven to spying on 36 Central Asian energy and defense targets, as border system flaws exposed millions of travelers' passports.",
+      "kind": "Trend",
+      "status": null,
+      "text": "Personal data keeps spilling: Nestlé confirmed theft hitting employees and partners, and border system flaws exposed passports of millions, including world leaders.",
       "links": [
         {
-          "anchor": "i-9bb4bb039a",
-          "phrase": "Caspian Raven",
-          "start": 17,
-          "end": 30,
-          "title": "Caspian Raven Spies on Central Asian Energy"
+          "anchor": "i-fc8150cb31",
+          "phrase": "Nestlé",
+          "start": 30,
+          "end": 36,
+          "title": "Nestlé Confirms Theft of Employee Data"
         },
         {
           "anchor": "i-62dc4d6d73",
-          "phrase": "border system",
-          "start": 92,
-          "end": 105,
+          "phrase": "border system flaws",
+          "start": 89,
+          "end": 108,
           "title": "Border System Flaws Expose World Leaders' Passports"
         }
       ]
@@ -681,49 +889,77 @@
     {
       "kind": "Update",
       "status": "new",
-      "text": "Putin vowed a wider Crimea corridor and a fortified Kaliningrad, while hawkish Fed projections knocked futures lower and pushed gold below $3,800.",
+      "text": "The Fed finalized rules freeing billions in bank capital as hawkish projections sank stocks and Trump extended the U.S.-China trade truce.",
       "links": [
         {
-          "anchor": "i-bfbc672a8d",
-          "phrase": "Putin",
-          "start": 0,
-          "end": 5,
-          "title": "Putin Vows Crimea Expansion, Kaliningrad Buildup"
+          "anchor": "i-0477f71a6c",
+          "phrase": "bank capital",
+          "start": 44,
+          "end": 56,
+          "title": "Fed to Ease Bank Capital Rules"
         },
         {
-          "anchor": "i-239a1c87ec",
-          "phrase": "hawkish Fed",
-          "start": 71,
-          "end": 82,
+          "anchor": "i-4a07b11c96",
+          "phrase": "hawkish projections",
+          "start": 60,
+          "end": 79,
           "title": "Hawkish Fed Projections Knock Global Markets"
+        },
+        {
+          "anchor": "i-48acfc95a5",
+          "phrase": "trade truce",
+          "start": 126,
+          "end": 137,
+          "title": "Trump Extends U.S.-China Trade Truce"
         }
       ]
     },
     {
       "kind": "Update",
       "status": "new",
-      "text": "Westmoreland Mall holiday traffic runs 6% above last season, the National Aviary broke ground in Fox Chapel, and Plum Storage opened with a pickleball court.",
+      "text": "Locally, Blawnox revives paid parking, a Murrysville resident fights a $500 body-camera fee, and snow chances return after 269 days.",
       "links": [
         {
-          "anchor": "i-feee1217a8",
-          "phrase": "Westmoreland Mall",
-          "start": 0,
-          "end": 17,
-          "title": "Westmoreland Mall Foot Traffic Rises 6%"
+          "anchor": "i-2ce2518b2b",
+          "phrase": "Blawnox",
+          "start": 9,
+          "end": 16,
+          "title": "Blawnox Plans Return of Paid Parking"
         },
         {
-          "anchor": "i-6bc70dfc20",
-          "phrase": "National Aviary",
-          "start": 65,
-          "end": 80,
-          "title": "National Aviary Breaks Ground in Fox Chapel"
+          "anchor": "i-7be9d0ba13",
+          "phrase": "Murrysville",
+          "start": 41,
+          "end": 52,
+          "title": "Murrysville Resident Challenges $500 Video Fee"
         },
         {
-          "anchor": "i-82c05384c8",
-          "phrase": "Plum Storage",
-          "start": 113,
-          "end": 125,
-          "title": "Plum Storage Opens Penn Township Facility"
+          "anchor": "i-79d82c0857",
+          "phrase": "269 days",
+          "start": 123,
+          "end": 131,
+          "title": "Snow Chances Return After 269 Days"
+        }
+      ]
+    },
+    {
+      "kind": "Update",
+      "status": "new",
+      "text": "Pittsburgh Ballet Theatre stages this Nutcracker a final time before its 2027 revamp, and Ilia Malinin leads the Grand Prix Final.",
+      "links": [
+        {
+          "anchor": "i-b525c7f262",
+          "phrase": "Nutcracker",
+          "start": 38,
+          "end": 48,
+          "title": "Nutcracker Returns Before 2027 Revamp"
+        },
+        {
+          "anchor": "i-52f13bb3d8",
+          "phrase": "Ilia Malinin",
+          "start": 90,
+          "end": 102,
+          "title": "Malinin Leads Figure Skating Grand Prix Final"
         }
       ]
     }
@@ -735,21 +971,14 @@
         "group": "security",
         "label": "Security",
         "feeds": 24,
-        "loaded": 23,
+        "loaded": 24,
         "window_hours": 24,
-        "in_window": 61,
-        "failed": [
-          {
-            "name": "SANS Internet Storm Center",
-            "error": "ExpatError: syntax error: line 1, column 0"
-          }
-        ],
+        "in_window": 63,
+        "failed": [],
         "empty": [
           "Krebs on Security",
           "CISA Advisories",
           "Ars Technica Security",
-          "Securelist (Kaspersky)",
-          "Sophos News",
           "Google Online Security Blog",
           "Microsoft Security Blog",
           "Google Project Zero",
@@ -760,13 +989,13 @@
         "per_feed": {
           "The Hacker News": {
             "items": 50,
-            "in_window": 10,
-            "contributed": 10
+            "in_window": 8,
+            "contributed": 8
           },
           "BleepingComputer": {
             "items": 15,
-            "in_window": 10,
-            "contributed": 10
+            "in_window": 11,
+            "contributed": 11
           },
           "Krebs on Security": {
             "items": 10,
@@ -789,9 +1018,9 @@
             "contributed": 10
           },
           "SANS Internet Storm Center": {
-            "items": 0,
-            "in_window": 0,
-            "contributed": 0
+            "items": 10,
+            "in_window": 3,
+            "contributed": 3
           },
           "CISA Advisories": {
             "items": 30,
@@ -815,13 +1044,13 @@
           },
           "Securelist (Kaspersky)": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Sophos News": {
             "items": 9,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Unit 42 (Palo Alto)": {
             "items": 15,
@@ -875,8 +1104,8 @@
           },
           "Wired Security": {
             "items": 20,
-            "in_window": 3,
-            "contributed": 3
+            "in_window": 1,
+            "contributed": 1
           }
         }
       },
@@ -898,7 +1127,7 @@
           "TribLive": {
             "items": 25,
             "in_window": 25,
-            "contributed": 25
+            "contributed": 23
           },
           "Pittsburgh Post-Gazette": {
             "items": 0,
@@ -922,8 +1151,8 @@
           },
           "Pittsburgh Magazine": {
             "items": 30,
-            "in_window": 5,
-            "contributed": 0
+            "in_window": 7,
+            "contributed": 2
           },
           "KDKA": {
             "items": 30,
@@ -933,12 +1162,12 @@
           "WPXI": {
             "items": 15,
             "in_window": 15,
-            "contributed": 7
+            "contributed": 6
           },
           "WTAE": {
             "items": 20,
             "in_window": 20,
-            "contributed": 18
+            "contributed": 19
           }
         }
       },
@@ -954,43 +1183,43 @@
         "per_feed": {
           "WSJ World News": {
             "items": 70,
-            "in_window": 22,
+            "in_window": 21,
             "contributed": 2
           },
           "WSJ Markets": {
             "items": 61,
-            "in_window": 31,
-            "contributed": 14
+            "in_window": 29,
+            "contributed": 6
           },
           "WSJ US Business": {
             "items": 85,
-            "in_window": 53,
-            "contributed": 7
+            "in_window": 51,
+            "contributed": 3
           },
           "WSJ Politics": {
             "items": 21,
-            "in_window": 12,
-            "contributed": 3
+            "in_window": 11,
+            "contributed": 0
           },
           "The Economist": {
             "items": 300,
-            "in_window": 21,
-            "contributed": 8
+            "in_window": 62,
+            "contributed": 40
           },
           "FT Home": {
             "items": 10,
             "in_window": 10,
-            "contributed": 5
+            "contributed": 0
           },
           "FT World": {
             "items": 25,
             "in_window": 25,
-            "contributed": 19
+            "contributed": 8
           },
           "FT Markets": {
             "items": 25,
             "in_window": 25,
-            "contributed": 2
+            "contributed": 1
           }
         }
       },
@@ -1092,7 +1321,7 @@
         "feeds": 3,
         "loaded": 3,
         "window_hours": 72,
-        "in_window": 29,
+        "in_window": 30,
         "failed": [],
         "empty": [
           "Guardian Olympics"
@@ -1105,8 +1334,8 @@
           },
           "ESPN Olympics": {
             "items": 25,
-            "in_window": 3,
-            "contributed": 3
+            "in_window": 4,
+            "contributed": 4
           },
           "Guardian Olympics": {
             "items": 20,
@@ -1169,24 +1398,24 @@
       "usage": {
         "claude-opus-5": {
           "inputTokens": 6,
-          "outputTokens": 25798,
+          "outputTokens": 31316,
           "cacheReadInputTokens": 0,
-          "cacheCreationInputTokens": 96505,
+          "cacheCreationInputTokens": 107151,
           "webSearchRequests": 0,
-          "costUSD": 1.6100299999999999,
+          "costUSD": 1.85444,
           "contextWindow": 3000000,
           "maxOutputTokens": 192000,
-          "thinkingTokens": 15231
+          "thinkingTokens": 17177
         }
       },
-      "cost_usd": 1.6100299999999999,
-      "duration_ms": 293333,
+      "cost_usd": 1.85444,
+      "duration_ms": 343306,
       "calls": 3
     }
   },
   "meta": {
-    "generated_at": "2026-12-10 07:05 EST",
-    "items_considered": 61,
+    "generated_at": "2026-12-10 10:05 EST",
+    "items_considered": 63,
     "window_hours": 24,
     "model": "opus",
     "fallback_model": "sonnet",
@@ -1267,11 +1496,10 @@
       "claude-opus-5"
     ],
     "model_calls": 3,
-    "model_cost_usd": 1.61,
-    "model_duration_ms": 293333,
+    "model_cost_usd": 1.8544,
+    "model_duration_ms": 343306,
     "local_from": null,
     "feed_failures": [
-      "SANS Internet Storm Center",
       "Pittsburgh Post-Gazette",
       "Post-Gazette Arts & Entertainment",
       "Post-Gazette Music",
