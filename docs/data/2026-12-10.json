@@ -1,0 +1,1282 @@
+{
+  "date": "2026-12-10",
+  "headline": "Attackers exploit zero-days in Cisco, Fortinet, and F5 appliances as NemesIIS exploitation turns widespread and a second IIS flaw, IIS2Bleed, surfaces.",
+  "emerging_trends": [
+    {
+      "text": "Security appliances keep failing first: attackers exploited Cisco Secure Email Gateway, FortiManager, and BIG-IP this week, turning defensive hardware into the fastest route inside.",
+      "topic_title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws",
+      "link_phrase": "FortiManager",
+      "_anchor": "trend-1"
+    },
+    {
+      "text": "Dolos image attacks, a Claude Cowork sandbox escape, and hijacked OpenCode agents show adversaries now treat AI assistants as both target and weapon.",
+      "topic_title": "Attackers Hide Prompts in Images, Escape Claude Sandbox",
+      "link_phrase": "Dolos",
+      "_anchor": "trend-2"
+    },
+    {
+      "text": "Public benefit systems have become a soft target, with unemployment portals dark across 17 states and the United States Labor Department running a criminal probe.",
+      "topic_title": "Hackers Hijack Unemployment Portals in 17 States",
+      "link_phrase": "unemployment portals",
+      "_anchor": "trend-3"
+    }
+  ],
+  "topics": [
+    {
+      "title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "Cisco, Fortinet, and F5 each warned this week that attackers are exploiting flaws in Secure Email Gateway, FortiManager, and BIG-IP Access Policy Manager.",
+      "why_it_matters": "All three products sit at the network edge and handle mail, firewall management, and remote access, giving attackers root or code execution without credentials.",
+      "details": [
+        {
+          "label": "What to do",
+          "text": "Patch Cisco AsyncOS against CVE-2026-131530, a code injection in the Anti-Spam engine triggered by a crafted email header. F5 fixed CVE-2026-144435 in AI Guardrails and AI Red Team."
+        },
+        {
+          "label": "Zoom in",
+          "text": "Fortinet's CVE-2026-147577 is a critical improper authentication bug in FortiManager, exploitable through crafted HTTP or HTTPS requests."
+        }
+      ],
+      "tags": [
+        "zero-day",
+        "patch",
+        "exploitation"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/"
+        },
+        {
+          "source": "SecurityWeek",
+          "title": "Fortinet Warns of Exploited FortiManager Vulnerability",
+          "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+          "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+        },
+        {
+          "source": "Help Net Security",
+          "title": "Attackers exploit Cisco Secure Email Gateway flaw that enables root access (CVE-2026-131530)",
+          "url": "https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/"
+        }
+      ],
+      "_anchor": "i-c7bf1a67ef"
+    },
+    {
+      "title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "Threat actors escalated ASP.NET flaw CVE-2026-142748 to widespread attacks, and researchers disclosed a second Microsoft bug, IIS2Bleed, tracked as CVE-2026-145705.",
+      "why_it_matters": "IIS2Bleed leaks server memory and ASP.NET machine keys, which attackers convert into remote code execution on Windows web servers running Internet Information Services.",
+      "details": [
+        {
+          "label": "What to do",
+          "text": "Install Microsoft's December 8 updates for both flaws. Cisco Talos and Palo Alto Networks Unit 42 published patching and detection guidance for the pre-authentication exploitation."
+        }
+      ],
+      "tags": [
+        "exploitation",
+        "patch",
+        "zero-day"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
+        },
+        {
+          "source": "BleepingComputer",
+          "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
+        },
+        {
+          "source": "Cisco Talos",
+          "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+          "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
+        },
+        {
+          "source": "Unit 42 (Palo Alto)",
+          "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        }
+      ],
+      "_anchor": "i-e25416299e"
+    },
+    {
+      "title": "Attackers Hide Prompts in Images, Escape Claude Sandbox",
+      "area": "AI Security",
+      "latest_developments": "Researchers disclosed Dolos, which hides malicious instructions inside images to hijack AI agents, plus a Linux bug that escapes the Claude Cowork sandbox to run code.",
+      "why_it_matters": "Both attacks execute through agents employees already trust, and only 7% of organizations using agents can trace what one did or stop it mid-job.",
+      "details": [
+        {
+          "label": "Zoom in",
+          "text": "Microsoft detailed a ClickFix campaign that uses a fake CAPTCHA to get cryptocurrency users to paste PowerShell, which then feeds instructions to the OpenCode agent."
+        },
+        {
+          "label": "By the numbers",
+          "text": "NVIDIA found 5.9% of 2,876 AI-written CUDA kernels that passed their tests still read out of bounds or raced on shared data."
+        }
+      ],
+      "tags": [
+        "ai",
+        "prompt injection"
+      ],
+      "sources": [
+        {
+          "source": "Dark Reading",
+          "title": "'Dolos' AI Attack Hides Malicious Instructions Inside Images",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+        },
+        {
+          "source": "Dark Reading",
+          "title": "Linux Bug Enables Sandbox Escape in Claude Cowork",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+        },
+        {
+          "source": "Help Net Security",
+          "title": "AI-written CUDA kernels can pass their tests and still be unsafe",
+          "url": "https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/"
+        }
+      ],
+      "_anchor": "i-c80671ee59"
+    },
+    {
+      "title": "Researchers Break glibc, gVisor, and Apache Defenses",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "glibc maintainers disclosed CVE-2026-136270, a privilege escalation bug dating to November 2000, and Xint chained four gVisor flaws to gain root on the host.",
+      "why_it_matters": "The bugs break boundaries defenders rely on: setuid programs on every major Linux distribution and Google's sandbox for running untrusted container images.",
+      "details": [
+        {
+          "label": "What to do",
+          "text": "Ubuntu and Debian already shipped fixed glibc packages, and gVisor's last fix landed in the past week. Apache HTTP Server 2.4.72 closes a critical HTTP/2 memory corruption flaw."
+        },
+        {
+          "label": "Yes, but",
+          "text": "The Apache flaw hits only servers that enable HTTP/2 and perform reverse DNS lookups of client addresses."
+        }
+      ],
+      "tags": [
+        "patch",
+        "linux",
+        "open source"
+      ],
+      "sources": [
+        {
+          "source": "The Hacker News",
+          "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+          "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
+          "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+        },
+        {
+          "source": "The Hacker News",
+          "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+          "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"
+        }
+      ],
+      "_anchor": "i-948d6f5b32"
+    },
+    {
+      "title": "Caspian Raven Spies on Central Asian Energy",
+      "area": "Nation-State Activity",
+      "latest_developments": "Check Point Research exposed Caspian Raven, a Russian state-aligned espionage campaign against 36 energy, defense, government, and aviation organizations across Central Asia and the Caucasus.",
+      "why_it_matters": "The targets span Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye, placing Russian collection inside the energy producers and defense ministries of its neighbors.",
+      "details": [],
+      "tags": [
+        "apt",
+        "espionage"
+      ],
+      "sources": [
+        {
+          "source": "The Hacker News",
+          "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+          "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+        },
+        {
+          "source": "The Record",
+          "title": "Russia-linked cyber spies target defense and energy organizations in Kazakhstan and Uzbekistan",
+          "url": "https://therecord.media/cyber-espionage-targets-defense-and-energy-kazakhstan-uzbekistan"
+        }
+      ],
+      "_anchor": "i-9bb4bb039a"
+    },
+    {
+      "title": "Hackers Hijack Unemployment Portals in 17 States",
+      "area": "Public Sector Security",
+      "latest_developments": "The Texas Workforce Commission and Maryland confirmed cyber incidents behind dark unemployment portals, and the United States Labor Department opened a criminal probe covering at least 17 states.",
+      "why_it_matters": "Claimant accounts hold Social Security numbers and bank details, and the outages cut off benefit payments for people who depend on them weekly.",
+      "details": [
+        {
+          "label": "Between the lines",
+          "text": "Reports of hijacked claimant accounts preceded the Texas confirmation. The portal there has been down for days."
+        }
+      ],
+      "tags": [
+        "breach",
+        "fraud",
+        "public sector"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+          "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+        }
+      ],
+      "_anchor": "i-081b0cf5ae"
+    },
+    {
+      "title": "Border System Flaws Expose World Leaders' Passports",
+      "area": "Data Breaches",
+      "latest_developments": "Wired reported that vulnerabilities in the border systems of six countries exposed passport data on millions of travelers, including government officials, top executives, and celebrities.",
+      "why_it_matters": "Some of the flaws let attackers alter traveler records, which turns a data leak into a chance to manipulate who crosses a border.",
+      "details": [],
+      "tags": [
+        "breach",
+        "government"
+      ],
+      "sources": [
+        {
+          "source": "Wired Security",
+          "title": "The Passport Data of World Leaders Was Exposed by Flaws in Border Systems",
+          "url": "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems/"
+        }
+      ],
+      "_anchor": "i-62dc4d6d73"
+    }
+  ],
+  "markets": [
+    {
+      "label": "S&P 500",
+      "value": "7,288.15",
+      "pct": "-0.5%",
+      "arrow": "▼"
+    },
+    {
+      "label": "Dow",
+      "value": "50,762.45",
+      "pct": "-0.1%",
+      "arrow": "▼"
+    },
+    {
+      "label": "Nasdaq",
+      "value": "24,175.07",
+      "pct": "-0.7%",
+      "arrow": "▼"
+    },
+    {
+      "label": "WTI crude",
+      "value": "82.68",
+      "pct": "-2.2%",
+      "arrow": "▼"
+    },
+    {
+      "label": "EUR/USD",
+      "value": "1.0843",
+      "pct": "-0.7%",
+      "arrow": "▼"
+    },
+    {
+      "label": "GBP/USD",
+      "value": "1.2997",
+      "pct": "-0.6%",
+      "arrow": "▼"
+    },
+    {
+      "label": "USD/JPY",
+      "value": "160.66",
+      "pct": "+0.6%",
+      "arrow": "▲"
+    }
+  ],
+  "weather": [
+    "Today: Mostly Sunny, high 50F.",
+    "Tonight: Mostly Cloudy, low 35F.",
+    "Friday: Light Rain Likely then Chance Rain And Snow, high 42F."
+  ],
+  "sports": [
+    {
+      "team": "Steelers",
+      "record": "8-4",
+      "games": [],
+      "next": {
+        "matchup": "Steelers @ Jaguars",
+        "when": "Mon Dec 14, 8:15 PM",
+        "url": "https://plaintextsports.com/nfl/2026/week14/pit-jax"
+      },
+      "source": "ESPN"
+    },
+    {
+      "team": "Penguins",
+      "record": "12-17",
+      "games": [],
+      "next": {
+        "matchup": "Penguins @ Panthers",
+        "when": "Thu Dec 10, 7:00 PM",
+        "url": "https://plaintextsports.com/nhl/2026-12-10/pit-fla"
+      },
+      "source": "ESPN"
+    }
+  ],
+  "local": {
+    "business_politics": [
+      {
+        "title": "Putin Vows Crimea Expansion, Kaliningrad Buildup",
+        "latest_developments": "President Vladimir Putin used his annual year-end news conference Thursday to pledge an expanded Crimea land corridor and a fortified Kaliningrad, with a veiled nuclear threat to European states.",
+        "why_it_matters": "The threats raise escalation risk on NATO's eastern flank and complicate any negotiated end to the nearly five-year war in Ukraine.",
+        "details": [
+          {
+            "label": "The big picture",
+            "text": "The Economist reports Russia is answering a souring war economy with harsher repression, as spending on the military squeezes civilian businesses."
+          }
+        ],
+        "sources": [
+          {
+            "source": "FT Home",
+            "title": "Putin vows to expand Crimea corridor and fortify Kaliningrad",
+            "url": "https://www.ft.com/content/2aa21dbb-b39a-4cd3-bfa7-e2057910fa5c?syn-25a6b1a6=1"
+          },
+          {
+            "source": "The Economist",
+            "title": "Russia is responding to a souring economy with greater repression",
+            "url": "https://www.economist.com/briefing/2026/12/10/russia-is-responding-to-a-souring-economy-with-greater-repression"
+          },
+          {
+            "source": "The Economist",
+            "title": "How Putin's war is wrecking Russia",
+            "url": "https://www.economist.com/leaders/2026/12/10/how-putins-war-is-wrecking-russia"
+          }
+        ],
+        "_anchor": "i-bfbc672a8d"
+      },
+      {
+        "title": "Hawkish Fed Projections Knock Global Markets",
+        "latest_developments": "Nasdaq 100 and S&P 500 futures pointed lower Thursday, the dollar firmed, and gold slipped below $3,800 a troy ounce after the Federal Reserve signaled more rate rises.",
+        "why_it_matters": "Higher-for-longer United States rates lift funding costs worldwide and pressure the artificial-intelligence trade that has carried this year's equity gains.",
+        "details": [
+          {
+            "label": "By the numbers",
+            "text": "Eurozone bond yields edged lower and the euro retreated. November inflation data due Thursday is expected to show cooling, with the annual rate still at 3.7%."
+          },
+          {
+            "label": "Yes, but",
+            "text": "Asian equity markets closed mostly higher, taking the quarter-point hike in stride as artificial-intelligence shares gained."
+          }
+        ],
+        "sources": [
+          {
+            "source": "FT World",
+            "title": "US stocks set to fall as forecasts show more rate rises to come",
+            "url": "https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1"
+          },
+          {
+            "source": "WSJ Markets",
+            "title": "Stock Futures Slide as AI Worries, Hawkish Fed Drag on Sentiment",
+            "url": "https://www.wsj.com/finance/commodities-futures/stock-futures-slide-as-ai-worries-hawkish-fed-drag-on-sentiment-f81f817b?mod=rss_markets_main"
+          },
+          {
+            "source": "WSJ Markets",
+            "title": "Dollar Firms as Fed Hikes Rates, Signals Further Tightening",
+            "url": "https://www.wsj.com/finance/currencies/too-early-to-bet-against-the-dollar-a585c677?mod=rss_markets_main"
+          },
+          {
+            "source": "WSJ Markets",
+            "title": "Gold Falls as Traders Assess Fed Signals for Next Year",
+            "url": "https://www.wsj.com/finance/commodities-futures/gold-prices-fall-amid-inflation-concerns-4a6ffd3f?mod=rss_markets_main"
+          }
+        ],
+        "_anchor": "i-239a1c87ec"
+      }
+    ],
+    "business": [
+      {
+        "title": "Westmoreland Mall Foot Traffic Rises 6%",
+        "latest_developments": "Holiday foot traffic at Westmoreland Mall along Route 30 in Hempfield is running 6% higher than last season, TribLive reported Thursday, with shoppers noticing busier aisles Wednesday.",
+        "why_it_matters": "The gain gives mall tenants in Westmoreland County a revenue cushion during the final two weeks before Christmas.",
+        "details": [
+          {
+            "label": "The big picture",
+            "text": "The increase tracks a broader rebound in in-person shopping after years of online share gains."
+          }
+        ],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Holiday foot traffic rises 6% at Westmoreland Mall as in-person shopping rebounds",
+            "url": "https://triblive.com/local/westmoreland/holiday-foot-traffic-rises-6-at-westmoreland-mall-as-in-person-shopping-rebounds/"
+          }
+        ],
+        "_anchor": "i-feee1217a8"
+      },
+      {
+        "title": "National Aviary Breaks Ground in Fox Chapel",
+        "latest_developments": "The National Aviary has broken ground on its new Fox Chapel campus, which it says will expand research and teaching programs with worldwide reach, WTAE reported Thursday.",
+        "why_it_matters": "The project gives Pittsburgh's North Side bird institution a second site and pushes it further into scientific research and education.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WTAE",
+            "title": "National Aviary looking for more research and teaching opportunities with Fox Chapel expansion",
+            "url": "https://www.wtae.com/article/national-aviary-fox-chapel-expansion/74657975"
+          }
+        ],
+        "_anchor": "i-6bc70dfc20"
+      },
+      {
+        "title": "Plum Storage Opens Penn Township Facility",
+        "latest_developments": "Plum Storage opened a self-storage facility off Sandy Hill Road in Penn Township that includes an indoor pickleball court, TribLive reported Thursday.",
+        "why_it_matters": "Westmoreland County renters gain storage capacity plus year-round court access, an amenity few storage operators offer.",
+        "details": [],
+        "sources": [
+          {
+            "source": "TribLive",
+            "title": "Plum Storage opens location in Penn Township featuring indoor pickleball court",
+            "url": "https://triblive.com/business/plum-storage-opens-location-in-penn-township-featuring-indoor-pickleball-court/"
+          }
+        ],
+        "_anchor": "i-82c05384c8"
+      }
+    ],
+    "around_town": [
+      {
+        "title": "Hallam Will Not Seek County Reelection",
+        "latest_developments": "Allegheny County Councilwoman at-large Bethany Hallam said she will not run for reelection next year, WTAE reported Wednesday night.",
+        "why_it_matters": "Her exit opens one of two countywide at-large council seats on the 2027 ballot and ends a high-profile tenure on the 15-member body.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WTAE",
+            "title": "Bethany Hallam, Allegheny County Councilwoman at-large chooses, to not seek reelection",
+            "url": "https://www.wtae.com/article/bethany-hallam-not-seek-reeleciton/74658214"
+          }
+        ],
+        "_anchor": "i-1716155058"
+      },
+      {
+        "title": "Highlands Extends Remote Classes Through Friday",
+        "latest_developments": "The Highlands School District announced Wednesday evening that students will learn remotely Thursday and Friday, stretching the fallout from its technology security incident to a second week.",
+        "why_it_matters": "Families in the Natrona Heights-based district face another four days without in-person instruction, and the district still has not said what the attackers accessed.",
+        "details": [
+          {
+            "label": "What they're saying",
+            "text": "TribLive's editorial board argued Thursday that families and taxpayers deserve answers about cyberattacks on school computer systems."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Highlands School District operating on remote instruction to close the week",
+            "url": "https://www.wpxi.com/news/local/highlands-school-district-operating-remote-instruction-tuesday-wednesday/6RL7BGCWORCEDPWC7JRWELHLVE/"
+          },
+          {
+            "source": "TribLive",
+            "title": "Editorial: People deserve answers about cyberattacks",
+            "url": "https://triblive.com/opinion/editorial-people-deserve-answers-about-cyberattacks/"
+          }
+        ],
+        "_anchor": "i-e57a71aa1c"
+      },
+      {
+        "title": "Disabled Riders Say Transit Left Them Behind",
+        "latest_developments": "PublicSource reported Thursday that disabled Pittsburgh Regional Transit riders, among them Damitra Penny-Harris, say service changes turned her 20-minute ride on the 54 to Oakland into an hour.",
+        "why_it_matters": "Riders who depend on specific routes and accessible stops absorb the cost of PRT's bus network redesign, limiting access to jobs and medical care.",
+        "details": [],
+        "sources": [
+          {
+            "source": "PublicSource",
+            "title": "Some disabled riders say they've been left behind by public transit",
+            "url": "https://www.publicsource.org/prt-disabled-riders-accessibility/"
+          }
+        ],
+        "_anchor": "i-b2942ec0c4"
+      }
+    ],
+    "events": [
+      {
+        "title": "City Paper Lists Week's Top Events",
+        "latest_developments": "Pittsburgh City Paper published its event picks Thursday, led by a Sufjan Stevens celebration, a burlesque show, a skating session with Santa, and a seasonal museum soiree.",
+        "why_it_matters": "The roundup gives readers a curated slate of holiday-season concerts, shows, and skating for the week ahead.",
+        "details": [
+          {
+            "label": "When",
+            "text": "The listings run Thursday, December 10 through Wednesday, December 16."
+          }
+        ],
+        "sources": [
+          {
+            "source": "Pittsburgh City Paper",
+            "title": "Pittsburgh's top events: Thu., Dec. 10-Wed., Dec. 16",
+            "url": "https://www.pghcitypaper.com/listings/this-weeks-top-events/pittsburghs-top-events-thu-dec-10-wed-dec-16/"
+          }
+        ],
+        "_anchor": "i-15e96cd82b"
+      }
+    ],
+    "around_teams": [
+      {
+        "title": "Steelers Post Sights and Sounds From Texans Win",
+        "latest_developments": "The Steelers' YouTube channel released its Sights and Sounds film late Wednesday, an exclusive behind-the-scenes look at the Week 13 home win over the Houston Texans.",
+        "why_it_matters": "The team channel is leaning on throwback-week footage to build interest before a prime-time road test that shapes the AFC North race.",
+        "details": [
+          {
+            "label": "What's next",
+            "text": "Pittsburgh plays at the Jacksonville Jaguars on Monday, December 14 at 8:15 p.m. ET on ESPN, the game the channel has promoted in a run of shorts."
+          }
+        ],
+        "sources": [
+          {
+            "source": "Pittsburgh Steelers (YouTube)",
+            "title": "Sights & Sounds: Week 13 Win vs Texans | Pittsburgh Steelers",
+            "url": "https://www.youtube.com/watch?v=Kr9WVpV_Esg"
+          },
+          {
+            "source": "Pittsburgh Steelers (YouTube)",
+            "title": "Cam is us 😱 📺: #PITvsJAX 12/14 at 8:15 PM ET on ESPN",
+            "url": "https://www.youtube.com/shorts/z3IEVyO6H20"
+          }
+        ],
+        "_anchor": "i-7253502224"
+      }
+    ],
+    "team_usa": [
+      {
+        "title": "USWNT Enters Friday Draw, 29 Teams Set",
+        "latest_developments": "ESPN reported Thursday that 29 of 32 teams are confirmed for the 2027 Women's World Cup, leaving three berths open when FIFA stages the draw Friday, December 11.",
+        "why_it_matters": "The draw sets Emma Hayes' United States team's group and its route to the knockout rounds roughly six months before the tournament.",
+        "details": [
+          {
+            "label": "What to watch",
+            "text": "Under the seeding format, the Americans could meet Spain in the semifinals, so the pot placements matter more than the group opponents."
+          }
+        ],
+        "sources": [
+          {
+            "source": "ESPN Soccer",
+            "title": "2027 Women's World Cup: One thing to know about the 29 qualified teams' tactics",
+            "url": "https://www.espn.com/soccer/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis"
+          },
+          {
+            "source": "ESPN Soccer",
+            "title": "Women's World Cup draw: How it works, why U.S. could face Spain in semifinals",
+            "url": "https://www.espn.com/soccer/story/_/id/50685291/2027-women-world-cup-draw-uswnt-procedure"
+          }
+        ],
+        "_anchor": "i-e0ca2aa4a7"
+      }
+    ],
+    "reading": [
+      {
+        "author": "Stratechery",
+        "title": "An Interview With Mark Gurman About Covering Apple's Past and Future",
+        "url": "https://stratechery.com/2026/an-interview-with-mark-gurman-about-covering-apples-past-and-future/",
+        "summary": "Ben Thompson interviews Mark Gurman on Apple's risk aversion, why its focus on apps may cause it to miss the agentic future, and John Ternus' challenge.",
+        "_anchor": "i-2c97930731"
+      },
+      {
+        "author": "Ed Zitron",
+        "title": "The Great SiliConspiracy",
+        "url": "https://www.wheresyoured.at/the-great-siliconspiracy/",
+        "summary": "Zitron takes aim at what he calls a Silicon Valley conspiracy, extending his running investigation of the artificial-intelligence industry's finances.",
+        "_anchor": "i-bd928b89b6"
+      }
+    ]
+  },
+  "glance": [
+    {
+      "kind": "Trend",
+      "status": null,
+      "text": "Cisco, Fortinet and F5 bugs are under active attack while NemesIIS exploitation scales and IIS2Bleed emerges, turning defensive edge gear into the fastest way in.",
+      "links": [
+        {
+          "anchor": "i-c7bf1a67ef",
+          "phrase": "Cisco",
+          "start": 0,
+          "end": 5,
+          "title": "Attackers Exploit Cisco, Fortinet, and F5 Flaws"
+        },
+        {
+          "anchor": "i-e25416299e",
+          "phrase": "IIS2Bleed",
+          "start": 91,
+          "end": 100,
+          "title": "Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges"
+        }
+      ]
+    },
+    {
+      "kind": "Trend",
+      "status": null,
+      "text": "Sandbox walls are cracking: Dolos hides prompts in images to hijack AI agents, a Linux bug escapes Claude Cowork, and four gVisor flaws win host root.",
+      "links": [
+        {
+          "anchor": "i-c80671ee59",
+          "phrase": "Dolos",
+          "start": 28,
+          "end": 33,
+          "title": "Attackers Hide Prompts in Images, Escape Claude Sandbox"
+        },
+        {
+          "anchor": "i-948d6f5b32",
+          "phrase": "gVisor",
+          "start": 123,
+          "end": 129,
+          "title": "Researchers Break glibc, gVisor, and Apache Defenses"
+        }
+      ]
+    },
+    {
+      "kind": "Update",
+      "status": "new",
+      "text": "Hacked unemployment portals stay dark across 17 states under a Labor Department criminal probe, while Highlands stretches remote classes into a second week.",
+      "links": [
+        {
+          "anchor": "i-081b0cf5ae",
+          "phrase": "unemployment portals",
+          "start": 7,
+          "end": 27,
+          "title": "Hackers Hijack Unemployment Portals in 17 States"
+        },
+        {
+          "anchor": "i-e57a71aa1c",
+          "phrase": "Highlands",
+          "start": 102,
+          "end": 111,
+          "title": "Highlands Extends Remote Classes Through Friday"
+        }
+      ]
+    },
+    {
+      "kind": "Update",
+      "status": "new",
+      "text": "Check Point tied Caspian Raven to spying on 36 Central Asian energy and defense targets, as border system flaws exposed millions of travelers' passports.",
+      "links": [
+        {
+          "anchor": "i-9bb4bb039a",
+          "phrase": "Caspian Raven",
+          "start": 17,
+          "end": 30,
+          "title": "Caspian Raven Spies on Central Asian Energy"
+        },
+        {
+          "anchor": "i-62dc4d6d73",
+          "phrase": "border system",
+          "start": 92,
+          "end": 105,
+          "title": "Border System Flaws Expose World Leaders' Passports"
+        }
+      ]
+    },
+    {
+      "kind": "Update",
+      "status": "new",
+      "text": "Putin vowed a wider Crimea corridor and a fortified Kaliningrad, while hawkish Fed projections knocked futures lower and pushed gold below $3,800.",
+      "links": [
+        {
+          "anchor": "i-bfbc672a8d",
+          "phrase": "Putin",
+          "start": 0,
+          "end": 5,
+          "title": "Putin Vows Crimea Expansion, Kaliningrad Buildup"
+        },
+        {
+          "anchor": "i-239a1c87ec",
+          "phrase": "hawkish Fed",
+          "start": 71,
+          "end": 82,
+          "title": "Hawkish Fed Projections Knock Global Markets"
+        }
+      ]
+    },
+    {
+      "kind": "Update",
+      "status": "new",
+      "text": "Westmoreland Mall holiday traffic runs 6% above last season, the National Aviary broke ground in Fox Chapel, and Plum Storage opened with a pickleball court.",
+      "links": [
+        {
+          "anchor": "i-feee1217a8",
+          "phrase": "Westmoreland Mall",
+          "start": 0,
+          "end": 17,
+          "title": "Westmoreland Mall Foot Traffic Rises 6%"
+        },
+        {
+          "anchor": "i-6bc70dfc20",
+          "phrase": "National Aviary",
+          "start": 65,
+          "end": 80,
+          "title": "National Aviary Breaks Ground in Fox Chapel"
+        },
+        {
+          "anchor": "i-82c05384c8",
+          "phrase": "Plum Storage",
+          "start": 113,
+          "end": 125,
+          "title": "Plum Storage Opens Penn Township Facility"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "feed_health": {
+    "groups": [
+      {
+        "group": "security",
+        "label": "Security",
+        "feeds": 24,
+        "loaded": 23,
+        "window_hours": 24,
+        "in_window": 61,
+        "failed": [
+          {
+            "name": "SANS Internet Storm Center",
+            "error": "ExpatError: syntax error: line 1, column 0"
+          }
+        ],
+        "empty": [
+          "Krebs on Security",
+          "CISA Advisories",
+          "Ars Technica Security",
+          "Securelist (Kaspersky)",
+          "Sophos News",
+          "Google Online Security Blog",
+          "Microsoft Security Blog",
+          "Google Project Zero",
+          "The DFIR Report",
+          "Kim Zetter (Zero Day)",
+          "Frank on Fraud"
+        ],
+        "per_feed": {
+          "The Hacker News": {
+            "items": 50,
+            "in_window": 10,
+            "contributed": 10
+          },
+          "BleepingComputer": {
+            "items": 15,
+            "in_window": 10,
+            "contributed": 10
+          },
+          "Krebs on Security": {
+            "items": 10,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Schneier on Security": {
+            "items": 10,
+            "in_window": 1,
+            "contributed": 1
+          },
+          "Dark Reading": {
+            "items": 50,
+            "in_window": 5,
+            "contributed": 5
+          },
+          "SecurityWeek": {
+            "items": 10,
+            "in_window": 10,
+            "contributed": 10
+          },
+          "SANS Internet Storm Center": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "CISA Advisories": {
+            "items": 30,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "The Record": {
+            "items": 5,
+            "in_window": 5,
+            "contributed": 5
+          },
+          "Ars Technica Security": {
+            "items": 20,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Help Net Security": {
+            "items": 10,
+            "in_window": 10,
+            "contributed": 10
+          },
+          "Securelist (Kaspersky)": {
+            "items": 10,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Sophos News": {
+            "items": 9,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Unit 42 (Palo Alto)": {
+            "items": 15,
+            "in_window": 2,
+            "contributed": 2
+          },
+          "Google Online Security Blog": {
+            "items": 25,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Cisco Talos": {
+            "items": 15,
+            "in_window": 1,
+            "contributed": 1
+          },
+          "Graham Cluley": {
+            "items": 20,
+            "in_window": 1,
+            "contributed": 1
+          },
+          "Microsoft Security Blog": {
+            "items": 10,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Google Project Zero": {
+            "items": 7,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "The DFIR Report": {
+            "items": 10,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Kim Zetter (Zero Day)": {
+            "items": 15,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "404 Media": {
+            "items": 15,
+            "in_window": 3,
+            "contributed": 3
+          },
+          "Frank on Fraud": {
+            "items": 10,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Wired Security": {
+            "items": 20,
+            "in_window": 3,
+            "contributed": 3
+          }
+        }
+      },
+      {
+        "group": "pittsburgh",
+        "label": "Pittsburgh",
+        "feeds": 9,
+        "loaded": 8,
+        "window_hours": 48,
+        "in_window": 60,
+        "failed": [
+          {
+            "name": "Pittsburgh Post-Gazette",
+            "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
+          }
+        ],
+        "empty": [],
+        "per_feed": {
+          "TribLive": {
+            "items": 25,
+            "in_window": 25,
+            "contributed": 25
+          },
+          "Pittsburgh Post-Gazette": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "PublicSource": {
+            "items": 10,
+            "in_window": 5,
+            "contributed": 1
+          },
+          "Pittsburgh City Paper": {
+            "items": 10,
+            "in_window": 3,
+            "contributed": 2
+          },
+          "NEXTpittsburgh": {
+            "items": 10,
+            "in_window": 2,
+            "contributed": 1
+          },
+          "Pittsburgh Magazine": {
+            "items": 30,
+            "in_window": 5,
+            "contributed": 0
+          },
+          "KDKA": {
+            "items": 30,
+            "in_window": 29,
+            "contributed": 6
+          },
+          "WPXI": {
+            "items": 15,
+            "in_window": 15,
+            "contributed": 7
+          },
+          "WTAE": {
+            "items": 20,
+            "in_window": 20,
+            "contributed": 18
+          }
+        }
+      },
+      {
+        "group": "bizpol",
+        "label": "Business and Politics",
+        "feeds": 8,
+        "loaded": 8,
+        "window_hours": 36,
+        "in_window": 60,
+        "failed": [],
+        "empty": [],
+        "per_feed": {
+          "WSJ World News": {
+            "items": 70,
+            "in_window": 22,
+            "contributed": 2
+          },
+          "WSJ Markets": {
+            "items": 61,
+            "in_window": 31,
+            "contributed": 14
+          },
+          "WSJ US Business": {
+            "items": 85,
+            "in_window": 53,
+            "contributed": 7
+          },
+          "WSJ Politics": {
+            "items": 21,
+            "in_window": 12,
+            "contributed": 3
+          },
+          "The Economist": {
+            "items": 300,
+            "in_window": 21,
+            "contributed": 8
+          },
+          "FT Home": {
+            "items": 10,
+            "in_window": 10,
+            "contributed": 5
+          },
+          "FT World": {
+            "items": 25,
+            "in_window": 25,
+            "contributed": 19
+          },
+          "FT Markets": {
+            "items": 25,
+            "in_window": 25,
+            "contributed": 2
+          }
+        }
+      },
+      {
+        "group": "events",
+        "label": "Events",
+        "feeds": 4,
+        "loaded": 2,
+        "window_hours": 120,
+        "in_window": 1,
+        "failed": [
+          {
+            "name": "Post-Gazette Arts & Entertainment",
+            "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
+          },
+          {
+            "name": "Post-Gazette Music",
+            "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
+          }
+        ],
+        "empty": [],
+        "per_feed": {
+          "Post-Gazette Arts & Entertainment": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Post-Gazette Music": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "NEXTpittsburgh Events": {
+            "items": 10,
+            "in_window": 1,
+            "contributed": 1
+          },
+          "NEXTpittsburgh Arts & Entertainment": {
+            "items": 10,
+            "in_window": 1,
+            "contributed": 0
+          }
+        }
+      },
+      {
+        "group": "sports_media",
+        "label": "Sports media",
+        "feeds": 6,
+        "loaded": 4,
+        "window_hours": 96,
+        "in_window": 20,
+        "failed": [
+          {
+            "name": "Post-Gazette Pirates",
+            "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
+          },
+          {
+            "name": "Post-Gazette Steelers",
+            "error": "ForbiddenXMLError: DTD or entity declarations are not allowed"
+          }
+        ],
+        "empty": [],
+        "per_feed": {
+          "Footbahlin with Ben Roethlisberger": {
+            "items": 152,
+            "in_window": 1,
+            "contributed": 0
+          },
+          "Not Just Football with Cam Heyward": {
+            "items": 15,
+            "in_window": 4,
+            "contributed": 4
+          },
+          "Pittsburgh Steelers (YouTube)": {
+            "items": 15,
+            "in_window": 15,
+            "contributed": 15
+          },
+          "Ben Roethlisberger / Channel Seven (YouTube)": {
+            "items": 15,
+            "in_window": 1,
+            "contributed": 1
+          },
+          "Post-Gazette Pirates": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          },
+          "Post-Gazette Steelers": {
+            "items": 0,
+            "in_window": 0,
+            "contributed": 0
+          }
+        }
+      },
+      {
+        "group": "team_usa",
+        "label": "Team USA",
+        "feeds": 3,
+        "loaded": 3,
+        "window_hours": 72,
+        "in_window": 29,
+        "failed": [],
+        "empty": [
+          "Guardian Olympics"
+        ],
+        "per_feed": {
+          "ESPN Soccer": {
+            "items": 26,
+            "in_window": 26,
+            "contributed": 26
+          },
+          "ESPN Olympics": {
+            "items": 25,
+            "in_window": 3,
+            "contributed": 3
+          },
+          "Guardian Olympics": {
+            "items": 20,
+            "in_window": 0,
+            "contributed": 0
+          }
+        }
+      },
+      {
+        "group": "reading",
+        "label": "Reading",
+        "feeds": 3,
+        "loaded": 3,
+        "window_hours": 336,
+        "in_window": 12,
+        "failed": [],
+        "empty": [
+          "Cal Newport"
+        ],
+        "per_feed": {
+          "Ed Zitron": {
+            "items": 15,
+            "in_window": 3,
+            "contributed": 3
+          },
+          "Stratechery": {
+            "items": 10,
+            "in_window": 10,
+            "contributed": 9
+          },
+          "Cal Newport": {
+            "items": 8,
+            "in_window": 0,
+            "contributed": 0
+          }
+        }
+      }
+    ],
+    "aux": [
+      {
+        "label": "Markets (Yahoo Finance)",
+        "ok": true,
+        "detail": "7 of 7 rows"
+      },
+      {
+        "label": "Weather (NWS)",
+        "ok": true,
+        "detail": "3 forecast periods"
+      },
+      {
+        "label": "Scores (ESPN, plaintextsports)",
+        "ok": true,
+        "detail": "2 teams via ESPN"
+      }
+    ],
+    "cli": {
+      "models": [
+        "claude-opus-5"
+      ],
+      "usage": {
+        "claude-opus-5": {
+          "inputTokens": 6,
+          "outputTokens": 25798,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 96505,
+          "webSearchRequests": 0,
+          "costUSD": 1.6100299999999999,
+          "contextWindow": 3000000,
+          "maxOutputTokens": 192000,
+          "thinkingTokens": 15231
+        }
+      },
+      "cost_usd": 1.6100299999999999,
+      "duration_ms": 293333,
+      "calls": 3
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-10 07:05 EST",
+    "items_considered": 61,
+    "window_hours": 24,
+    "model": "opus",
+    "fallback_model": "sonnet",
+    "feeds": {
+      "security": [
+        "The Hacker News",
+        "BleepingComputer",
+        "Krebs on Security",
+        "Schneier on Security",
+        "Dark Reading",
+        "SecurityWeek",
+        "SANS Internet Storm Center",
+        "CISA Advisories",
+        "The Record",
+        "Ars Technica Security",
+        "Help Net Security",
+        "Securelist (Kaspersky)",
+        "Sophos News",
+        "Unit 42 (Palo Alto)",
+        "Google Online Security Blog",
+        "Cisco Talos",
+        "Graham Cluley",
+        "Microsoft Security Blog",
+        "Google Project Zero",
+        "The DFIR Report",
+        "Kim Zetter (Zero Day)",
+        "404 Media",
+        "Frank on Fraud",
+        "Wired Security"
+      ],
+      "pittsburgh": [
+        "TribLive",
+        "Pittsburgh Post-Gazette",
+        "PublicSource",
+        "Pittsburgh City Paper",
+        "NEXTpittsburgh",
+        "Pittsburgh Magazine",
+        "KDKA",
+        "WPXI",
+        "WTAE"
+      ],
+      "bizpol": [
+        "WSJ World News",
+        "WSJ Markets",
+        "WSJ US Business",
+        "WSJ Politics",
+        "The Economist",
+        "FT Home",
+        "FT World",
+        "FT Markets"
+      ],
+      "events": [
+        "Post-Gazette Arts & Entertainment",
+        "Post-Gazette Music",
+        "NEXTpittsburgh Events",
+        "NEXTpittsburgh Arts & Entertainment"
+      ],
+      "sports_media": [
+        "Footbahlin with Ben Roethlisberger",
+        "Not Just Football with Cam Heyward",
+        "Pittsburgh Steelers (YouTube)",
+        "Ben Roethlisberger / Channel Seven (YouTube)",
+        "Post-Gazette Pirates",
+        "Post-Gazette Steelers"
+      ],
+      "team_usa": [
+        "ESPN Soccer",
+        "ESPN Olympics",
+        "Guardian Olympics"
+      ],
+      "reading": [
+        "Ed Zitron",
+        "Stratechery",
+        "Cal Newport"
+      ]
+    },
+    "served_by": [
+      "claude-opus-5"
+    ],
+    "model_calls": 3,
+    "model_cost_usd": 1.61,
+    "model_duration_ms": 293333,
+    "local_from": null,
+    "feed_failures": [
+      "SANS Internet Storm Center",
+      "Pittsburgh Post-Gazette",
+      "Post-Gazette Arts & Entertainment",
+      "Post-Gazette Music",
+      "Post-Gazette Pirates",
+      "Post-Gazette Steelers"
+    ]
+  }
+}

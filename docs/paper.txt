@@ -1,571 +1,245 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Attackers race to exploit Microsoft's wormable NemesIIS flaw as CISA orders federal fixes and HashiCorp suspends Terraform cloud services.
+Attackers exploit zero-days in Cisco, Fortinet, and F5 appliances as NemesIIS exploitation turns widespread and a second IIS flaw, IIS2Bleed, surfaces.
 
-*Edition:* Wednesday, December 9, 2026, 7:37 PM EST
+*Edition:* Thursday, December 10, 2026, 7:05 AM EST
 
-*Inside:* 10 security, 31 business and local, 7 sports, 2 reading.
+*Inside:* 7 security, 9 business and local, 2 sports, 2 reading.
 
-*1 big thing:* Attackers Exploit NemesIIS Hours After Disclosure
+*1 big thing:* Attackers Exploit Cisco, Fortinet, and F5 Flaws
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Exploit code lands within hours, with NemesIIS attacked the day CISA listed CVE-2026-142748 and Ivanti honeypots struck a day after its CVSS 10.0 patch.
+*Trend:* Cisco, Fortinet and F5 bugs are under active attack while NemesIIS exploitation scales and IIS2Bleed emerges, turning defensive edge gear into the fastest way in.
 
-*New:* HashiCorp suspended HCP Terraform and Fortra revoked Cobalt Strike licenses after breaches, while 3,500 poisoned GitHub repos pushed Mops Stealer.
+*Trend:* Sandbox walls are cracking: Dolos hides prompts in images to hijack AI agents, a Linux bug escapes Claude Cowork, and four gVisor flaws win host root.
 
-*Trend:* AI keeps cutting the skill bar, as Turntag code alters safety settings on water utility controllers and ClickFix turns OpenCode agents into data thieves.
+*New:* Hacked unemployment portals stay dark across 17 states under a Labor Department criminal probe, while Highlands stretches remote classes into a second week.
 
-*Trend:* Extortion crews squeeze brands and aid groups: Nestle faces an $80 million demand, Woolworths halted online orders, UNHCR lost data on 660,000 refugees.
+*New:* Check Point tied Caspian Raven to spying on 36 Central Asian energy and defense targets, as border system flaws exposed millions of travelers' passports.
 
-*New:* The Fed hiked a quarter point and projected more in 2027, while Nvidia disclosed a Megaspeed subpoena and cut Jensen Huang's salary to $1.
+*New:* Putin vowed a wider Crimea corridor and a fortified Kaliningrad, while hawkish Fed projections knocked futures lower and pushed gold below $3,800.
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Attackers Exploit NemesIIS Hours After Disclosure
+Attackers Exploit Cisco, Fortinet, and F5 Flaws
 
-CISA added NemesIIS, CVE-2026-142748, to its Known Exploited Vulnerabilities catalog Wednesday, and the SANS Internet Storm Center raised Infocon to yellow after a full exploit went public.
+Cisco, Fortinet, and F5 each warned this week that attackers are exploiting flaws in Secure Email Gateway, FortiManager, and BIG-IP Access Policy Manager.
 
-*Why it matters:* A single unauthenticated HTTP request runs code on Exchange, SharePoint, RD Web Access, and Citrix portals built on IIS.
+*Why it matters:* All three products sit at the network edge and handle mail, firewall management, and remote access, giving attackers root or code execution without credentials.
 
-*Zoom in:* HWG Sababa and Equixly turned a second flaw, IIS2Bleed (CVE-2026-145705), into unauthenticated code execution by leaking ASP.NET cryptographic keys from HTTP.sys memory.
+*What to do:* Patch Cisco AsyncOS against CVE-2026-131530, a code injection in the Anti-Spam engine triggered by a crafted email header. F5 fixed CVE-2026-144435 in AI Guardrails and AI Red Team.
 
-*Yes, but:* December's updates skip the actively exploited Outlook Web Access zero-day.
+*Zoom in:* Fortinet's CVE-2026-147577 is a critical improper authentication bug in FortiManager, exploitable through crafted HTTP or HTTPS requests.
 
-*What to do:* Install December's updates on every IIS server running classic ASP.NET. .NET 5 and later are unaffected.
+Sources: BleepingComputer, SecurityWeek, The Hacker News, Help Net Security
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Ivanti, SAP, WatchGuard Patch Perfect-Score Flaws
+Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges
 
-A honeypot captured an exploit attempt against Ivanti IT Service Management a day after Ivanti disclosed a CVSS 10.0 remote code execution flaw.
+Threat actors escalated ASP.NET flaw CVE-2026-142748 to widespread attacks, and researchers disclosed a second Microsoft bug, IIS2Bleed, tracked as CVE-2026-145705.
 
-*Why it matters:* Ivanti ITSM and SAP Commerce Cloud sit at the network edge, handing unauthenticated attackers a direct route to internal systems and protected data.
+*Why it matters:* IIS2Bleed leaks server memory and ASP.NET machine keys, which attackers convert into remote code execution on Windows web servers running Internet Information Services.
 
-*Zoom in:* SAP's December release covered 24 vulnerabilities, including maximum-severity bugs in Commerce Cloud and the Kyma API Gateway.
+*What to do:* Install Microsoft's December 8 updates for both flaws. Cisco Talos and Palo Alto Networks Unit 42 published patching and detection guidance for the pre-authentication exploitation.
 
-*Yes, but:* Researchers say the specific bug the honeypot traffic targeted remains unclear.
-
-*What to do:* Patch Ivanti ITSM, SAP Commerce Cloud, and the Kyma API Gateway first, and hunt for exploit attempts in web logs.
-
-Sources: The Hacker News, BleepingComputer, SecurityWeek
-
-SECURITY | DATA BREACHES
-HashiCorp and Fortra Suspend Breached Services
-
-HashiCorp suspended its HCP Terraform cloud service after finding attackers in the environment, and Fortra confirmed the mass Cobalt Strike license revocation followed an AI-assisted cyberattack.
-
-*Why it matters:* Terraform provisions production cloud infrastructure for thousands of enterprises, and Fortra's response also pulled its email security and brand protection services offline.
-
-*Zoom in:* Bare metal provider Latitude.sh said a cyberattack disrupted its management platform and virtual machines, and the intrusion led to hacks of customer servers.
-
-*What to do:* Avoid automated upgrades of HashiCorp products, and verify every Cobalt Strike instance in your environment.
-
-Sources: BleepingComputer, Dark Reading, SecurityWeek
+Sources: BleepingComputer, Cisco Talos, Unit 42 (Palo Alto)
 
 SECURITY | AI SECURITY
-Attackers Hunt AI Coding Agents and MCP Servers
+Attackers Hide Prompts in Images, Escape Claude Sandbox
 
-A ClickFix campaign aimed at cryptocurrency users installs the legitimate OpenCode AI agent on Windows, then feeds it malicious instructions to steal data.
+Researchers disclosed Dolos, which hides malicious instructions inside images to hijack AI agents, plus a Linux bug that escapes the Claude Cowork sandbox to run code.
 
-*Why it matters:* Coding agents hold developer credentials and repository access, so one poisoned tool or web page hands attackers source code and a network foothold.
+*Why it matters:* Both attacks execute through agents employees already trust, and only 7% of organizations using agents can trace what one did or stop it mid-job.
 
-*Zoom in:* Researchers also disclosed Dolos, which hides instructions inside images to hijack agents, and a Linux bug that escapes the Claude Cowork sandbox.
+*Zoom in:* Microsoft detailed a ClickFix campaign that uses a fake CAPTCHA to get cryptocurrency users to paste PowerShell, which then feeds instructions to the OpenCode agent.
 
-*By the numbers:* 531 domains plant prompt injections that push Git repositories to attacker infrastructure.
+*By the numbers:* NVIDIA found 5.9% of 2,876 AI-written CUDA kernels that passed their tests still read out of bounds or raced on shared data.
 
-*What to do:* Inventory which agents employees run, and block their access to SSH keys and cloud credentials.
-
-Sources: BleepingComputer, Dark Reading, The Hacker News
+Sources: Dark Reading, The Hacker News, Help Net Security
 
-SECURITY | RANSOMWARE AND CYBERCRIME
-Hackers Poison GitHub Repos and WordPress Plugins
+SECURITY | VULNERABILITIES AND EXPLOITS
+Researchers Break glibc, gVisor, and Apache Defenses
 
-Socket found 3,500 malicious repositories across 350 aged GitHub accounts spreading Mops Stealer, and attackers poisoned notification feeds of eight ExtendThemes WordPress plugins to create rogue administrators.
+glibc maintainers disclosed CVE-2026-136270, a privilege escalation bug dating to November 2000, and Xint chained four gVisor flaws to gain root on the host.
 
-*Why it matters:* Developers and site owners trust these channels, so one download or plugin update hands criminals credentials or full administrator access.
+*Why it matters:* The bugs break boundaries defenders rely on: setuid programs on every major Linux distribution and Google's sandbox for running untrusted container images.
 
-*Zoom in:* The GitHub lures posed as game cheats and cracked software across 220 families. The accounts sat dormant for months to look legitimate.
+*What to do:* Ubuntu and Debian already shipped fixed glibc packages, and gVisor's last fix landed in the past week. Apache HTTP Server 2.4.72 closes a critical HTTP/2 memory corruption flaw.
 
-*What to do:* Audit WordPress sites for unexpected administrator accounts. The attackers never touched plugin source code on WordPress.org.
+*Yes, but:* The Apache flaw hits only servers that enable HTTP/2 and perform reverse DNS lookups of client addresses.
 
-Sources: Help Net Security, Dark Reading, The Hacker News, BleepingComputer
+Sources: The Hacker News
 
-SECURITY | POLICY AND REGULATION
-Britain Launches National Cyber Action Plan
+SECURITY | NATION-STATE ACTIVITY
+Caspian Raven Spies on Central Asian Energy
 
-The British government launched its long-delayed National Cyber Action Plan on Wednesday, arguing that getting every organization to adopt basic security measures matters most for national defense.
+Check Point Research exposed Caspian Raven, a Russian state-aligned espionage campaign against 36 energy, defense, government, and aviation organizations across Central Asia and the Caucasus.
 
-*Why it matters:* The plan sets the baseline British regulators will expect from organizations facing criminal and state-sponsored hackers.
+*Why it matters:* The targets span Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Turkiye, placing Russian collection inside the energy producers and defense ministries of its neighbors.
 
-*Zoom in:* Britain also submitted separate regulations to bar children under 16 from social media starting in May.
-
-*What's next:* The House stopgap spending bill would briefly renew CISA 2015, the law that shields companies sharing threat data with the United States government.
-
-Sources: The Record
+Sources: The Hacker News, The Record
 
-SECURITY | AI SECURITY
-Dragos Uncovers AI-Coded Malware Hitting Water Utilities
+SECURITY | PUBLIC SECTOR SECURITY
+Hackers Hijack Unemployment Portals in 17 States
 
-Dragos said Turntag, the tenth known industrial control system malware, alters alarm and safety settings on internet-exposed Rockwell Automation controllers at water, oil and gas, and manufacturing sites.
+The Texas Workforce Commission and Maryland confirmed cyber incidents behind dark unemployment portals, and the United States Labor Department opened a criminal probe covering at least 17 states.
 
-*Why it matters:* Crude code caused significant disruption at utilities, showing attackers need little skill to interrupt drinking water service.
+*Why it matters:* Claimant accounts hold Social Security numbers and bank details, and the outages cut off benefit payments for people who depend on them weekly.
 
-*The big picture:* Iran's campaign hit more than 100 United States water utilities, extending the targeting Palo Alto Networks Unit 42 documented last week. Dragos says AI likely wrote the code.
+*Between the lines:* Reports of hijacked claimant accounts preceded the Texas confirmation. The portal there has been down for days.
 
-Sources: Wired Security, The Hacker News
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-Two Groups Claim Nestle Breach, Demand $80 Million
-
-Nestle said on December 7 it is investigating indications of a cybersecurity incident after two hacking groups claimed they stole corporate data, one of them demanding $80 million.
-
-*Why it matters:* Nestle reports no operational impact so far, leaving data theft and extortion the live exposure for the world's largest food and beverage company.
-
-*What's next:* Nestle has engaged third-party cybersecurity experts to work with its own teams on scoping the intrusion.
-
-Sources: Help Net Security, BleepingComputer
+Sources: BleepingComputer
 
 SECURITY | DATA BREACHES
-Woolworths Halts Online Shopping After Second Attack
+Border System Flaws Expose World Leaders' Passports
 
-Woolworths shut down online shopping and its Everyday Rewards loyalty program after a second cyberattack in four days, and stolen customer data appeared on the dark web.
+Wired reported that vulnerabilities in the border systems of six countries exposed passport data on millions of travelers, including government officials, top executives, and celebrities.
 
-*Why it matters:* The first breach exposed about 14 million Australian customer records, and the shutdown now halts digital sales at the country's largest supermarket chain.
+*Why it matters:* Some of the flaws let attackers alter traveler records, which turns a data leak into a chance to manipulate who crosses a border.
 
-*Zoom in:* Accessed fields include first and last names, dates of birth, addresses, email addresses, phone numbers, and Everyday Rewards card numbers.
-
-Sources: Help Net Security
-
-SECURITY | DATA BREACHES
-Hackers Steal Refugee Health Data From UNHCR
-
-The United Nations refugee agency UNHCR confirmed attackers reached personal details on about 660,000 people in 11 countries, including sensitive health information on roughly 140,000 of them.
-
-*Why it matters:* Refugees face persecution if the records surface, and the agency is publicly pleading with the hackers not to release them.
-
-Sources: Graham Cluley
+Sources: Wired Security
 
 BUSINESS AND POLITICS
-Fed Hikes Rates, Projects More in 2027
+Putin Vows Crimea Expansion, Kaliningrad Buildup
 
-The Federal Reserve raised its benchmark rate a quarter point Wednesday in a unanimous vote and projected further increases in 2027, defying President Trump's demands for deep cuts.
+President Vladimir Putin used his annual year-end news conference Thursday to pledge an expanded Crimea land corridor and a fortified Kaliningrad, with a veiled nuclear threat to European states.
 
-*Why it matters:* Higher borrowing costs now run into 2027, repricing dollar funding, mortgage rates, and the artificial-intelligence equity trade that carried markets all year.
+*Why it matters:* The threats raise escalation risk on NATO's eastern flank and complicate any negotiated end to the nearly five-year war in Ukraine.
 
-*By the numbers:* The WSJ Dollar Index slipped 0.10% to 99.33. Gold tumbled more than 1% right after the decision before stabilizing.
+*The big picture:* The Economist reports Russia is answering a souring war economy with harsher repression, as spending on the military squeezes civilian businesses.
 
-*Between the lines:* This was the second increase under Chairman Kevin Warsh. Major indexes clawed back early declines and finished roughly flat.
-
-Sources: WSJ Markets, FT Home
+Sources: FT Home, The Economist
 
 BUSINESS AND POLITICS
-Nvidia Discloses Subpoena, Cuts Huang's Pay
+Hawkish Fed Projections Knock Global Markets
 
-Nvidia filed its delayed quarterly report Wednesday, disclosing a subpoena over Megaspeed, possible large penalties tied to Taiwan deliveries, and a cut in Jensen Huang's salary to $1.
+Nasdaq 100 and S&P 500 futures pointed lower Thursday, the dollar firmed, and gold slipped below $3,800 a troy ounce after the Federal Reserve signaled more rate rises.
 
-*Why it matters:* Export-control exposure at the chipmaker underpinning the artificial-intelligence boom adds legal risk to the equity and credit financing global data-center construction.
+*Why it matters:* Higher-for-longer United States rates lift funding costs worldwide and pressure the artificial-intelligence trade that has carried this year's equity gains.
 
-*Zoom in:* The company handed retention bonuses to other executives and detailed extensive internal probes after flagging material weaknesses in its financial reporting controls.
+*By the numbers:* Eurozone bond yields edged lower and the euro retreated. November inflation data due Thursday is expected to show cooling, with the annual rate still at 3.7%.
 
-Sources: WSJ Markets, FT Home
-
-BUSINESS AND POLITICS
-Shutdown Nears as Senate Holds Out
+*Yes, but:* Asian equity markets closed mostly higher, taking the quarter-point hike in stride as artificial-intelligence shares gained.
 
-The House passed a short-term bill Wednesday funding the government through March, while the Senate held out for a larger package with possible restrictions on the Iran war.
-
-*Why it matters:* Federal funding lapses this weekend without a Senate deal, and President Trump has tied troop relocations and Ukraine aid to the outcome.
-
-*What's next:* Lawmakers face a Friday deadline. Senators are also trying to fold a farm bill and annual defense policy legislation into the same package.
-
-Sources: FT Home, WSJ Politics
-
-BUSINESS AND POLITICS
-U.S. Home Sales Hit 16-Year Low
-
-United States sales of previously owned homes slid in November to their slowest annual pace since 2010, data released Wednesday showed, as high mortgage rates froze out buyers.
-
-*Why it matters:* A stalled housing market squeezes mortgage lenders, builders, and household wealth just as the Federal Reserve prepares to raise rates again.
-
-Sources: FT World
-
-BUSINESS AND POLITICS
-EU Readies Tariff Kill Switch
-
-European trade commissioner Maros Sefcovic said the European Union is drafting rules to let the 27-country bloc swiftly impose tariffs and other barriers on Chinese imports.
-
-*Why it matters:* A faster EU trade weapon raises the odds of a prolonged Europe-China conflict that reroutes supply chains and squeezes exporters on both sides.
-
-*What they're saying:* Sefcovic said the bloc is "preparing and equipping ourselves" for a drawn-out trade fight with Beijing.
-
-Sources: WSJ World News, FT World
-
-BUSINESS AND POLITICS
-Houthis Strike Riyadh's Kingdom Tower
-
-Iran-backed Houthi rebels struck Kingdom Tower in Riyadh early Wednesday, injuring at least 13 people in the second hit on a Saudi capital skyscraper within a week.
-
-*Why it matters:* Repeated strikes on Saudi Arabia's financial core push up war risk premiums for Gulf energy, aviation, and insurance exposures already strained by the Iran war.
-
-*Zoom in:* Prince al-Waleed bin Talal, once the kingdom's best-known businessman, owns the tower. A Houthi drone hit Al Faisaliah Tower on Sunday.
-
-Sources: WSJ World News, FT World
-
-BUSINESS AND POLITICS
-Eisenkot Faces Thursday Knesset Vote
-
-Gadi Eisenkot struck a coalition agreement with an ultra-Orthodox party Wednesday, strengthening his numbers for Thursday's Knesset vote on his proposed government.
-
-*Why it matters:* A win would replace Prime Minister Benjamin Netanyahu and hand a new coalition control of Israeli policy on the Iran war and regional security.
-
-Sources: FT World
-
-BUSINESS AND POLITICS
-Pakistan, Afghanistan Trade Border Attacks
-
-Pakistan and Afghanistan exchanged attacks that killed dozens after Islamabad blamed the Taliban for backing an assault on the Reko Diq copper project in Balochistan.
-
-*Why it matters:* The escalation threatens one of the world's largest undeveloped copper mines and stability along the western border of a nuclear-armed state.
-
-Sources: FT World
+Sources: FT World, WSJ Markets
 
 PITTSBURGH BUSINESS
-URA Weighs Station Square Financing Plan
+Westmoreland Mall Foot Traffic Rises 6%
 
-The Urban Redevelopment Authority of Pittsburgh will take up a tax financing plan for a $300 million Station Square redevelopment adding retailers and a new parking garage, WTAE reported.
+Holiday foot traffic at Westmoreland Mall along Route 30 in Hempfield is running 6% higher than last season, TribLive reported Thursday, with shoppers noticing busier aisles Wednesday.
 
-*Why it matters:* The subsidy terms decide whether the aging riverfront complex gets its biggest overhaul in decades, affecting tenants, shoppers, and city tax rolls.
+*Why it matters:* The gain gives mall tenants in Westmoreland County a revenue cushion during the final two weeks before Christmas.
+
+*The big picture:* The increase tracks a broader rebound in in-person shopping after years of online share gains.
+
+Sources: TribLive
+
+PITTSBURGH BUSINESS
+National Aviary Breaks Ground in Fox Chapel
+
+The National Aviary has broken ground on its new Fox Chapel campus, which it says will expand research and teaching programs with worldwide reach, WTAE reported Thursday.
+
+*Why it matters:* The project gives Pittsburgh's North Side bird institution a second site and pushes it further into scientific research and education.
 
 Sources: WTAE
 
 PITTSBURGH BUSINESS
-Charges Leave LW Automotive Buyers Without Titles
+Plum Storage Opens Penn Township Facility
 
-One LW Automotive customer says he never received a vehicle title, and the North Hills dealership's lot now sits empty as its owner faces felony theft charges.
+Plum Storage opened a self-storage facility off Sandy Hill Road in Penn Township that includes an indoor pickleball court, TribLive reported Thursday.
 
-*Why it matters:* Buyers who paid for luxury cars cannot register them while Allegheny County prosecutors pursue counts of theft by deception and receiving stolen property.
-
-*Flashback:* Allegheny County sheriff's deputies closed the dealership on November 20 under a court order after a bank reported dozens of high-end vehicles missing from the showroom.
-
-Sources: WTAE, KDKA
-
-PITTSBURGH BUSINESS
-Breeze Airways Links Latrobe to Hartford
-
-Breeze Airways will connect Arnold Palmer Regional Airport in Latrobe with Bradley International Airport near Hartford, Connecticut, through a single stop in Myrtle Beach when those flights begin in February.
-
-*Why it matters:* Westmoreland County travelers gain a one-stop route to New England, and the Latrobe airport extends its reach without adding a nonstop.
-
-*Flashback:* Breeze said last week it would add a third destination from Arnold Palmer Regional Airport early next year.
-
-Sources: WPXI
-
-PITTSBURGH BUSINESS
-Musical Theater Begins $20 Million Renovation
-
-Pittsburgh Musical Theater is renovating its 112-year-old building on South Main Street in Pittsburgh's West End, a $20 million project the company centers on sustainability, accessibility, and community.
-
-*Why it matters:* Students and audiences get an updated, accessible venue, and the West End keeps an arts anchor the company has occupied for 26 years.
+*Why it matters:* Westmoreland County renters gain storage capacity plus year-round court access, an amenity few storage operators offer.
 
 Sources: TribLive
 
-PITTSBURGH BUSINESS
-New France Opens North Side Taproom
+AROUND TOWN
+Hallam Will Not Seek County Reelection
 
-New France Brewing Company opened its second taproom last week at 1500 Arch Street in the Mexican War Streets, directly across from Randyland, TribLive reported Wednesday.
+Allegheny County Councilwoman at-large Bethany Hallam said she will not run for reelection next year, WTAE reported Wednesday night.
 
-*Why it matters:* The North Side adds another brewery destination, and New France gains a second sales outlet steps from a neighborhood tourist draw.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Private Equity Buys Hershey Creamery
-
-The Hershey Creamery Company, the Harrisburg maker of Hershey's Ice Cream, sold itself to a Chicago-based private equity firm, KDKA reported Wednesday.
-
-*Why it matters:* One of Pennsylvania's oldest family-run food brands passes to financial owners, who say the company's Harrisburg headquarters stays put.
-
-*Between the lines:* Hershey Creamery runs as a separate company from the candy maker The Hershey Co., which agreed last week to buy Built Brands for $2.8 billion.
-
-Sources: KDKA
-
-PITTSBURGH BUSINESS
-Rural Hospitals Form Liberty Network
-
-Sixteen rural hospitals, four of them in Western Pennsylvania, launched the Liberty Rural High Value Network to share clinical practices and pool purchasing, WPXI reported Wednesday.
-
-*Why it matters:* Independent rural hospitals gain scale on supply costs and care standards, a hedge against the consolidation sweeping southwestern Pennsylvania health care.
-
-*Flashback:* Allegheny Health Network signed St. Clair Health as its 17th hospital last week, and TribLive's editorial board declared the region's independent hospitals gone.
-
-Sources: WPXI
-
-PITTSBURGH BUSINESS
-Lobbyists Push Video Slots Into Bars
-
-A statewide campaign is pressing Pennsylvania lawmakers to expand electronic slot machines or legalize the skill games a state court outlawed this fall, TribLive reported Wednesday.
-
-*Why it matters:* Bars and private clubs across Western Pennsylvania would regain a revenue stream, while licensed casinos and the state lottery face fresh competition for the same gamblers.
-
-*Between the lines:* The court ruling this fall stripped skill games from taverns and clubs, which is what sent operators back to Harrisburg for a legislative fix.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Council Seeks Pause on Edgar Thomson Permit
-
-Pittsburgh City Council members called for a pause on the permit for the hot strip mill expansion at the Edgar Thomson plant, WTAE reported Wednesday.
-
-*Why it matters:* City residents' air quality and the mill's expansion plans now hinge on how regulators respond to a council that holds no permitting power itself.
-
-*What they're saying:* Council members said the expansion would pollute the city's air "for decades to come."
+*Why it matters:* Her exit opens one of two countywide at-large council seats on the 2027 ballot and ends a high-profile tenure on the 15-member body.
 
 Sources: WTAE
 
 AROUND TOWN
-Chief Justice Todd Will Not Seek Retention
+Highlands Extends Remote Classes Through Friday
 
-Pennsylvania Supreme Court Chief Justice Debra Todd said Wednesday she will not run for retention at the end of her term, TribLive reported.
+The Highlands School District announced Wednesday evening that students will learn remotely Thursday and Friday, stretching the fallout from its technology security incident to a second week.
 
-*Why it matters:* Her exit opens a seat on the court that settles Pennsylvania election, redistricting, and liability disputes, and voters will choose the replacement.
+*Why it matters:* Families in the Natrona Heights-based district face another four days without in-person instruction, and the district still has not said what the attackers accessed.
 
-Sources: TribLive
+*What they're saying:* TribLive's editorial board argued Thursday that families and taxpayers deserve answers about cyberattacks on school computer systems.
+
+Sources: WPXI, TribLive
 
 AROUND TOWN
-Rabies Cases Climb in Allegheny County
+Disabled Riders Say Transit Left Them Behind
 
-Allegheny County accounts for more than half of the region's distemper and rabies cases during an uptick, and the state game commission is pressing pet owners to prepare.
+PublicSource reported Thursday that disabled Pittsburgh Regional Transit riders, among them Damitra Penny-Harris, say service changes turned her 20-minute ride on the 54 to Oakland into an hour.
 
-*Why it matters:* Owners of unvaccinated dogs and cats face higher odds their animals meet infected wildlife, making vaccinations and keeping pets away from strays urgent.
-
-*What to do:* KDKA's Meghan Schiller asked an expert which symptoms pet owners should watch for in their animals.
-
-Sources: KDKA
-
-AROUND TOWN
-THC Raids Expand to 18 Locations
-
-Allegheny County investigators have now raided 18 locations over alleged illegal THC sales, including a Moon Township tobacco shop that remains closed, WPXI reported Wednesday.
-
-*Why it matters:* Smoke and vape shop operators across the county face closures and charges as prosecutors target unregulated marijuana products sold over the counter.
-
-*Flashback:* Investigators raided 11 county businesses Tuesday and arrested five people, saying many of the shops sold illegal, unregulated marijuana.
-
-Sources: WPXI
-
-AROUND TOWN
-Schools Propose $539 Million Facilities Plan
-
-Pittsburgh Public Schools proposed more than $539 million in facilities spending over seven years, covering major building upgrades and new construction, WTAE reported Wednesday.
-
-*Why it matters:* Families and taxpayers learn which buildings get investment as the district begins closing and reconfiguring schools next year.
-
-*Zoom in:* The plan charts a path to air condition every district school by 2040 and backs the closure and realignment plan, TribLive reported, putting the total at $593.5 million.
-
-Sources: WTAE, TribLive, WPXI
-
-AROUND TOWN
-Millvale Council Passes Another Tax Hike
-
-Millvale Borough Council approved a 2027 budget raising borough property taxes 26%, an increase officials call break-even, and the mayor said he still opposes it.
-
-*Why it matters:* Millvale homeowners absorb a second consecutive increase, and residents told council they cannot keep covering the borough's shortfalls.
-
-*Flashback:* Residents packed last week's meeting to fight the proposal, which follows a 58% increase one year earlier.
-
-Sources: TribLive, KDKA
-
-AROUND TOWN
-State Grants Fund 90 County Projects
-
-Ninety projects across Allegheny County will share nearly $10.2 million in state grants, from affordable apartments in McKees Rocks to ball field renovations in McKeesport, TribLive reported Wednesday.
-
-*Why it matters:* Municipalities and nonprofits get outside money for housing and parks work that local budgets under tax pressure cannot cover.
-
-Sources: TribLive
-
-AROUND TOWN
-UPMC Opens Free 24/7 Flu Hotline
-
-UPMC launched a free, around-the-clock hotline staffed by its own nurses, 1-844-UPMC-FLU, for adults, parents, and caregivers with questions about flu symptoms and treatment.
-
-*Why it matters:* Pennsylvania residents can reach a nurse without an appointment or an emergency room trip as flu season runs at full strength.
-
-*Zoom in:* The line runs throughout flu season and is open to all Pennsylvanians.
-
-Sources: KDKA, WPXI
-
-AROUND TOWN
-E-Scooters Near Legality, Crossings Lag
-
-PublicSource argued Wednesday that Pittsburgh's intersections are not designed for the electric scooters Pennsylvania lawmakers may soon legalize statewide.
-
-*Why it matters:* Scooter riders, cyclists, and pedestrians would share crossings built for cars, and the city has not redesigned them for the added traffic.
-
-*What they're saying:* "Even if everyone intends to follow the rules, a momentary error can have serious consequences," the piece said, naming pedestrians, bicyclists, and scooter riders as the least protected.
+*Why it matters:* Riders who depend on specific routes and accessible stops absorb the cost of PRT's bus network redesign, limiting access to jobs and medical care.
 
 Sources: PublicSource
 
-AROUND TOWN
-Pittsburgh Schools Still Face Budget Gap
-
-Pittsburgh Public Schools said its projected operating deficit would run nearly $7 million higher without the closures and consolidations approved under the Future-Ready Facilities Plan.
-
-*Why it matters:* Families losing neighborhood schools learn the shutdowns only narrow the shortfall, leaving the district hunting for more money to balance its 2027 budget.
-
-Sources: PublicSource
-
-AROUND TOWN
-Moor Challenges Fetterman in 2028 Primary
-
-Ahmed Moor, a Gaza-born Philadelphian, became Senator John Fetterman's first challenger in Pennsylvania's 2028 Democratic primary and laid out his agenda to KDKA.
-
-*Why it matters:* Pennsylvania Democrats get a contested Senate primary that tests Fetterman's standing with the party's voters in a state both parties must carry.
-
-*Zoom in:* Moor told KDKA's Ricky Sayer why he is taking on Fetterman and gave his views on the war in the region where he grew up.
-
-Sources: KDKA
-
 EVENTS
-Fleet Feet Hosts 16th Holiday Charity Run
+City Paper Lists Week's Top Events
 
-Fleet Feet will hold its 16th annual holiday charity run on Pittsburgh's North Side, the footwear and athletic apparel retailer announced, TribLive reported Wednesday.
+Pittsburgh City Paper published its event picks Thursday, led by a Sufjan Stevens celebration, a burlesque show, a skating session with Santa, and a seasonal museum soiree.
 
-*Why it matters:* Runners get a holiday group run that raises money for charity, kicking off a weekend packed with Pittsburgh markets and festivals.
+*Why it matters:* The roundup gives readers a curated slate of holiday-season concerts, shows, and skating for the week ahead.
 
-*When:* Thursday, December 10.
+*When:* The listings run Thursday, December 10 through Wednesday, December 16.
 
-Sources: TribLive
-
-EVENTS
-Lawn Pass Returns to Star Lake
-
-Live Nation said Wednesday that the Lawn Pass returns for the 2027 summer season at The Pavilion at Star Lake, guaranteeing general admission lawn access to shows on the venue's summer calendar.
-
-*Why it matters:* Frequent concertgoers can lock in lawn seats for a full season rather than buying tickets show by show.
-
-*Where:* The Pavilion at Star Lake in Burgettstown, Washington County.
-
-Sources: WPXI
-
-EVENTS
-Cookie Tour, Fire Fest Fill Weekend
-
-NEXTpittsburgh published a guide Wednesday to more than 20 things to do in Pittsburgh, led by the Lawrenceville Cookie Tour, Fire Fest, and Analog Sunday.
-
-*Why it matters:* Readers get a vetted slate of holiday attractions, markets, festivals, music, and productions across the city for the coming four days.
-
-*When:* Thursday, December 10, through Sunday, December 13.
-
-Sources: NEXTpittsburgh Events
-
-EVENTS
-Winter Farmers Market Opens in Homewood
-
-The Frost & Bloom Farmers Market will run Saturdays inside Homewood's Pickleball Warehouse, selling fresh local produce through the end of May, Pittsburgh Magazine reported Wednesday.
-
-*Why it matters:* Shoppers in Pittsburgh's East End get a cold-weather source for local produce, and regional growers get a place to sell past the outdoor season.
-
-*When:* Saturdays, 9 a.m. to 1 p.m., through the end of May. One December Saturday is off, Pittsburgh Magazine said.
-
-*Where:* Pickleball Warehouse in Homewood, the largest indoor pickleball facility in the region.
-
-Sources: Pittsburgh Magazine
+Sources: Pittsburgh City Paper
 
 PITTSBURGH
 Weather
 
-Tonight: Mostly Cloudy then Slight Chance Light Rain, low 34F.
+Today: Mostly Sunny, high 50F.
 
-Thursday: Slight Chance Light Rain then Mostly Sunny, high 49F.
+Tonight: Mostly Cloudy, low 35F.
 
-Thursday Night: Mostly Cloudy then Slight Chance Light Rain, low 34F.
+Friday: Light Rain Likely then Chance Rain And Snow, high 42F.
 
 SPORTS
 Scoreboard
 
 *Steelers (8-4):* Next: Steelers @ Jaguars, Mon Dec 14, 8:15 PM.
 
-*Penguins (12-17):* Tue Dec 8: Blackhawks 3 - Penguins 5 - Final. Next: Penguins @ Panthers, Thu Dec 10, 7:00 PM.
+*Penguins (12-17):* Next: Penguins @ Panthers, Thu Dec 10, 7:00 PM.
 
 AROUND THE TEAMS
-SNR Drive Opens Jaguars Preview
+Steelers Post Sights and Sounds From Texans Win
 
-Matt Williamson and Wes Uhler began previewing the Jacksonville Jaguars on Wednesday's SNR Drive, ranking potential NFL head coach openings and picking an opposing player to watch.
+The Steelers' YouTube channel released its Sights and Sounds film late Wednesday, an exclusive behind-the-scenes look at the Week 13 home win over the Houston Texans.
 
-*Why it matters:* The show sets up Pittsburgh's Monday night trip to Jacksonville, scheduled for December 14 at 8:15 p.m. ET on ESPN.
+*Why it matters:* The team channel is leaning on throwback-week footage to build interest before a prime-time road test that shapes the AFC North race.
 
-*Zoom in:* The hosts worked off Bill Barnwell's ranking of nine possible head coach openings, then ran their "Around Campus" college football segment.
+*What's next:* Pittsburgh plays at the Jacksonville Jaguars on Monday, December 14 at 8:15 p.m. ET on ESPN, the game the channel has promoted in a run of shorts.
 
 Sources: Pittsburgh Steelers (YouTube)
 
-AROUND THE TEAMS
-Brisker Gifts Teacher Super Bowl Tickets
-
-The Steelers' YouTube channel posted a video Wednesday showing safety Jaquan Brisker surprising his former teacher, Dr. Emily Levine, with tickets to Super Bowl LXI.
-
-*Why it matters:* The clip spotlights a Steelers defender's roots days before Pittsburgh's Monday night trip to Jacksonville.
-
-Sources: Pittsburgh Steelers (YouTube)
-
-AROUND THE TEAMS
-Mitch Morse Recalls Nearly Joining Steelers
-
-Former Chiefs, Bills, and Jaguars center Mitch Morse told Cam Heyward and Hayden Walsh on Wednesday's Not Just Football that he almost signed with Pittsburgh.
-
-*Why it matters:* Morse gives Steelers listeners an opposing center's read on Patrick Mahomes, Josh Allen, and Trevor Lawrence days before Monday night's trip to Jacksonville.
-
-*Zoom in:* Heyward and Walsh then covered the win over Houston, kicker Chris Boswell's record, the AFC North race, and the Heisman Trophy finalists.
-
-Sources: Not Just Football with Cam Heyward
-
-AROUND THE TEAMS
-Footbahlin Tackles Roughing-the-Passer Flag
-
-Ben Roethlisberger used Footbahlin episode 151 to confront the roughing-the-passer call in Sunday's win over Houston, saying one flag can change how the sport gets played.
-
-*Why it matters:* Roethlisberger's criticism keeps officiating in the conversation for a Steelers team fighting for position with four games left in the regular season.
-
-Sources: Ben Roethlisberger / Channel Seven (YouTube)
-
 TEAM USA
-Pepi Rescues PSV Point Against Atletico
+USWNT Enters Friday Draw, 29 Teams Set
 
-United States striker Ricardo Pepi scored a milestone goal with five minutes left Wednesday to earn PSV Eindhoven a Champions League draw at home against Atletico Madrid.
+ESPN reported Thursday that 29 of 32 teams are confirmed for the 2027 Women's World Cup, leaving three berths open when FIFA stages the draw Friday, December 11.
 
-*Why it matters:* Pepi's scoring in Europe strengthens his case to lead the United States men's national team attack while the program sorts out its head coaching vacancy.
+*Why it matters:* The draw sets Emma Hayes' United States team's group and its route to the knockout rounds roughly six months before the tournament.
 
-Sources: ESPN Soccer
-
-TEAM USA
-U.S. Hockey Hall Inducts Oshie, Kessels
-
-T.J. Oshie, Amanda Kessel, Phil Kessel, Ryan Suter, and Stan Wong were inducted into the U.S. Hockey Hall of Fame on Monday, ESPN reported.
-
-*Why it matters:* The class honors Olympians and world championship veterans who shaped United States hockey across two decades of international and NHL play.
-
-Sources: ESPN Olympics
-
-TEAM USA
-Power Rankings Deny USWNT Favorite Status
-
-ESPN published 2027 Women's World Cup power rankings Wednesday that leave the United States women's national team without the favorite's tag ahead of Friday's draw.
-
-*Why it matters:* Friday's draw sets the Americans' group opponents and could place Spain in their semifinal path at the tournament in Brazil.
-
-*What's next:* FIFA holds the draw Friday, December 11. ESPN's explainer walks through the seedings and what United States supporters should watch.
+*What to watch:* Under the seeding format, the Americans could meet Spain in the semifinals, so the pot placements matter more than the group opponents.
 
 Sources: ESPN Soccer
 
 READING | STRATECHERY
-iOS and AI, The App Inversion, AI Abstraction
+An Interview With Mark Gurman About Covering Apple's Past and Future
 
-Ben Thompson agrees with Mark Gurman that iOS needs rethinking for artificial intelligence and argues Apple's software position is more dire than Apple itself understands.
+Ben Thompson interviews Mark Gurman on Apple's risk aversion, why its focus on apps may cause it to miss the agentic future, and John Ternus' challenge.
 
 READING | ED ZITRON
 The Great SiliConspiracy
 
-Ed Zitron dissects what he calls the great SiliConspiracy, the collective effort he says props up the artificial-intelligence industry's finances.
+Zitron takes aim at what he calls a Silicon Valley conspiracy, extending his running investigation of the artificial-intelligence industry's finances.

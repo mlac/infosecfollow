@@ -1,0 +1,394 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Thursday, December 10, 2026 - 7:05 AM EST
+================================================================
+
+Attackers exploit zero-days in Cisco, Fortinet, and F5
+appliances as NemesIIS exploitation turns widespread and a
+second IIS flaw, IIS2Bleed, surfaces.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Cisco, Fortinet and F5 bugs are under active attack
+  while NemesIIS exploitation scales and IIS2Bleed emerges,
+  turning defensive edge gear into the fastest way in.
+  see: Attackers Exploit Cisco, Fortinet, and F5 Flaws;
+  Attackers Scale NemesIIS Exploitation as IIS2Bleed Emerges
+* [TREND] Sandbox walls are cracking: Dolos hides prompts in
+  images to hijack AI agents, a Linux bug escapes Claude Cowork,
+  and four gVisor flaws win host root.
+  see: Attackers Hide Prompts in Images, Escape Claude Sandbox;
+  Researchers Break glibc, gVisor, and Apache Defenses
+* [UPDATE (new)] Hacked unemployment portals stay dark across 17
+  states under a Labor Department criminal probe, while
+  Highlands stretches remote classes into a second week.
+  see: Hackers Hijack Unemployment Portals in 17 States;
+  Highlands Extends Remote Classes Through Friday
+* [UPDATE (new)] Check Point tied Caspian Raven to spying on 36
+  Central Asian energy and defense targets, as border system
+  flaws exposed millions of travelers' passports.
+  see: Caspian Raven Spies on Central Asian Energy; Border
+  System Flaws Expose World Leaders' Passports
+* [UPDATE (new)] Putin vowed a wider Crimea corridor and a
+  fortified Kaliningrad, while hawkish Fed projections knocked
+  futures lower and pushed gold below $3,800.
+  see: Putin Vows Crimea Expansion, Kaliningrad Buildup; Hawkish
+  Fed Projections Knock Global Markets
+* [UPDATE (new)] Westmoreland Mall holiday traffic runs 6% above
+  last season, the National Aviary broke ground in Fox Chapel,
+  and Plum Storage opened with a pickleball court.
+  see: Westmoreland Mall Foot Traffic Rises 6%; National Aviary
+  Breaks Ground in Fox Chapel; Plum Storage Opens Penn Township
+  Facility
+
+SECURITY
+----------------------------------------------------------------
+
+1. ATTACKERS EXPLOIT CISCO, FORTINET, AND F5 FLAWS
+   Vulnerabilities and Exploits · [zero-day, patch,
+   exploitation]
+   Cisco, Fortinet, and F5 each warned this week that attackers
+   are exploiting flaws in Secure Email Gateway, FortiManager,
+   and BIG-IP Access Policy Manager.
+   Why it matters: All three products sit at the network edge
+   and handle mail, firewall management, and remote access,
+   giving attackers root or code execution without credentials.
+   - What to do: Patch Cisco AsyncOS against CVE-2026-131530, a
+     code injection in the Anti-Spam engine triggered by a
+     crafted email header. F5 fixed CVE-2026-144435 in AI
+     Guardrails and AI Red Team.
+   - Zoom in: Fortinet's CVE-2026-147577 is a critical improper
+     authentication bug in FortiManager, exploitable through
+     crafted HTTP or HTTPS requests.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/
+   - SecurityWeek: https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/
+   - The Hacker News: https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/
+
+2. ATTACKERS SCALE NEMESIIS EXPLOITATION AS IIS2BLEED EMERGES
+   Vulnerabilities and Exploits · [exploitation, patch,
+   zero-day]
+   Threat actors escalated ASP.NET flaw CVE-2026-142748 to
+   widespread attacks, and researchers disclosed a second
+   Microsoft bug, IIS2Bleed, tracked as CVE-2026-145705.
+   Why it matters: IIS2Bleed leaks server memory and ASP.NET
+   machine keys, which attackers convert into remote code
+   execution on Windows web servers running Internet Information
+   Services.
+   - What to do: Install Microsoft's December 8 updates for both
+     flaws. Cisco Talos and Palo Alto Networks Unit 42 published
+     patching and detection guidance for the pre-authentication
+     exploitation.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/
+   - Cisco Talos: https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/
+   - Unit 42 (Palo Alto): https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+
+3. ATTACKERS HIDE PROMPTS IN IMAGES, ESCAPE CLAUDE SANDBOX
+   AI Security · [ai, prompt injection]
+   Researchers disclosed Dolos, which hides malicious
+   instructions inside images to hijack AI agents, plus a Linux
+   bug that escapes the Claude Cowork sandbox to run code.
+   Why it matters: Both attacks execute through agents employees
+   already trust, and only 7% of organizations using agents can
+   trace what one did or stop it mid-job.
+   - Zoom in: Microsoft detailed a ClickFix campaign that uses a
+     fake CAPTCHA to get cryptocurrency users to paste
+     PowerShell, which then feeds instructions to the OpenCode
+     agent.
+   - By the numbers: NVIDIA found 5.9% of 2,876 AI-written CUDA
+     kernels that passed their tests still read out of bounds or
+     raced on shared data.
+   - Dark Reading: https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images
+   - Dark Reading: https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/
+
+4. RESEARCHERS BREAK GLIBC, GVISOR, AND APACHE DEFENSES
+   Vulnerabilities and Exploits · [patch, linux, open source]
+   glibc maintainers disclosed CVE-2026-136270, a privilege
+   escalation bug dating to November 2000, and Xint chained four
+   gVisor flaws to gain root on the host.
+   Why it matters: The bugs break boundaries defenders rely on:
+   setuid programs on every major Linux distribution and
+   Google's sandbox for running untrusted container images.
+   - What to do: Ubuntu and Debian already shipped fixed glibc
+     packages, and gVisor's last fix landed in the past week.
+     Apache HTTP Server 2.4.72 closes a critical HTTP/2 memory
+     corruption flaw.
+   - Yes, but: The Apache flaw hits only servers that enable
+     HTTP/2 and perform reverse DNS lookups of client addresses.
+   - The Hacker News: https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html
+   - The Hacker News: https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html
+   - The Hacker News: https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html
+
+5. CASPIAN RAVEN SPIES ON CENTRAL ASIAN ENERGY
+   Nation-State Activity · [apt, espionage]
+   Check Point Research exposed Caspian Raven, a Russian
+   state-aligned espionage campaign against 36 energy, defense,
+   government, and aviation organizations across Central Asia
+   and the Caucasus.
+   Why it matters: The targets span Kazakhstan, Uzbekistan,
+   Armenia, Azerbaijan, Georgia, and Türkiye, placing Russian
+   collection inside the energy producers and defense ministries
+   of its neighbors.
+   - The Hacker News: https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html
+   - The Record: https://therecord.media/cyber-espionage-targets-defense-and-energy-kazakhstan-uzbekistan
+
+6. HACKERS HIJACK UNEMPLOYMENT PORTALS IN 17 STATES
+   Public Sector Security · [breach, fraud, public sector]
+   The Texas Workforce Commission and Maryland confirmed cyber
+   incidents behind dark unemployment portals, and the United
+   States Labor Department opened a criminal probe covering at
+   least 17 states.
+   Why it matters: Claimant accounts hold Social Security
+   numbers and bank details, and the outages cut off benefit
+   payments for people who depend on them weekly.
+   - Between the lines: Reports of hijacked claimant accounts
+     preceded the Texas confirmation. The portal there has been
+     down for days.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/
+
+7. BORDER SYSTEM FLAWS EXPOSE WORLD LEADERS' PASSPORTS
+   Data Breaches · [breach, government]
+   Wired reported that vulnerabilities in the border systems of
+   six countries exposed passport data on millions of travelers,
+   including government officials, top executives, and
+   celebrities.
+   Why it matters: Some of the flaws let attackers alter
+   traveler records, which turns a data leak into a chance to
+   manipulate who crosses a border.
+   - Wired Security: https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems/
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Putin Vows Crimea Expansion, Kaliningrad Buildup
+  President Vladimir Putin used his annual year-end news
+  conference Thursday to pledge an expanded Crimea land corridor
+  and a fortified Kaliningrad, with a veiled nuclear threat to
+  European states.
+  Why it matters: The threats raise escalation risk on NATO's
+  eastern flank and complicate any negotiated end to the nearly
+  five-year war in Ukraine.
+  - The big picture: The Economist reports Russia is answering a
+    souring war economy with harsher repression, as spending on
+    the military squeezes civilian businesses.
+  - FT Home: https://www.ft.com/content/2aa21dbb-b39a-4cd3-bfa7-e2057910fa5c?syn-25a6b1a6=1
+  - The Economist: https://www.economist.com/briefing/2026/12/10/russia-is-responding-to-a-souring-economy-with-greater-repression
+  - The Economist: https://www.economist.com/leaders/2026/12/10/how-putins-war-is-wrecking-russia
+* Hawkish Fed Projections Knock Global Markets
+  Nasdaq 100 and S&P 500 futures pointed lower Thursday, the
+  dollar firmed, and gold slipped below $3,800 a troy ounce
+  after the Federal Reserve signaled more rate rises.
+  Why it matters: Higher-for-longer United States rates lift
+  funding costs worldwide and pressure the
+  artificial-intelligence trade that has carried this year's
+  equity gains.
+  - By the numbers: Eurozone bond yields edged lower and the
+    euro retreated. November inflation data due Thursday is
+    expected to show cooling, with the annual rate still at
+    3.7%.
+  - Yes, but: Asian equity markets closed mostly higher, taking
+    the quarter-point hike in stride as artificial-intelligence
+    shares gained.
+  - FT World: https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/stock-futures-slide-as-ai-worries-hawkish-fed-drag-on-sentiment-f81f817b?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/currencies/too-early-to-bet-against-the-dollar-a585c677?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/gold-prices-fall-amid-inflation-concerns-4a6ffd3f?mod=rss_markets_main
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  Today: Mostly Sunny, high 50F.
+  Tonight: Mostly Cloudy, low 35F.
+  Friday: Light Rain Likely then Chance Rain And Snow, high 42F.
+
+Business:
+* Westmoreland Mall Foot Traffic Rises 6%
+  Holiday foot traffic at Westmoreland Mall along Route 30 in
+  Hempfield is running 6% higher than last season, TribLive
+  reported Thursday, with shoppers noticing busier aisles
+  Wednesday.
+  Why it matters: The gain gives mall tenants in Westmoreland
+  County a revenue cushion during the final two weeks before
+  Christmas.
+  - The big picture: The increase tracks a broader rebound in
+    in-person shopping after years of online share gains.
+  - TribLive: https://triblive.com/local/westmoreland/holiday-foot-traffic-rises-6-at-westmoreland-mall-as-in-person-shopping-rebounds/
+* National Aviary Breaks Ground in Fox Chapel
+  The National Aviary has broken ground on its new Fox Chapel
+  campus, which it says will expand research and teaching
+  programs with worldwide reach, WTAE reported Thursday.
+  Why it matters: The project gives Pittsburgh's North Side bird
+  institution a second site and pushes it further into
+  scientific research and education.
+  - WTAE: https://www.wtae.com/article/national-aviary-fox-chapel-expansion/74657975
+* Plum Storage Opens Penn Township Facility
+  Plum Storage opened a self-storage facility off Sandy Hill
+  Road in Penn Township that includes an indoor pickleball
+  court, TribLive reported Thursday.
+  Why it matters: Westmoreland County renters gain storage
+  capacity plus year-round court access, an amenity few storage
+  operators offer.
+  - TribLive: https://triblive.com/business/plum-storage-opens-location-in-penn-township-featuring-indoor-pickleball-court/
+
+Around town:
+* Hallam Will Not Seek County Reelection
+  Allegheny County Councilwoman at-large Bethany Hallam said she
+  will not run for reelection next year, WTAE reported Wednesday
+  night.
+  Why it matters: Her exit opens one of two countywide at-large
+  council seats on the 2027 ballot and ends a high-profile
+  tenure on the 15-member body.
+  - WTAE: https://www.wtae.com/article/bethany-hallam-not-seek-reeleciton/74658214
+* Highlands Extends Remote Classes Through Friday
+  The Highlands School District announced Wednesday evening that
+  students will learn remotely Thursday and Friday, stretching
+  the fallout from its technology security incident to a second
+  week.
+  Why it matters: Families in the Natrona Heights-based district
+  face another four days without in-person instruction, and the
+  district still has not said what the attackers accessed.
+  - What they're saying: TribLive's editorial board argued
+    Thursday that families and taxpayers deserve answers about
+    cyberattacks on school computer systems.
+  - WPXI: https://www.wpxi.com/news/local/highlands-school-district-operating-remote-instruction-tuesday-wednesday/6RL7BGCWORCEDPWC7JRWELHLVE/
+  - TribLive: https://triblive.com/opinion/editorial-people-deserve-answers-about-cyberattacks/
+* Disabled Riders Say Transit Left Them Behind
+  PublicSource reported Thursday that disabled Pittsburgh
+  Regional Transit riders, among them Damitra Penny-Harris, say
+  service changes turned her 20-minute ride on the 54 to Oakland
+  into an hour.
+  Why it matters: Riders who depend on specific routes and
+  accessible stops absorb the cost of PRT's bus network
+  redesign, limiting access to jobs and medical care.
+  - PublicSource: https://www.publicsource.org/prt-disabled-riders-accessibility/
+
+Events:
+* City Paper Lists Week's Top Events
+  Pittsburgh City Paper published its event picks Thursday, led
+  by a Sufjan Stevens celebration, a burlesque show, a skating
+  session with Santa, and a seasonal museum soiree.
+  Why it matters: The roundup gives readers a curated slate of
+  holiday-season concerts, shows, and skating for the week
+  ahead.
+  - When: The listings run Thursday, December 10 through
+    Wednesday, December 16.
+  - Pittsburgh City Paper: https://www.pghcitypaper.com/listings/this-weeks-top-events/pittsburghs-top-events-thu-dec-10-wed-dec-16/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-4)
+  Up Next · Steelers @ Jaguars · Mon Dec 14, 8:15 PM
+    https://plaintextsports.com/nfl/2026/week14/pit-jax
+
+Penguins (12-17)
+  Up Next · Penguins @ Panthers · Thu Dec 10, 7:00 PM
+    https://plaintextsports.com/nhl/2026-12-10/pit-fla
+
+Around the Teams:
+* Steelers Post Sights and Sounds From Texans Win
+  The Steelers' YouTube channel released its Sights and Sounds
+  film late Wednesday, an exclusive behind-the-scenes look at
+  the Week 13 home win over the Houston Texans.
+  Why it matters: The team channel is leaning on throwback-week
+  footage to build interest before a prime-time road test that
+  shapes the AFC North race.
+  - What's next: Pittsburgh plays at the Jacksonville Jaguars on
+    Monday, December 14 at 8:15 p.m. ET on ESPN, the game the
+    channel has promoted in a run of shorts.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=Kr9WVpV_Esg
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/z3IEVyO6H20
+
+Team USA:
+* USWNT Enters Friday Draw, 29 Teams Set
+  ESPN reported Thursday that 29 of 32 teams are confirmed for
+  the 2027 Women's World Cup, leaving three berths open when
+  FIFA stages the draw Friday, December 11.
+  Why it matters: The draw sets Emma Hayes' United States team's
+  group and its route to the knockout rounds roughly six months
+  before the tournament.
+  - What to watch: Under the seeding format, the Americans could
+    meet Spain in the semifinals, so the pot placements matter
+    more than the group opponents.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50685291/2027-women-world-cup-draw-uswnt-procedure
+
+READING
+----------------------------------------------------------------
+
+* Stratechery -- An Interview With Mark Gurman About Covering
+  Apple's Past and Future
+  Ben Thompson interviews Mark Gurman on Apple's risk aversion,
+  why its focus on apps may cause it to miss the agentic future,
+  and John Ternus' challenge.
+  https://stratechery.com/2026/an-interview-with-mark-gurman-about-covering-apples-past-and-future/
+
+* Ed Zitron -- The Great SiliConspiracy
+  Zitron takes aim at what he calls a Silicon Valley conspiracy,
+  extending his running investigation of the
+  artificial-intelligence industry's finances.
+  https://www.wheresyoured.at/the-great-siliconspiracy/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,288.15  ▼ -0.5%
+Dow        50,762.45  ▼ -0.1%
+Nasdaq     24,175.07  ▼ -0.7%
+WTI crude      82.68  ▼ -2.2%
+EUR/USD       1.0843  ▼ -0.7%
+GBP/USD       1.2997  ▼ -0.6%
+USD/JPY       160.66  ▲ +0.6%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 23 of 24 feeds loaded, 61 items in the 24-hour window.
+  Failed: SANS Internet Storm Center (ExpatError: syntax error:
+  line 1, column 0). No recent items: Krebs on Security, CISA
+  Advisories, Ars Technica Security, Securelist (Kaspersky),
+  Sophos News, Google Online Security Blog, Microsoft Security
+  Blog, Google Project Zero, The DFIR Report, Kim Zetter (Zero
+  Day), Frank on Fraud.
+Pittsburgh: 8 of 9 feeds loaded, 60 items in the 48-hour window.
+  Failed: Pittsburgh Post-Gazette (ForbiddenXMLError: DTD or
+  entity declarations are not allowed).
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 2 of 4 feeds loaded, 1 item in the 120-hour window.
+  Failed: Post-Gazette Arts & Entertainment (ForbiddenXMLError:
+  DTD or entity declarations are not allowed); Post-Gazette
+  Music (ForbiddenXMLError: DTD or entity declarations are not
+  allowed).
+Sports media: 4 of 6 feeds loaded, 20 items in the 96-hour
+  window. Failed: Post-Gazette Pirates (ForbiddenXMLError: DTD
+  or entity declarations are not allowed); Post-Gazette Steelers
+  (ForbiddenXMLError: DTD or entity declarations are not
+  allowed).
+Team USA: 3 of 3 feeds loaded, 29 items in the 72-hour window.
+  No recent items: Guardian Olympics.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+  No recent items: Cal Newport.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (293s of
+  model time; $1.61 at API list price).
+
+================================================================
+Generated 2026-12-10 07:05 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 4 Pittsburgh arts and events feeds; 6 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================
