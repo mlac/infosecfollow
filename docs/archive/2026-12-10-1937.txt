@@ -1,0 +1,757 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Thursday, December 10, 2026 - 7:37 PM EST
+================================================================
+
+Microsoft rushed a second emergency IIS patch as NemesIIS
+exploitation hit 2,200 servers and four network vendors
+confirmed attacks.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Microsoft rushed an emergency out-of-band IIS patch as
+  Palo Alto Networks became the fourth edge vendor this week to
+  confirm in-the-wild exploitation.
+  see: Attackers Scale NemesIIS Exploitation as IIS2Bleed
+  Emerges; Attackers Exploit Cisco, Fortinet, and F5 Flaws
+* [TREND] AI now powers the attacks, from unemployment portals
+  in 17 states to an LLM-assisted Linux kernel flaw and Dolos
+  prompts hidden inside images.
+  see: Hackers Hijack Unemployment Portals in 17 States; CISA
+  Flags Exploited Linux Kernel Flaw; Attackers Hide Prompts in
+  Images, Escape Claude Sandbox
+* [UPDATE (new)] Newly documented TurnTag malware hit 2,000-plus
+  industrial controllers and altered values on hundreds of
+  Rockwell Automation CompactLogix and ControlLogix units at
+  water utilities.
+  see: TurnTag Malware Alters Settings at Water Utilities
+* [UPDATE (new)] The FBI told Congress ShinyHunters compromised
+  at least 100,000 people in September and warned the final
+  tally will run significantly higher.
+  see: FBI Tells Congress ShinyHunters Hit 100,000
+* [UPDATE (new)] Israeli lawmakers installed Gadi Eisenkot over
+  Netanyahu, while Nscale weighed selling its 2,250-acre West
+  Virginia campus, sinking AI shares Thursday.
+  see: Eisenkot Ousts Netanyahu in Knesset Vote; Nscale Weighs
+  Sale of West Virginia Campus
+* [UPDATE (new)] Pittsburgh's URA steered $20 million into
+  Station Square utilities and backed homes on Larimer lots as
+  council warned against a $50 million pension cut.
+  see: URA Advances $20 Million Station Square Plan; URA Backs
+  Homes on Larimer Vacant Lots; Council Weighs Pension Cut,
+  Program Funding
+
+SECURITY
+----------------------------------------------------------------
+
+1. ATTACKERS SCALE NEMESIIS EXPLOITATION AS IIS2BLEED EMERGES
+   Vulnerabilities and Exploits · [exploitation, patch,
+   zero-day]
+   Microsoft issued an emergency out-of-band patch for
+   CVE-2026-105519, a second exploited IIS flaw, as NemesIIS
+   exploitation hit more than 2,200 servers at 2,000
+   organizations.
+   Why it matters: Dozens of groups are racing in, and some
+   stole secrets that let them return after patching, so
+   operators must assume compromise.
+   - Zoom in: Researchers also disclosed IIS2Bleed,
+     CVE-2026-145705, which leaks server memory and can become
+     remote code execution on some IIS configurations.
+   - What to do: Apply Microsoft's December 8 updates and
+     Thursday's out-of-band IIS fix, then rotate ASP.NET machine
+     keys on exposed servers.
+   - CISA Advisories: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/
+   - SANS Internet Storm Center: https://isc.sans.edu/diary/rss/33600
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/
+
+2. ATTACKERS EXPLOIT CISCO, FORTINET, AND F5 FLAWS
+   Vulnerabilities and Exploits · [zero-day, patch,
+   exploitation]
+   Palo Alto Networks confirmed attackers are exploiting PAN-OS
+   SAML signature flaw CVE-2026-0342, the fourth network
+   security vendor to report in-the-wild attacks this week.
+   Why it matters: These products sit at the network edge and
+   handle mail, firewall management, and remote access, giving
+   attackers root or code execution without credentials.
+   - By the numbers: An exposed ransomware staging server
+     revealed 238 compromised FortiGate firewalls in 27
+     countries, used to harvest credentials for ransomware
+     attacks.
+   - What to do: Patch Cisco AsyncOS against CVE-2026-131530, a
+     code injection in the Anti-Spam engine triggered by a
+     crafted email header.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/
+   - SecurityWeek: https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/
+
+3. ATTACKERS HIDE PROMPTS IN IMAGES, ESCAPE CLAUDE SANDBOX
+   AI Security · [ai, prompt injection]
+   Researchers disclosed Dolos, which hides malicious
+   instructions inside images to hijack AI agents, plus a Linux
+   bug that escapes the Claude Cowork sandbox to run code.
+   Why it matters: Both attacks execute through agents employees
+   already trust, and only 7% of organizations using agents can
+   trace what one did or stop it mid-job.
+   - Zoom in: Microsoft detailed a ClickFix campaign that uses a
+     fake CAPTCHA to get cryptocurrency users to paste
+     PowerShell, which then feeds instructions to the OpenCode
+     agent.
+   - By the numbers: NVIDIA found 5.9% of 2,876 AI-written CUDA
+     kernels that passed their tests still read out of bounds or
+     raced on shared data.
+   - Dark Reading: https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images
+   - Dark Reading: https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/
+
+4. RESEARCHERS BREAK GLIBC, GVISOR, AND APACHE DEFENSES
+   Vulnerabilities and Exploits · [patch, linux, open source]
+   glibc maintainers disclosed CVE-2026-136270, a privilege
+   escalation bug dating to November 2000, and Xint chained four
+   gVisor flaws to gain root on the host.
+   Why it matters: The bugs break boundaries defenders rely on:
+   setuid programs on every major Linux distribution and
+   Google's sandbox for running untrusted container images.
+   - What to do: Ubuntu and Debian shipped fixed glibc packages,
+     and gVisor patched last week. Apache HTTP Server 2.4.72
+     closes a critical HTTP/2 memory corruption flaw.
+   - Zoom in: Researcher Hyunwoo Kim reported two Linux kernel
+     TCP/IP flaws that hand a local user root without a user
+     namespace. Fixes landed in the main branches.
+   - The Hacker News: https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html
+   - The Hacker News: https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html
+   - The Hacker News: https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html
+   - The Hacker News: https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html
+
+5. NESTLÉ CONFIRMS THEFT OF EMPLOYEE DATA
+   Data Breaches · [breach, extortion]
+   Nestlé confirmed attackers accessed data on employees,
+   consumers, and business partners, and said it is notifying
+   affected individuals and authorities.
+   Why it matters: Two cybercrime groups claim the hack, setting
+   up a public extortion fight over records held by the largest
+   food and beverage company in the world.
+   - Yes, but: Nestlé has not said how many people the breach
+     affects, which data the attackers took, or when the
+     intrusion started.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/
+   - The Record: https://therecord.media/nestle-data-breach-two-groups-claim-hack
+   - SecurityWeek: https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/
+
+6. LATITUDE.SH BREACH HITS CUSTOMER SERVERS
+   Data Breaches · [breach, cloud]
+   Bare metal host Latitude.sh said a cyberattack disrupted its
+   management platform and virtual machines, and the intrusion
+   led to hacks of customer servers.
+   Why it matters: Tenants inherit their provider's compromise,
+   because attackers reached machines that customers run their
+   own workloads and data on.
+   - The big picture: HashiCorp suspended HCP Terraform this
+     week after finding attackers inside the environment,
+     leaving customers of a second infrastructure provider
+     without automated workflows.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/
+
+7. HACKERS HIJACK UNEMPLOYMENT PORTALS IN 17 STATES
+   Public Sector Security · [breach, fraud, public sector]
+   An Associated Press source said AI-driven attacks hit
+   unemployment systems in at least 17 states and pushed seven
+   of them to pull portals offline.
+   Why it matters: Claimant accounts hold Social Security
+   numbers and bank details, and the outages cut off benefit
+   payments for people who depend on them weekly.
+   - Zoom in: The Texas Workforce Commission and Maryland
+     confirmed cyber incidents, and the United States Labor
+     Department opened a criminal probe.
+   - Between the lines: Reports of hijacked claimant accounts
+     preceded the Texas confirmation. The portal there has been
+     down for days.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/
+   - SecurityWeek: https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/
+
+8. FBI TELLS CONGRESS SHINYHUNTERS HIT 100,000
+   Data Breaches · [breach, extortion, government]
+   The FBI told Congress that September's ShinyHunters attack
+   compromised personal information on at least 100,000 people,
+   and warned the final count will run significantly higher.
+   Why it matters: The bureau holds records on employees,
+   witnesses, and informants, so stolen details can expose
+   people whose safety depends on secrecy.
+   - What's next: Representative Jamie Raskin of Maryland
+     demanded answers from Director Kash Patel and asked him to
+     appear before the committee by the end of the year.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/
+   - The Record: https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches
+
+9. TURNTAG MALWARE ALTERS SETTINGS AT WATER UTILITIES
+   Critical Infrastructure Security · [ics, critical
+   infrastructure, malware]
+   Newly documented TurnTag malware targeted more than 2,000
+   industrial controllers worldwide and manipulated values on
+   hundreds of Rockwell Automation CompactLogix and ControlLogix
+   units.
+   Why it matters: Altered alarm and setpoint values can push
+   water treatment processes out of safe ranges before operators
+   see anything wrong.
+   - What to do: Pull Rockwell controllers off the public
+     internet, then audit controller tag values and firmware
+     against known-good baselines.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/
+   - SecurityWeek: https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/
+
+10. CISA FLAGS EXPLOITED LINUX KERNEL FLAW
+   Vulnerabilities and Exploits · [exploitation, patch, ai]
+   CISA added Linux kernel race condition CVE-2026-52910 to its
+   Known Exploited Vulnerabilities catalog after attackers
+   targeted it with large language model assistance.
+   Why it matters: The bug yields arbitrary code execution with
+   root privileges, and the listing obliges federal agencies to
+   remediate every affected Linux host.
+   - What to do: Apply your distribution's kernel updates,
+     starting with internet-facing and multi-tenant Linux
+     servers.
+   - Between the lines: Model-assisted exploitation has moved
+     from research demonstrations into cataloged, confirmed
+     abuse in the wild.
+   - SecurityWeek: https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Eisenkot Ousts Netanyahu in Knesset Vote
+  Israeli lawmakers voted Thursday to install former military
+  chief Gadi Eisenkot as prime minister, ending Benjamin
+  Netanyahu's record tenure and seating a five-party coalition.
+  Why it matters: Israel's new government inherits a multifront
+  war and strained ties with Washington, resetting political
+  risk across the Middle East.
+  - Between the lines: The coalition spans the political
+    spectrum, leaving Eisenkot thin margins on any contested
+    policy. The Wall Street Journal's editorial board calls the
+    government shaky.
+  - WSJ World News: https://www.wsj.com/world/middle-east/israeli-lawmakers-vote-to-oust-netanyahu-from-power-aead8732?mod=rss_worldnews
+  - FT Home: https://www.ft.com/content/4c46e87e-b154-4bf3-a4cf-644e8532f421?syn-25a6b1a6=1
+  - FT Home: https://www.ft.com/content/328f5aa4-21a5-4001-85f3-035e7789b348?syn-25a6b1a6=1
+* Nscale Weighs Sale of West Virginia Campus
+  Nscale's board is weighing a sale of its 2,250-acre West
+  Virginia data center campus to raise capital, and the
+  project's pause triggered a selloff in artificial-intelligence
+  shares Thursday.
+  Why it matters: Lenders and investors funding data center
+  construction now face a live test of what half-built
+  artificial-intelligence infrastructure is worth.
+  - Between the lines: Nscale faces financial uncertainty and is
+    reviewing several capital-raising options, with the campus
+    sale one of them.
+  - FT Home: https://www.ft.com/content/96aabc48-589f-44c3-8452-8213f2cddba3?syn-25a6b1a6=1
+  - WSJ Markets: https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3?mod=rss_markets_main
+* Regulators Retreat From Non-Bank Risk Labels
+  The Trump administration will scale back systemic risk
+  designations for non-bank financial firms, shifting federal
+  focus from individual institutions to risky practices across
+  markets.
+  Why it matters: Large insurers, asset managers, and funds
+  escape firm-level Federal Reserve supervision, and regulators
+  lose a tool aimed at single points of failure.
+  - Zoom in: The Securities and Exchange Commission separately
+    moved to unwind record-keeping restrictions on messaging
+    apps, the rules behind heavy Wall Street fines.
+  - FT Home: https://www.ft.com/content/a3bd3025-d6b1-4991-8272-c3a21265e5fa?syn-25a6b1a6=1
+  - FT Markets: https://www.ft.com/content/65ab75ca-4aa9-4446-98b9-57d2e20dc026?syn-25a6b1a6=1
+* Thune Drops Megabill, Sets Shutdown Vote
+  Senate Majority Leader John Thune abandoned his larger
+  spending package Thursday and set a Friday vote on the House
+  measure funding the government into March.
+  Why it matters: Passage would avert a shutdown this weekend
+  for federal agencies, contractors, and markets watching
+  Washington for a funding lapse.
+  - Between the lines: The House bill leaves the farm bill and
+    funding for the Iran war unresolved, pushing both fights
+    into March.
+  - WSJ Politics: https://www.wsj.com/politics/policy/deflated-thune-drops-megabill-plan-easing-path-to-avoiding-shutdown-d3da7377?mod=rss_socialpoliticsfeed
+* Fed to Ease Bank Capital Rules
+  The Federal Reserve finalized its bank capital rules Thursday
+  over dissent from three Democratic-appointed governors, and
+  the completed Basel package hands Wall Street lenders a $60
+  billion capital boost.
+  Why it matters: Lighter requirements free balance-sheet
+  capacity for lending and buybacks, and thin the buffer that
+  absorbs losses in a downturn.
+  - Between the lines: Public dissent on capital rules is rare
+    at the Fed, exposing a divided board as supervision loosens.
+  - The big picture: Banks lobbied regulators for years to
+    loosen the requirements, making the final text a major
+    industry victory.
+  - WSJ Markets: https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main
+  - FT World: https://www.ft.com/content/8753b193-18ff-4c83-be89-663ce3b8017c?syn-25a6b1a6=1
+* Trump Extends U.S.-China Trade Truce
+  President Trump said Thursday the United States and China will
+  extend a trade truce set to expire January 10, holding off
+  renewed tariff escalation.
+  Why it matters: The extension buys time for importers,
+  chipmakers, and shipping lines that had braced for a snapback
+  of duties and export curbs.
+  - What's next: Trump meets Xi Jinping at the Group of 20
+    summit next week.
+  - FT Home: https://www.ft.com/content/00375092-f1a0-47d3-bb60-4b26c3ca1de6?syn-25a6b1a6=1
+* Putin Vows Crimea Expansion, Kaliningrad Buildup
+  President Vladimir Putin used his annual year-end news
+  conference Thursday to pledge an expanded Crimea land corridor
+  and a fortified Kaliningrad, with a veiled nuclear threat to
+  European states.
+  Why it matters: The threats raise escalation risk on NATO's
+  eastern flank and complicate any negotiated end to the nearly
+  five-year war in Ukraine.
+  - The big picture: The Economist reports Russia is answering a
+    souring war economy with harsher repression, as spending on
+    the military squeezes civilian businesses.
+  - FT Home: https://www.ft.com/content/2aa21dbb-b39a-4cd3-bfa7-e2057910fa5c?syn-25a6b1a6=1
+  - The Economist: https://www.economist.com/briefing/2026/12/10/russia-is-responding-to-a-souring-economy-with-greater-repression
+  - The Economist: https://www.economist.com/leaders/2026/12/10/how-putins-war-is-wrecking-russia
+* Hawkish Fed Projections Knock Global Markets
+  Wall Street indices slid Thursday and the dollar climbed to a
+  21-month high after the Federal Reserve signaled more rate
+  rises and November inflation held at 3.7%.
+  Why it matters: Higher-for-longer United States rates lift
+  funding costs worldwide and pressure the
+  artificial-intelligence trade that has carried this year's
+  equity gains.
+  - By the numbers: The WSJ Dollar Index closed at 100.12. Gold
+    settled 1.4% lower, and Japan's Nikkei fell 3.3% as chip
+    stocks dropped.
+  - Zoom in: Hospitality prices propped up the November reading,
+    a sign of price pressure broadening beyond energy.
+  - FT World: https://www.ft.com/content/4e3aaec2-9a2c-4f4a-b178-18f5a59efe8d?syn-25a6b1a6=1
+  - FT Home: https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1
+  - WSJ Markets: https://www.wsj.com/finance/currencies/too-early-to-bet-against-the-dollar-a585c677?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/gold-prices-fall-amid-inflation-concerns-4a6ffd3f?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/treasury-yields-near-5-seen-compelling-6683dfaa?mod=rss_markets_main
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  Tonight: Mostly Cloudy, low 34F.
+  Friday: Chance Snow Showers, high 41F.
+  Friday Night: Partly Cloudy, low 27F.
+
+Business:
+* URA Advances $20 Million Station Square Plan
+  The Urban Redevelopment Authority advanced a plan Thursday to
+  put $20 million in tax revenue toward streets and underground
+  utilities at Station Square.
+  Why it matters: The public money would prepare the South Shore
+  site for a $300 million redevelopment adding retailers and a
+  parking garage.
+  - What's next: The city of Pittsburgh, Allegheny County, and
+    Pittsburgh Public Schools must sign off on the tax revenue
+    proposal.
+  - Zoom in: The authority also heard plans for new housing in
+    the Lower Hill District and opened discussion of its tighter
+    2027 budget.
+  - PublicSource: https://www.publicsource.org/ura-advances-station-square-and-larimer-redevelopment-plans/
+  - WPXI: https://www.wpxi.com/news/local/can-boston-based-company-bring-pittsburgh-landmark-back-life/MNPKPV3S3RDXZFAE3XAQAU53W4/
+* Federal Ban Pulls Hemp THC Off Shelves
+  A federal ban takes effect Friday, stripping intoxicating hemp
+  products from gas stations and smoke shops across
+  Pennsylvania, TribLive reported Thursday.
+  Why it matters: Pennsylvania convenience stores and smoke
+  shops lose a fast-growing revenue line, and an unchecked hemp
+  industry loses its legal footing.
+  - TribLive: https://triblive.com/news/pennsylvania/intoxicating-hemp-products-are-coming-off-the-shelves-a-blow-to-an-unchecked-industry/
+* Heidelberg Shop 'n Save Becomes Giant Eagle
+  A longtime Shop 'n Save grocery store in Heidelberg will
+  convert to a Giant Eagle location, WTAE reported Thursday.
+  Why it matters: Shoppers in Heidelberg and Scott Township get
+  new pricing, product lines, and a different loyalty program at
+  their neighborhood grocer.
+  - WTAE: https://www.wtae.com/article/giant-eagle-shop-n-save-heidelberg-scott-township/74668907
+* Colliers Markets 58 Acres at Hazelwood Green
+  Colliers International will market the remaining 58 acres of
+  private development at Hazelwood Green for the site's new New
+  York-based developer, WPXI reported Thursday.
+  Why it matters: The listing tests demand for lab, office, and
+  housing space at Pittsburgh's largest riverfront redevelopment
+  site.
+  - The big picture: Building activity at the mixed-use master
+    plan includes the University of Pittsburgh's BioForge
+    biomanufacturing center.
+  - WPXI: https://www.wpxi.com/news/local/colliers-international-hired-market-building-momentum-hazelwood-green/3P2ZZO23YVH5JJXU7VS544RO4I/
+* Heinz Endowments Grants $40.5 Million Regionally
+  The Heinz Endowments awarded more than $40.5 million to 54
+  western Pennsylvania organizations, including $10 million
+  toward The Factory: Creative Arts Center, the Andy Warhol
+  Museum's performance venue.
+  Why it matters: The fall grants fund a new North Shore
+  performance hall and bankroll 53 other regional nonprofits
+  heading into 2027.
+  - WPXI: https://www.wpxi.com/news/local/heinz-endowments-awards-10m-warhol-museums-performance-venue-part-405m-fall-grants/UIJFVYSEBBB3XHLLRWQSQGMMS4/
+* Eat'n Park Gives United Way $91,000
+  Eat'n Park Hospitality Group presented a $91,000 donation to
+  the United Way of Southwestern Pennsylvania on Thursday
+  morning to expand a food assistance program.
+  Why it matters: The money widens the program's reach across
+  western Pennsylvania during the winter months.
+  - WPXI: https://www.wpxi.com/news/local/eatn-park-donates-91k-expand-food-assistance-program-across-western-pennsylvania/BXYVPEMQ6FCCZANBH65YBRUSZY/
+* Energy Innovation Center Adds Rooftop Solar
+  The Energy Innovation Center in Pittsburgh's Lower Hill
+  District debuted a 291-kilowatt rooftop solar array,
+  Pittsburgh Magazine reported Thursday.
+  Why it matters: The array cuts the building's draw on the grid
+  and gives the Lower Hill a visible clean-energy project tied
+  to workforce training.
+  - Pittsburgh Magazine: https://www.pittsburghmagazine.com/feel-good-stories-from-2026-to-make-the-season-bright/
+* Westmoreland Mall Foot Traffic Rises 6%
+  Holiday foot traffic at Westmoreland Mall along Route 30 in
+  Hempfield is running 6% higher than last season, TribLive
+  reported Thursday, with shoppers noticing busier aisles
+  Wednesday.
+  Why it matters: The gain gives mall tenants in Westmoreland
+  County a revenue cushion during the final two weeks before
+  Christmas.
+  - The big picture: The increase tracks a broader rebound in
+    in-person shopping after years of online share gains.
+  - TribLive: https://triblive.com/local/westmoreland/holiday-foot-traffic-rises-6-at-westmoreland-mall-as-in-person-shopping-rebounds/
+* National Aviary Breaks Ground in Fox Chapel
+  The National Aviary has broken ground on its new Fox Chapel
+  campus, which it says will expand research and teaching
+  programs with worldwide reach, WTAE reported Thursday.
+  Why it matters: The project gives Pittsburgh's North Side bird
+  institution a second site and pushes it further into
+  scientific research and education.
+  - WTAE: https://www.wtae.com/article/national-aviary-fox-chapel-expansion/74657975
+* Plum Storage Opens Penn Township Facility
+  Plum Storage opened a self-storage facility off Sandy Hill
+  Road in Penn Township that includes an indoor pickleball
+  court, TribLive reported Thursday.
+  Why it matters: Westmoreland County renters gain storage
+  capacity plus year-round court access, an amenity few storage
+  operators offer.
+  - TribLive: https://triblive.com/business/plum-storage-opens-location-in-penn-township-featuring-indoor-pickleball-court/
+
+Around town:
+* URA Backs Homes on Larimer Vacant Lots
+  Development teams will build houses, senior cottages, and
+  modular homes on vacant publicly owned lots in Larimer under
+  plans Pittsburgh's Urban Redevelopment Authority advanced this
+  week.
+  Why it matters: The mix adds affordable units plus homes open
+  to any buyer in a neighborhood where publicly held land has
+  sat empty for years.
+  - Flashback: City officials brought the plan, covering 212
+    vacant publicly owned parcels, to the authority's board for
+    approval.
+  - WTAE: https://www.wtae.com/article/pittsburgh-larimer-new-homes-vacant-lots/74668606
+* Council Weighs Pension Cut, Program Funding
+  Pittsburgh officials raised concerns Thursday that the city
+  pension fund may not recover if contributions are cut by $50
+  million as part of a short-term budget fix.
+  Why it matters: The maneuver patches the 2027 budget and
+  shifts risk onto the fund covering retired city police
+  officers, firefighters, and other workers.
+  - What they're saying: Residents packed Thursday's city
+    council meeting to urge members to preserve money for two
+    city violence prevention programs.
+  - TribLive: https://triblive.com/local/pittsburgh-tackles-concerns-over-slashing-pension-contributions/
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/pittsburgh-residents-call-on-council-to-save-violence-prevention-programs/
+* Donora Council President Charged With Wiretapping
+  The Pennsylvania Attorney General's Office charged Donora
+  Borough Council President Casey Perrotta with felony
+  wiretapping, accusing him of secretly recording phone
+  conversations at the borough building.
+  Why it matters: The case clouds leadership of the Washington
+  County borough's council and puts borough phone lines under
+  scrutiny.
+  - By the numbers: Investigators say Perrotta accessed 91 call
+    recordings on borough phone systems between December 2024
+    and January 2026, a span of 14 months.
+  - WPXI: https://www.wpxi.com/news/local/donora-borough-council-president-charged-with-secretly-recording-phone-conversations/KFF2ONI2QBGMPJPOEU3C5ELFF4/
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/donora-casey-perrotta-charged-secretly-recording-phone-conversations/
+* Highlands Extends Remote Classes Through Friday
+  The FBI said Thursday it is aware of the technology problems
+  that pushed the Highlands School District into remote
+  learning, which the district has extended through Friday.
+  Why it matters: Families in the Natrona Heights-based district
+  have gone a second week without in-person instruction, and the
+  district still has not said what attackers accessed.
+  - What they're saying: TribLive's editorial board argued
+    Thursday that families and taxpayers deserve answers about
+    cyberattacks on school computer systems.
+  - WPXI: https://www.wpxi.com/news/local/highlands-school-district-operating-remote-instruction-tuesday-wednesday/6RL7BGCWORCEDPWC7JRWELHLVE/
+  - WPXI: https://www.wpxi.com/news/local/fbi-says-its-aware-tech-issues-highlands-school-district-families-feel-left-dark/NRTVBLYV3FBTHAJB7K3LB232K4/
+  - TribLive: https://triblive.com/opinion/editorial-people-deserve-answers-about-cyberattacks/
+* Cranberry Weighs Mandatory EMS Fee
+  Cranberry Township supervisors vote Thursday night on a
+  proposal creating a new EMS authority and a mandatory
+  emergency medical services fee for households and businesses.
+  Why it matters: Residents and businesses in the Butler County
+  township would pay a recurring charge to keep ambulance crews
+  staffed.
+  - Flashback: Supervisors spent two years studying ways to fund
+    emergency medical services before landing on the fee
+    proposal.
+  - WPXI: https://www.wpxi.com/news/local/cranberry-township-supervisors-vote-proposal-that-would-create-new-ems-authority/L4W4WEQGYNDA3GQBGMRCE3VLVA/
+* Tarentum Raises Taxes After 20 Years
+  Tarentum will raise property taxes next year for the first
+  time in two decades, TribLive reported Thursday.
+  Why it matters: Borough property owners in the Alle-Kiski
+  Valley absorb the increase on their 2027 tax bills.
+  - Zoom in: Indiana Township held its real estate tax rate flat
+    for 2027. Sewickley Hills will readvertise its proposed
+    budget after a software accounting error.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/tarentum-raises-taxes-for-first-time-in-20-years/
+  - TribLive: https://triblive.com/local/valley-news-dispatch/indiana-township-officials-hold-the-line-on-real-estate-taxes-with-2027-budget-programs-and-services-maintained/
+  - TribLive: https://triblive.com/local/sewickley/sewickley-hills-proposed-budget-to-be-readvertised-real-estate-tax-rate-maintained/
+* County Backs Early Measles Shots
+  The Allegheny County Health Department and the American
+  Academy of Pediatrics urged parents of more infants ages 6 to
+  11 months to consider an early measles vaccine dose.
+  Why it matters: Families in Allegheny County can seek
+  protection for babies months ahead of the routine 12-month
+  vaccination.
+  - By the numbers: Pennsylvania is working through its worst
+    measles outbreak in decades, and children make up at least
+    34% of confirmed cases.
+  - TribLive: https://triblive.com/news/health-now/allegheny-county-backs-expanded-measles-vaccine-recommendations-for-infants/
+  - WPXI: https://www.wpxi.com/news/local/holidays-approach-achd-backs-updated-aap-recommendations-dose-zero-mmr-vaccines/EKT3XJQBC5FHZBKPHKPQGG5VLA/
+* Blawnox Plans Return of Paid Parking
+  Blawnox officials will bring back paid parking in the
+  borough's business district, TribLive reported Thursday.
+  Why it matters: Shoppers and workers in the district will pay
+  to park again, and the borough picks up a recurring revenue
+  stream.
+  - TribLive: https://triblive.com/local/fox-chapel/blawnox-officials-to-bring-back-paid-parking-in-the-business-district/
+* Murrysville Resident Challenges $500 Video Fee
+  A Murrysville resident is challenging the municipality's $500
+  charge for a copy of police body-camera footage, TribLive
+  reported Thursday.
+  Why it matters: The price sets a steep bar for anyone in
+  Murrysville who wants video of an encounter with local police.
+  - TribLive: https://triblive.com/local/westmoreland/murrysville-resident-questioning-500-police-body-camera-recording-fee/
+* Snow Chances Return After 269 Days
+  KDKA said Thursday the Pittsburgh area has a couple of snow
+  chances over the next 10 days, 269 days since the region's
+  last measurable snow.
+  Why it matters: Any accumulation would break a snowless
+  stretch that has hurt Laurel Highlands ski operators and put
+  December on pace for a record.
+  - When: Rain mixes with snow showers Friday. WPXI expects
+    slushy accumulation near Interstate 80 and the best chance
+    of totals in the Laurel Highlands.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/the-pittsburgh-area-will-have-a-couple-snow-chances-over-the-next-10-days/
+  - WTAE: https://www.wtae.com/article/milder-today-rainsnow-chances-friday/74660892
+  - WPXI: https://www.wpxi.com/weather/damp-chilly-weather-end-week/YUC6VEL54ZADNAQECPZ4OCSJWY/
+* Hallam Will Not Seek County Reelection
+  Allegheny County Councilwoman at-large Bethany Hallam said she
+  will not run for reelection next year, WTAE reported Wednesday
+  night.
+  Why it matters: Her exit opens one of two countywide at-large
+  council seats on the 2027 ballot and ends a high-profile
+  tenure on the 15-member body.
+  - WTAE: https://www.wtae.com/article/bethany-hallam-not-seek-reeleciton/74658214
+* Disabled Riders Say Transit Left Them Behind
+  PublicSource reported Thursday that disabled Pittsburgh
+  Regional Transit riders, among them Damitra Penny-Harris, say
+  service changes turned her 20-minute ride on the 54 to Oakland
+  into an hour.
+  Why it matters: Riders who depend on specific routes and
+  accessible stops absorb the cost of PRT's bus network
+  redesign, limiting access to jobs and medical care.
+  - Yes, but: A new report credits Pittsburgh Regional Transit
+    with more than $1 billion in annual economic impact even as
+    the agency fights funding shortfalls.
+  - PublicSource: https://www.publicsource.org/prt-disabled-riders-accessibility/
+  - TribLive: https://triblive.com/local/pittsburgh-regional-transit-drives-over-1b-in-annual-economic-impact-report-says/
+
+Events:
+* Candlelight Tours Return to Hartwood Acres
+  Hartwood Acres Mansion has revived its candlelight holiday
+  tours after a hiatus, with holiday lights and festive decor
+  back in the Tudor estate, TribLive reported Thursday.
+  Why it matters: Allegheny County park visitors regain a
+  seasonal tradition that sat dormant in recent years.
+  - Where: Hartwood Acres Mansion in Indiana Township.
+  - TribLive: https://triblive.com/aande/museums/candlelight-holiday-tours-return-to-hartwood-acres-mansion-after-hiatus/
+* Harlem Globetrotters Return December 26
+  The Harlem Globetrotters will bring their exhibition
+  basketball show back to Pittsburgh the day after Christmas,
+  and Lucius "Too Tall" Winston previewed the visit on KDKA's
+  Pittsburgh Today Live.
+  Why it matters: Families get a holiday-week outing in the
+  stretch between Christmas and New Year's Day.
+  - When: Saturday, December 26.
+  - KDKA: https://www.cbsnews.com/pittsburgh/video/hoops-tricks-holiday-fun-with-the-harlem-globetrotters/
+* Nutcracker Returns Before 2027 Revamp
+  Pittsburgh Ballet Theatre is staging its current production of
+  "The Nutcracker" this holiday season for the last time before
+  the company revamps the ballet in 2027.
+  Why it matters: Families with a standing Nutcracker tradition
+  get a final look at the staging Pittsburgh audiences have
+  watched for decades.
+  - Where: The Benedum Center in Downtown Pittsburgh.
+  - Flashback: Pittsburgh Ballet Theatre has performed the
+    ballet every holiday season since 1969.
+  - Pittsburgh Magazine: https://www.pittsburghmagazine.com/pittsburgh-the-nutcracker-2026/
+* City Paper Lists Week's Top Events
+  Pittsburgh City Paper published its event picks Thursday, led
+  by a Sufjan Stevens celebration, a burlesque show, a skating
+  session with Santa, and a seasonal museum soiree.
+  Why it matters: The roundup gives readers a curated slate of
+  holiday-season concerts, shows, and skating for the week
+  ahead.
+  - When: The listings run Thursday, December 10 through
+    Wednesday, December 16.
+  - Pittsburgh City Paper: https://www.pghcitypaper.com/listings/this-weeks-top-events/pittsburghs-top-events-thu-dec-10-wed-dec-16/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-4)
+  Up Next · Steelers @ Jaguars · Mon Dec 14, 8:15 PM
+    https://plaintextsports.com/nfl/2026/week14/pit-jax
+
+Penguins (12-17)
+  Thu Dec 10 · Penguins 0 · Panthers 0 · 8:59 - 1st (in progress
+    at last update)
+    https://plaintextsports.com/nhl/2026-12-10/pit-fla
+  Up Next · Penguins @ Lightning · Sat Dec 12, 3:30 PM
+    https://plaintextsports.com/nhl/2026-12-12/pit-tbl
+
+Around the Teams:
+* SNR Drive Digs Into Week 14 Numbers
+  Matt Williamson and Wes Uhler worked through Williamson's Week
+  14 statistics packet on Thursday's SNR Drive, continuing their
+  preview of Pittsburgh's trip to the Jacksonville Jaguars.
+  Why it matters: The show lays out the matchups the Steelers
+  must win in a prime-time road game that shapes the AFC North
+  race.
+  - Zoom in: The hosts also walked through Aaron Schatz's early
+    2027 roster needs for all 32 NFL teams and ran their "Around
+    Campus" college segment.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=fEyXpGgb5Po
+* Freiermuth Wins Steelers Man of the Year
+  The Steelers named tight end Pat Freiermuth their Walter
+  Payton NFL Man of the Year nominee, the team announced
+  Thursday on its YouTube channel.
+  Why it matters: The pick puts Freiermuth into the leaguewide
+  vote for the NFL's top community service honor.
+  - Zoom in: The team credited his work with Hosanna House Hope
+    Academy and the Pittsburgh Foundation.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/9ByN0pEMjsY
+* Steelers Post Sights and Sounds From Texans Win
+  The Steelers' YouTube channel released its Sights and Sounds
+  film late Wednesday, an exclusive behind-the-scenes look at
+  the Week 13 home win over the Houston Texans.
+  Why it matters: The team channel is leaning on throwback-week
+  footage to build interest before a prime-time road test that
+  shapes the AFC North race.
+  - What's next: Pittsburgh plays at the Jacksonville Jaguars on
+    Monday, December 14 at 8:15 p.m. ET on ESPN, the game the
+    channel has promoted in a run of shorts.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=Kr9WVpV_Esg
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/z3IEVyO6H20
+
+Team USA:
+* Concacaf Names 17 Gold Cup Venues
+  Concacaf announced Thursday 17 of the 18 stadiums across the
+  United States and Canada that will host matches at the 2027
+  Gold Cup.
+  Why it matters: The list fixes where the United States men's
+  national team will chase the regional title in 2027.
+  - What's next: One host stadium remains unannounced.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50743171/concacaf-gold-gup-2027-host-cities-stadiums-usa-canada
+* Malinin Leads Figure Skating Grand Prix Final
+  American skater Ilia Malinin landed a quadruple axel in the
+  short program and holds a narrow lead over Italy's Daniel
+  Grassl at the Grand Prix Final.
+  Why it matters: A free-skate win would hand the United States
+  the season's premier Grand Prix title in men's figure skating.
+  - ESPN Olympics: https://www.espn.com/olympics/figureskating/story/_/id/50741474/ilia-malinin-lands-quad-axel-leads-grand-prix-final
+* USWNT Enters Friday Draw, 29 Teams Set
+  ESPN reported Thursday that 29 of 32 teams are confirmed for
+  the 2027 Women's World Cup, leaving three berths open when
+  FIFA stages the draw Friday, December 11.
+  Why it matters: The draw sets Emma Hayes' United States team's
+  group and its route to the knockout rounds roughly six months
+  before the tournament.
+  - What to watch: Under the seeding format, the Americans could
+    meet Spain in the semifinals, so the pot placements matter
+    more than the group opponents.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50685291/2027-women-world-cup-draw-uswnt-procedure
+
+READING
+----------------------------------------------------------------
+
+* Stratechery -- An Interview With Mark Gurman About Covering
+  Apple's Past and Future
+  Ben Thompson interviews Mark Gurman on Apple's risk aversion,
+  why its focus on apps may cause it to miss the agentic future,
+  and John Ternus' challenge.
+  https://stratechery.com/2026/an-interview-with-mark-gurman-about-covering-apples-past-and-future/
+
+* Ed Zitron -- The Great SiliConspiracy
+  Zitron takes aim at what he calls a Silicon Valley conspiracy,
+  extending his running investigation of the
+  artificial-intelligence industry's finances.
+  https://www.wheresyoured.at/the-great-siliconspiracy/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,216.27  ▼ -2.1%
+Dow        50,360.79  ▼ -1.2%
+Nasdaq     23,887.33  ▼ -2.8%
+WTI crude      82.68  ▼ -2.2%
+EUR/USD       1.0853  ▼ -0.4%
+GBP/USD       1.3003  ▼ -0.4%
+USD/JPY       160.77  ▲ +0.5%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 24 of 24 feeds loaded, 83 items in the 24-hour window.
+  No recent items: Krebs on Security, Sophos News, Google Online
+  Security Blog, Google Project Zero, The DFIR Report, Kim
+  Zetter (Zero Day), Frank on Fraud.
+Pittsburgh: 8 of 9 feeds loaded, 60 items in the 48-hour window.
+  Failed: Pittsburgh Post-Gazette (ForbiddenXMLError: DTD or
+  entity declarations are not allowed).
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 2 of 4 feeds loaded, 1 item in the 120-hour window.
+  Failed: Post-Gazette Arts & Entertainment (ForbiddenXMLError:
+  DTD or entity declarations are not allowed); Post-Gazette
+  Music (ForbiddenXMLError: DTD or entity declarations are not
+  allowed).
+Sports media: 4 of 6 feeds loaded, 20 items in the 96-hour
+  window. Failed: Post-Gazette Pirates (ForbiddenXMLError: DTD
+  or entity declarations are not allowed); Post-Gazette Steelers
+  (ForbiddenXMLError: DTD or entity declarations are not
+  allowed).
+Team USA: 3 of 3 feeds loaded, 26 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+  No recent items: Cal Newport.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (483s of
+  model time; $2.41 at API list price).
+
+================================================================
+Generated 2026-12-10 19:37 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 4 Pittsburgh arts and events feeds; 6 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================
