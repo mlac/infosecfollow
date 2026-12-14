@@ -1,0 +1,496 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Sunday, December 13, 2026 - 7:35 PM EST
+================================================================
+
+Ransomware crews now ride NemesIIS into Microsoft IIS servers as
+defenders turn to deception to catch AI-orchestrated ARTEX
+intrusions.
+
+Quiet day: only 17 security items in the last 48 hours.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Sophos traced two unrelated encryptors to servers
+  breached via NemesIIS, while SANS shipped ArtexPot honeypots
+  to trap ARTEX-driven recon before production.
+  see: Hackers Probe IIS2Bleed as NemesIIS Attacks Spread;
+  Microsoft Details Defenses Against ARTEX Attack Framework
+* [TREND] Courts and watchdogs are rewiring defenses: Cloudflare
+  pulls 1.1.1.1 from Belgium on Jan. 2, and CISA pushed untested
+  sensors to 100 agencies.
+  see: Cloudflare Withdraws 1.1.1.1 Resolver From Belgium; DHS
+  Watchdog Faults CISA's Untested Cyber Tools
+* [TREND] The AI trade strains: lenders wrote $200 billion of
+  chip-backed debt, value stocks beat growth by the widest
+  margin since 2000, a Duolingo investor sued.
+  see: Chip-Backed AI Debt Tops $200 Billion; Value Stocks Beat
+  Growth by Widest Margin Since 2000; Duolingo Shareholder Sues
+  Over AI Strategy
+* [UPDATE (new)] Pennsylvania wins twice: Democrats picked
+  Philadelphia for the 2028 convention, and Pitt and Penn State
+  both reached the NCAA volleyball Final Four.
+  see: Democrats Pick Philadelphia for 2028 Convention; Pitt and
+  Penn State Reach Volleyball Final Four
+* [UPDATE (new)] Big Team USA Sunday: Sullivan scored twice in a
+  4-0 rout of Jamaica, USA Luge swept four golds, and Shields
+  filed for an Olympic return.
+  see: Sullivan Scores Twice as U.S. Routs Jamaica; USA Luge
+  Completes First Four-Gold Weekend; Shields Enters USA Boxing
+  Olympic Pathway
+* [UPDATE (new)] Rain moves into Pittsburgh overnight, making
+  Monday an Impact Day, as McCarthy previewed the Steelers' Week
+  14 trip to Jacksonville.
+  see: Rain and Cooler Air Follow Mild Weekend; McCarthy
+  Previews Jaguars Trip on Steelers Insider
+
+SECURITY
+----------------------------------------------------------------
+
+1. HACKERS PROBE IIS2BLEED AS NEMESIIS ATTACKS SPREAD
+   Vulnerabilities and Exploits · [patch, exploitation,
+   microsoft]
+   Sophos said two managed detection and response cases traced
+   to NemesIIS exploitation, where separate intruders deployed
+   two unrelated ransomware encryptors through the same ASP.NET
+   front door.
+   Why it matters: Ransomware crews have joined the exploitation
+   wave, raising the price of an unpatched IIS server from
+   stolen credentials to encrypted production data.
+   - By the numbers: NemesIIS exploitation has hit more than
+     3,200 servers, up from about 2,200 earlier in the week.
+     Previdian also caught probes for IIS2Bleed,
+     CVE-2026-145705.
+   - What to do: Apply Microsoft's fixes for CVE-2026-142748,
+     CVE-2026-105519, and CVE-2026-145705. Rotate ASP.NET
+     machine keys and hunt for command execution through Cmd-X
+     headers.
+   - Sophos News: https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html
+   - Unit 42 (Palo Alto): https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+
+2. MICROSOFT DETAILS DEFENSES AGAINST ARTEX ATTACK FRAMEWORK
+   AI Security · [ai, exploitation]
+   The SANS Internet Storm Center released ArtexPot, a deception
+   setup that watches and disrupts ARTEX-orchestrated
+   reconnaissance and exploitation before the adaptive sequences
+   reach production systems.
+   Why it matters: AI agents compress intrusion timelines to
+   minutes, outpacing security programs built around human-speed
+   attackers and scheduled patch cycles.
+   - Zoom in: Microsoft calls ARTEX an agentic offensive
+     framework that nation-state actors and criminals use to
+     plan and act with little human input.
+   - What they're saying: Jen Easterly, the former CISA
+     director, told Wired that AI security risks have created a
+     "closing window of peril."
+   - What to do: Limit secrets stored on internet-facing web
+     servers, rotate credentials after any intrusion, and alert
+     on rapid automated command sequences.
+   - SANS Internet Storm Center: https://isc.sans.edu/diary/rss/33618
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/
+   - Wired Security: https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/
+
+3. DHS WATCHDOG FAULTS CISA'S UNTESTED CYBER TOOLS
+   Policy and Regulation · [policy, government]
+   The Department of Homeland Security inspector general said
+   CISA deployed Continuous Diagnostics and Mitigation
+   monitoring tools to nearly 100 federal agencies without
+   testing them first.
+   Why it matters: Agencies lean on the program for continuous
+   monitoring and diagnostics, so untested sensors can leave
+   them blind to intrusions they believe they would catch.
+   - The big picture: The National Academies of Sciences,
+     Engineering, and Medicine also recommended against creating
+     a separate Cyber Force, warning it would "create new
+     seams," and urged workforce and acquisition reforms.
+   - The Record: https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies
+   - The Record: https://therecord.media/nasem-report-rejects-idea-cyber-force
+
+4. STORMBAMBOO PHISHES TIBETAN GROUPS WITH FLOOD LURES
+   Nation-State Activity · [apt, phishing, espionage]
+   Volexity said China-nexus group StormBamboo used August 2026
+   Nepal-Tibet flood lures to spear-phish more than 200 targets
+   at Tibetan organizations and deliver the Sliver implant.
+   Why it matters: The campaign shows espionage crews wrapping
+   open-source post-exploitation tooling in humanitarian news,
+   which slips past staff trained to spot crude phishing.
+   - Zoom in: StormBamboo, formerly tracked as StormCloud,
+     overlaps with the cluster other researchers call Bronze
+     Highland.
+   - What to do: Hunt for Sliver command-and-control traffic.
+     Treat disaster-themed attachments aimed at diaspora and
+     advocacy staff as suspect.
+   - The Hacker News: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+
+5. LABOR DEPARTMENT COORDINATES UNEMPLOYMENT ATTACK RESPONSE
+   Public Sector Security · [government, outage]
+   The Department of Labor told Recorded Future News it is
+   coordinating with multiple state agencies after cyberattacks
+   knocked unemployment benefit systems offline.
+   Why it matters: Claimants in affected states cannot file or
+   check benefits while agencies restore portals, and the
+   federal role signals the attacks cross state lines.
+   - Flashback: The attacks hit unemployment systems in at least
+     17 states and pushed seven of them to take portals offline.
+   - The Record: https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident
+
+6. CLOUDFLARE WITHDRAWS 1.1.1.1 RESOLVER FROM BELGIUM
+   Policy and Regulation · [policy, dns]
+   Cloudflare will shut off its 1.1.1.1 public DNS resolver in
+   Belgium on January 2, 2027, after a court ordered the company
+   to block copyright-infringing websites.
+   Why it matters: Belgian users who route lookups through
+   1.1.1.1 must pick a new resolver, and other courts gain a
+   template for pressuring public DNS providers.
+   - What to do: Belgian administrators should repoint devices
+     and networks to another resolver before January 2, 2027.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/
+
+7. IMAGE-LINE PATCHES FL STUDIO CODE EXECUTION FLAW
+   Vulnerabilities and Exploits · [patch, malware]
+   Image-Line is emailing FL Studio users to install a security
+   update that fixes a code execution flaw in every version from
+   FruityLoops 2.7 through 2026.1.
+   Why it matters: Opening a crafted .flp project file runs
+   attacker code, exposing a music production community that
+   trades project files freely.
+   - What to do: Install the update now and open project files
+     only from sources you trust.
+   - Between the lines: Image-Line says it had never seen a
+     malicious project file until late 2026.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Chip-Backed AI Debt Tops $200 Billion
+  Lenders have written more than $200 billion of debt backed by
+  artificial-intelligence chips, the Financial Times reported
+  Sunday, creating an asset class set to outpace data center
+  borrowing.
+  Why it matters: Banks and private credit funds holding the
+  paper carry collateral that depreciates fast if chip demand or
+  resale values fall.
+  - FT Home: https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1
+* Trump to Host Eisenkot at Mar-a-Lago
+  President Trump will host Israeli Prime Minister Gadi Eisenkot
+  at Mar-a-Lago next week, Eisenkot's first trip abroad since
+  replacing Benjamin Netanyahu, with Iran and Gaza on the
+  agenda.
+  Why it matters: The meeting sets the terms of United
+  States-Israel policy on Iran and Gaza after a decade and a
+  half of Netanyahu.
+  - Zoom in: Eisenkot will focus on preventing Iran from
+    acquiring nuclear capability and is expected to take a more
+    strategic approach than his predecessor, the Financial Times
+    reported.
+  - Yes, but: Netanyahu told thousands of rightwing Israelis at
+    a Tel Aviv rally Saturday night that his bid to return to
+    power has only just begun.
+  - WSJ World News: https://www.wsj.com/world/middle-east/trump-is-preparing-to-host-new-israeli-leader-at-mar-a-lago-next-week-7fddd9f1?mod=rss_worldnews
+  - FT Home: https://www.ft.com/content/85ddf31e-8496-4bab-ad63-5db2f6920cba?syn-25a6b1a6=1
+  - FT Home: https://www.ft.com/content/0dc1bd13-0a91-4e5e-9cf3-2a60b8d0ceff?syn-25a6b1a6=1
+* Value Stocks Beat Growth by Widest Margin Since 2000
+  Value stocks are outperforming high-growth companies by their
+  widest margin since 2000 as the artificial-intelligence trade
+  unravels and investors pile into old-economy stalwarts, the
+  Wall Street Journal reported.
+  Why it matters: The rotation reprices portfolios built around
+  technology megacaps and tests risk models calibrated to a
+  decade of growth-stock leadership.
+  - What they're saying: Kevin Warsh sees good reasons for the
+    Federal Reserve to stay calm when technology stocks plunge,
+    the Wall Street Journal reported.
+  - What to watch: The Financial Times' Market Questions column
+    asks whether markets will deliver a Santa rally over the
+    Christmas stretch.
+  - WSJ Markets: https://www.wsj.com/finance/stocks/value-stocks-are-outperforming-high-growth-firms-by-widest-margin-since-2000-2704d28e?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/stocks/markets-are-freaking-outand-thats-fine-with-kevin-warsh-4af86bf2?mod=rss_markets_main
+  - FT World: https://www.ft.com/content/60e601ab-491f-4203-a3ac-46c48cd3e8c6?syn-25a6b1a6=1
+* Vance Warns Executives to Raise Wages
+  Vice President JD Vance told chief executives ahead of the
+  Group of 20 summit that companies must raise wages or face
+  socialist "retribution" from voters.
+  Why it matters: The warning puts large United States employers
+  on notice that the administration will press for higher pay as
+  artificial-intelligence profits concentrate.
+  - Zoom in: Vance declared the end of globalism and told
+    Republicans they face "revolution" if the party rejects
+    populism.
+  - The big picture: President Trump hosts the summit at his
+    Doral golf course in Miami. The Financial Times reports low
+    expectations among attendees: listen to Trump, smile, leave.
+  - WSJ US Business: https://www.wsj.com/business/vance-urges-ai-executives-to-share-wealth-with-workers-25d29196?mod=pls_whats_news_us_business_f
+  - FT World: https://www.ft.com/content/ef91c505-17dc-4c0a-8553-7d03a43ea5d3?syn-25a6b1a6=1
+  - FT Home: https://www.ft.com/content/ffe8a0c2-18c3-48aa-bf0d-747102e08cb5?syn-25a6b1a6=1
+* Kremlin Fintech Laundered $10 Billion in Tether
+  Moscow's A7 scheme leaned on the stablecoin USDT to move $10
+  billion and help Russian businesses pay for imports despite
+  Western sanctions, the Financial Times reported Sunday.
+  Why it matters: Banks, exchanges, and payment firms that touch
+  Tether flows now carry fresh sanctions-screening exposure to a
+  state-backed evasion network.
+  - FT Home: https://www.ft.com/content/524aa3d7-77c6-4ad4-b5ca-db953a6f5328?syn-25a6b1a6=1
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  Tonight: Light Rain, low 44F.
+  Monday: Light Rain, high 62F.
+  Monday Night: Light Rain Likely, low 42F.
+
+Business:
+* Duolingo Shareholder Sues Over AI Strategy
+  A Duolingo shareholder sued the Pittsburgh language-learning
+  company's directors and several executives in federal court
+  Wednesday, claiming artificial-intelligence problems and a
+  subscription push damaged the business.
+  Why it matters: The case targets the leadership of one of
+  Pittsburgh's highest-profile public companies over the
+  technology bet it built its product around.
+  - Zoom in: The shareholder filed on Duolingo's behalf, a
+    derivative claim that seeks recovery for the company rather
+    than individual investors.
+  - WPXI: https://www.wpxi.com/news/local/duolingo-shareholders-lawsuit-claims-ai-issues-subscription-push-hurt-company/4BKYVSLOTRGGZMLHBPDYXVSZ34/
+* McTighes Restore Log Cabin in Ross
+  Emily and Gavin McTighe renovated a log cabin at 3210
+  Evergreen Road in Ross Township, minutes from Ross Park Mall,
+  Pittsburgh Magazine reported Sunday.
+  Why it matters: The project shows what Ross Township's older
+  housing stock yields for buyers willing to take on heavy
+  renovation work.
+  - Zoom in: Gavin McTighe left banking in 2020 to renovate
+    houses full-time, after the couple restored their
+    100-year-old home in Ben Avon.
+  - Pittsburgh Magazine: https://www.pittsburghmagazine.com/hot-property-3210-evergreen-road-ross-township/
+* Springdale Township Plans 10.5% Tax Increase
+  Springdale Township commissioners approved a preliminary 2027
+  budget carrying a projected 10.5% property tax increase,
+  TribLive reported Sunday.
+  Why it matters: Township property owners face higher bills
+  next year, the latest Alle-Kiski Valley municipality to raise
+  taxes for 2027.
+  - Yes, but: The 10.5% figure sits in a preliminary budget.
+    Commissioners still must adopt a final version.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/springdale-township-commissioners-approve-preliminary-budget-with-projected-10-5-tax-increase/
+* TribLive Lists Weekly Suburban Property Transfers
+  TribLive published weekly real estate transaction listings for
+  the Fox Chapel, Sewickley, South Hills, and eastern Pittsburgh
+  suburbs, covering Aspinwall, Aleppo, Baldwin Borough, and
+  Churchill.
+  Why it matters: The lists show what neighbors actually paid,
+  giving buyers, sellers, and homeowners watching assessments a
+  current read on prices by municipality.
+  - Zoom in: The Fox Chapel, South Hills, and eastern suburban
+    lists cover the week of December 13, 2026. The Sewickley
+    list covers the week of November 22, 2026.
+  - TribLive: https://triblive.com/local/fox-chapel/fox-chapel-area-real-estate-transactions-for-the-week-of-dec-13-2026/
+  - TribLive: https://triblive.com/local/south-hills/south-hills-real-estate-transactions-for-the-week-of-dec-13-2026/
+  - TribLive: https://triblive.com/local/penn-hills/eastern-pittsburgh-suburban-real-estate-transactions-for-the-week-of-dec-13-2026/
+  - TribLive: https://triblive.com/local/sewickley/sewickley-area-real-estate-transactions-for-the-week-of-nov-22-2026/
+
+Around town:
+* Democrats Pick Philadelphia for 2028 Convention
+  The Democratic National Committee chose Philadelphia on Sunday
+  to host the 2028 Democratic National Convention, returning the
+  party to Pennsylvania for the first time since 2016.
+  Why it matters: Pennsylvania lands the party's marquee event
+  of the cycle, drawing delegates, national media, and spending
+  to a swing state Democrats must hold.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/dnc-2028-philadelphia/
+  - WTAE: https://www.wtae.com/article/democrats-choose-philadelphia-host-2028-national-convention/74688777
+  - TribLive: https://triblive.com/news/world/democrats-choose-philadelphia-to-host-the-partys-2028-national-convention/
+* Pitt and Penn State Reach Volleyball Final Four
+  Pitt and Penn State both advanced to the NCAA women's
+  volleyball Final Four, setting up national semifinals Thursday
+  in San Antonio, Texas, WTAE reported Sunday.
+  Why it matters: Pitt sits two wins from a first national
+  title, giving Pittsburgh fans a championship run to follow
+  through the week.
+  - When: The semifinal round is Thursday, December 17, 2026, in
+    San Antonio.
+  - WTAE: https://www.wtae.com/article/pitt-penn-state-advance-to-volleyballs-ncaa-final-four/74689196
+* Rain and Cooler Air Follow Mild Weekend
+  Widespread rain develops across the Pittsburgh region Sunday
+  night, and WTAE has labeled Monday an Impact Day for the
+  morning commute.
+  Why it matters: Drivers face wet roads Monday, and KDKA says
+  temperatures fall through the week after an unusually warm
+  December weekend.
+  - By the numbers: Evening temperatures held in the 40s Sunday.
+    KDKA meteorologists called this an atypical December for
+    Pittsburgh.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/a-mild-weekend-in-pittsburgh-gives-way-to-rain-and-dropping-temperatures-this-week/
+  - WPXI: https://www.wpxi.com/weather/light-rain-showers-continue-through-early-afternoon/7SIXX4JCYZBLBNCZVU4O6EYOJ4/
+  - WTAE: https://www.wtae.com/article/impact-days-heading-into-the-work-week/74686890
+* TribLive Challenges Body Camera Footage Fees
+  TribLive's editorial board asked Sunday who can afford police
+  body camera footage, arguing that the charges Western
+  Pennsylvania departments set put oversight out of residents'
+  reach.
+  Why it matters: Copying fees decide whether residents can
+  review how their own police departments use force.
+  - Flashback: A Murrysville resident is contesting the
+    municipality's $500 charge for one copy of police body
+    camera video, TribLive reported last week.
+  - TribLive: https://triblive.com/opinion/editorial-who-can-afford-body-camera-footage/
+* Uniontown Tree Raffle Tops Fundraising Goal
+  The Relay for Life Christmas tree raffle in Uniontown, Fayette
+  County, passed its fundraising goal by more than $15,000, KDKA
+  reported Saturday.
+  Why it matters: The overage gives Fayette County's Relay for
+  Life organizers more cash than they budgeted for the coming
+  campaign year.
+  - KDKA: https://www.cbsnews.com/pittsburgh/video/relay-for-life-christmas-tree-raffle-in-uniontown-surpasses-fundraising-goal/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-4)
+  Up Next · Steelers @ Jaguars · Mon Dec 14, 8:15 PM
+    https://plaintextsports.com/nfl/2026/week14/pit-jax
+
+Penguins (13-18)
+  Sat Dec 12 · Penguins 2 · Lightning 1 · Final (SO)
+    Penguins beat the Lightning 2-1 as Crosby scores in
+    regulation and the shootout
+    https://plaintextsports.com/nhl/2026-12-12/pit-tbl
+  Up Next · Lightning @ Penguins · Tue Dec 15, 7:00 PM
+    https://plaintextsports.com/nhl/2026-12-15/tbl-pit
+
+Around the Teams:
+* McCarthy Previews Jaguars Trip on Steelers Insider
+  Head coach Mike McCarthy previewed Pittsburgh's Week 14 game
+  at the Jacksonville Jaguars with Bob Pompeani on Sunday's
+  Steelers Insider, hours after the team flew south.
+  Why it matters: McCarthy's breakdown is the last word from the
+  Steelers' head coach before Monday night kickoff in
+  Jacksonville.
+  - When: Monday, December 14, 2026, at 8:15 p.m. ET on ESPN.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=8r6gJ_KZwMY
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/g9TWdW0tQHw
+
+Team USA:
+* Sullivan Scores Twice as U.S. Routs Jamaica
+  Cavan Sullivan scored twice Sunday in a 4-0 United States
+  friendly win over Jamaica in Fort Lauderdale, Florida, the
+  team's first match since Mauricio Pochettino departed.
+  Why it matters: Interim manager Steve Cherundolo gets a result
+  with a young roster while U.S. Soccer decides who takes the
+  job permanently.
+  - By the numbers: ESPN handed Sullivan a 9 out of 10 in its
+    player ratings and called the lineup the program's next
+    generation.
+  - ESPN Soccer: https://www.espn.com/soccer/report/_/gameId/401930977
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50773742/usmnt-player-ratings-sullivan-jamaica-next-generation
+* USA Luge Completes First Four-Gold Weekend
+  Chevonne Forgan, Sophia Kirkby, Marcus Mueller, and Ansel
+  Haugsjaa won the mixed doubles race in Pyeongchang, South
+  Korea, completing USA Luge's first four-win World Cup weekend.
+  Why it matters: American sliders are winning across every luge
+  discipline, the deepest World Cup weekend in the federation's
+  history.
+  - Flashback: USA Luge swept all three races Saturday in
+    Pyeongchang before Sunday's mixed doubles win.
+  - ESPN Olympics: https://www.espn.com/olympics/story/_/id/50770064/usa-luge-completes-first-four-gold-world-cup-weekend
+  - ESPN Olympics: https://www.espn.com/olympics/story/_/id/50761902/us-world-cup-sliders-earn-3-luge-golds-another-bobsled
+* Shields Enters USA Boxing Olympic Pathway
+  Claressa Shields registered for USA Boxing's inaugural
+  Professional Pathway Tournament, a formal step toward a
+  possible Olympic return, ESPN reported Sunday.
+  Why it matters: A two-time Olympic gold medalist and reigning
+  professional champion would reshape the United States women's
+  boxing roster.
+  - ESPN Olympics: https://www.espn.com/boxing/story/_/id/50771630/claressa-shields-enters-usa-boxing-tournament
+* ESPN Warns USWNT About Group H
+  ESPN analysts wrote Sunday that the United States women's
+  World Cup group of Sweden, the Republic of Ireland, and the
+  Philippines offers no easy games.
+  Why it matters: Group play sets the Americans' knockout path
+  next summer, and ESPN's writers see the margin for error
+  shrinking.
+  - Between the lines: ESPN also published tactical scouting
+    notes on all 29 qualified teams and group-by-group
+    predictions. Three World Cup berths remain open.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50758980/uswnt-women-world-cup-draw-group-usa-sweden
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50751957/uswnt-world-cup-draw-group-usa-sweden-womens-opponents
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50712807/2027-women-world-cup-qualified-teams-analysis
+
+READING
+----------------------------------------------------------------
+
+* Ed Zitron -- Premium: Did SoftBank Work With Alice Huang?
+  Zitron pulls national and international public filings to
+  investigate whether SoftBank worked with Alice Huang, calling
+  it one of the strangest stories he has found.
+  https://www.wheresyoured.at/premium-did-softbank-work-with-alice-huang/
+
+* Stratechery -- An Interview With Mark Gurman About Covering
+  Apple's Past and Future
+  Gurman argues Apple's risk aversion and its focus on apps may
+  cause it to miss the agentic future, leaving John Ternus a
+  huge job.
+  https://stratechery.com/2026/an-interview-with-mark-gurman-about-covering-apples-past-and-future/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,170.09  ▼ -2.7%
+Dow        50,007.41  ▼ -1.9%
+Nasdaq     23,767.57  ▼ -3.3%
+WTI crude      81.00  ▼ -4.3%
+EUR/USD       1.0843  ▼ -0.2%
+GBP/USD       1.2992  ▼ -0.3%
+USD/JPY       160.89  ▲ +0.4%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 24 of 24 feeds loaded, 17 items in the 48-hour window.
+  No recent items: Krebs on Security, Schneier on Security, Dark
+  Reading, CISA Advisories, The Record, Ars Technica Security,
+  Securelist (Kaspersky), Unit 42 (Palo Alto), Google Online
+  Security Blog, Cisco Talos, Graham Cluley, Google Project
+  Zero, The DFIR Report, Kim Zetter (Zero Day).
+Pittsburgh: 8 of 9 feeds loaded, 60 items in the 48-hour window.
+  Failed: Pittsburgh Post-Gazette (ForbiddenXMLError: DTD or
+  entity declarations are not allowed). No recent items:
+  Pittsburgh City Paper, NEXTpittsburgh.
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 2 of 4 feeds loaded, 1 item in the 120-hour window.
+  Failed: Post-Gazette Arts & Entertainment (ForbiddenXMLError:
+  DTD or entity declarations are not allowed); Post-Gazette
+  Music (ForbiddenXMLError: DTD or entity declarations are not
+  allowed).
+Sports media: 4 of 6 feeds loaded, 19 items in the 96-hour
+  window. Failed: Post-Gazette Pirates (ForbiddenXMLError: DTD
+  or entity declarations are not allowed); Post-Gazette Steelers
+  (ForbiddenXMLError: DTD or entity declarations are not
+  allowed). No recent items: Footbahlin with Ben Roethlisberger,
+  Ben Roethlisberger / Channel Seven (YouTube).
+Team USA: 3 of 3 feeds loaded, 33 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+  No recent items: Cal Newport.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (279s of
+  model time; $1.66 at API list price).
+
+================================================================
+Generated 2026-12-13 19:35 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 4 Pittsburgh arts and events feeds; 6 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================
