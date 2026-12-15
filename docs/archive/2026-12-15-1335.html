@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infosecfollow — 2026-12-15 1:35 PM EST</title>
+<meta name="description" content="A self-spreading worm now automates NemesIIS attacks, and the flaw&#x27;s fallout reached Trend Micro&#x27;s own customer data.">
+<meta property="og:title" content="infosecfollow — 2026-12-15 1:35 PM EST">
+<meta property="og:description" content="A self-spreading worm now automates NemesIIS attacks, and the flaw&#x27;s fallout reached Trend Micro&#x27;s own customer data.">
+<meta property="og:type" content="article">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 1.25rem 1rem 3rem; max-width: 44rem;
+         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+         font-size: 15px; line-height: 1.6; overflow-wrap: break-word;
+         background: #fdfdfa; color: #1c1c1a; }
+  @media (prefers-color-scheme: dark) { body { background: #161614; color: #d8d8d2; } }
+  a.skip { position: absolute; left: -999px; top: 0; }
+  a.skip:focus { position: static; display: inline-block; padding: 0.25rem 0.5rem; }
+  header h1 { font-size: 1.3rem; margin: 0; letter-spacing: 0.04em; }
+  header p, footer { font-size: 0.85rem; opacity: 0.8; }
+  hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 1.5rem 0; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em;
+       margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  h3 { font-size: 1rem; margin: 1.75rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  h4 { font-size: 1rem; margin: 1.5rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+  li { margin: 0.4rem 0; }
+  p { margin: 0.5rem 0; }
+  a { color: inherit; }
+  .updated { font-style: italic; }
+  /* Smart Brevity story body: lede, bolded "Why it matters", labeled details */
+  .lede { margin: 0.35rem 0; }
+  .why { margin: 0.35rem 0; }
+  ul.axioms { margin: 0.35rem 0; }
+  ul.axioms li { margin: 0.25rem 0; }
+  details.more summary { cursor: pointer; opacity: 0.8; font-size: 0.85rem; }
+  details.more[open] summary { margin-bottom: 0.25rem; }
+  /* Sections folded away by default (reading, markets, feed health). The h2
+     stays a real heading for the outline and for screen readers; the summary
+     row is the click target and carries the section's scroll anchor. */
+  details.fold { margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  details.fold > summary { cursor: pointer; }
+  details.fold > summary > h2 { display: inline; margin: 0; }
+  details.fold[open] > summary { margin-bottom: 0.75rem; }
+  details.fold > summary:hover > h2 { text-decoration: underline;
+                                      text-underline-offset: 3px; }
+  .tags { font-size: 0.85rem; opacity: 0.8; }
+  .sources { font-size: 0.85rem; margin-top: 0.4rem; }
+  .sources a { overflow-wrap: anywhere; }
+  .headline { font-size: 1.05rem; font-weight: bold; margin-top: 1rem; }
+  .note { font-size: 0.85rem; font-style: italic; opacity: 0.85; }
+  nav { font-size: 0.85rem; margin-top: 0.25rem; }
+  nav.jump { margin: 0.75rem 0 0; }
+  nav.jump a { margin-right: 0.25rem; }
+  pre { margin: 0.5rem 0; overflow-x: auto; line-height: 1.5;
+        font-family: inherit; font-size: inherit; }
+  .team { font-weight: bold; margin: 1rem 0 0.1rem; }
+  .gameline { margin: 0.35rem 0 0; }
+  .lbl { opacity: 0.75; }
+  .sub { opacity: 0.8; margin: 0.1rem 0 0 1.4em; }
+  a.game { color: #7a5700; font-weight: bold; text-underline-offset: 2px;
+           overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) { a.game { color: #ffd24a; } }
+  .up { color: #157f3b; } .down { color: #c0392b; } .flat { opacity: 0.8; }
+  @media (prefers-color-scheme: dark) {
+    .up { color: #5dd48f; } .down { color: #ff8a80; }
+  }
+  .health { font-size: 0.85rem; }
+  /* per-story "back to top" */
+  a.totop { font-size: 0.85rem; opacity: 0.75; text-decoration: none; white-space: nowrap; }
+  /* combined trends + key-updates list: clearly underline the inline jump links */
+  h2#glance + ul a { text-decoration: underline; text-underline-offset: 2px; }
+  li.glance { margin: 0.5rem 0; }
+  .glabel { display: inline-block; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.06em; font-weight: bold;
+            padding: 0 0.35rem; margin-right: 0.4rem; border-radius: 3px; }
+  li.trend .glabel { color: #157f3b; background: rgba(21,127,59,.14); }
+  li.update .glabel { color: #7a5700; background: rgba(122,87,0,.14); }
+  @media (prefers-color-scheme: dark) {
+    li.trend .glabel { color: #5dd48f; background: rgba(93,212,143,.16); }
+    li.update .glabel { color: #ffd24a; background: rgba(255,210,74,.16); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<h1><a href="../index.html" style="text-decoration:none">infosecfollow</a></h1>
+<p>daily plain-text briefing: security, markets, business, and pittsburgh</p>
+<nav>Tuesday, December 15, 2026 &middot; 1:35 PM EST &middot; <a href="index.html">archive</a> &middot; <a href="2026-12-15-1335.txt">plain text</a></nav>
+<nav class="jump" aria-label="Sections">Jump to: <a href="#glance">Emerging Trends and Key Updates</a> &middot; <a href="#security">Security</a> &middot; <a href="#business">Business and Politics</a> &middot; <a href="#pittsburgh">Pittsburgh</a> &middot; <a href="#sports">Sports</a> &middot; <a href="#reading">Reading</a> &middot; <a href="#markets">Markets</a> &middot; <a href="#health">Feed Health</a></nav>
+</header>
+<main id="main">
+<p id="top" class="headline">A self-spreading worm now automates NemesIIS attacks, and the flaw&#x27;s fallout reached Trend Micro&#x27;s own customer data.</p>
+<hr>
+<h2 id="glance">Emerging Trends and Key Updates</h2>
+<ul>
+<li class="glance trend"><span class="glabel">Trend</span> Agentic AI now runs offense alone, from the self-spreading <a href="#i-97523fa240">NemesIIS Autohunt</a> worm to a six-hour raid stealing <a href="#i-62d3a9ee52">Citrix NetScaler</a> configs.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Police and regulators squeezed back, dismantling <a href="#i-ff6e448e63">Kazu ransomware</a> infrastructure with a Morocco arrest and sanctioning an <a href="#i-f205f8addb">Iranian Guard</a> unit over French supermarket sabotage.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Attackers keep poisoning update channels through <a href="#i-e47a0e92f5">Mailbird installers</a> and Zotero&#x27;s MCP server, while Apple raced out fixes for <a href="#i-fa5dc94dd9">347 flaws</a>.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> A phishing kit called <a href="#i-5ba57fb401">Hostile Harbor</a> automated 2,800 Microsoft 365 takeovers at 265 organizations, and researchers recovered <a href="#i-5276f906dc">678 Bitcoin</a> Taproot keys.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Cyber losses hit the books as <a href="#i-c6540ec126">Woolworths</a> counted $180 million in lost sales and the <a href="#i-03c2b08df0">KBW Bank Index</a> slid 22% from August.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> <a href="#i-e5ee8a0959">Emily Kinkead</a> launched a district attorney bid against Stephen Zappala as Pittsburgh braces for its first <a href="#i-ad94422395">measurable snow</a> tonight.</li>
+</ul>
+<h2 id="security">Security</h2>
+<h3 id="i-97523fa240">1. Self-Spreading Worm Automates NemesIIS Exploitation</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [worm, zero-day, patch]</p>
+<p class="lede">ESET disclosed NemesIIS Autohunt, a self-spreading worm that discovers and exploits CVE-2026-142748 on Microsoft IIS and ASP.NET servers with no operator at the keyboard.</p>
+<p class="why"><strong>Why it matters:</strong> Automation turns a targeted intrusion problem into mass, hands-off compromise of every unpatched internet-facing IIS server.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Trend Micro disclosed a data breach after attackers exploited the flaw to steal customer information, including partner portal credentials.</li><li><strong>What to do:</strong> Apply Microsoft&#x27;s patch for CVE-2026-142748, then rotate ASP.NET machine keys and database credentials that attackers harvest to keep access after patching.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html">The Hacker News</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/">BleepingComputer</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/">BleepingComputer</a> &middot; <a href="https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/">Ars Technica Security</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-e47a0e92f5">2. Attackers Poison Mailbird, Zotero, and WordPress Updates</h3>
+<p class="tags">Supply Chain Security &middot; [supply-chain, malware]</p>
+<p class="lede">Mailbird said attackers modified its official Windows installer and in-app update for Mailbird Next 4.38.2 to plant malware that hands over access to infected machines.</p>
+<p class="why"><strong>Why it matters:</strong> Vetting the sender fails when a vendor&#x27;s own download and update channel delivers the payload.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Threat actors also hijacked the zotero-mcp-server Python package to drop a Windows and macOS loader, and poisoned the Popup Maker plugin&#x27;s notification feed with malicious JavaScript.</li><li><strong>What to do:</strong> Treat machines that installed Mailbird Next 4.38.2 as compromised, rotate credentials used on them, and audit WordPress sites running Popup Maker.</li></ul>
+<p class="sources">Sources: <a href="https://www.helpnetsecurity.com/2026/12/15/mailbird-next-windows-4-38-2-malware/">Help Net Security</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">BleepingComputer</a> &middot; <a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-fa5dc94dd9">3. Apple Patches 347 Flaws Across Its Platforms</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [patch, privacy]</p>
+<p class="lede">Apple shipped 27.3 updates across its entire operating system lineup Monday, fixing 347 vulnerabilities, including one already exploited in Google Chrome.</p>
+<p class="why"><strong>Why it matters:</strong> Most of the flaws hit macOS and open paths to remote code execution, root access, and Gatekeeper bypasses.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> iOS 27.3 reintroduces the iCloud Private Relay bug that exposes users&#x27; real IP addresses.</li><li><strong>Between the lines:</strong> Apple delayed the Siri Recap and Live Rewind listening features on Apple Watch after 404 Media showed they recorded strangers&#x27; conversations.</li><li><strong>What to do:</strong> Install the 27.3 updates now and prioritize Mac fleets.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/">SecurityWeek</a> &middot; <a href="https://isc.sans.edu/diary/rss/33626">SANS Internet Storm Center</a> &middot; <a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">The Hacker News</a> &middot; <a href="https://www.404media.co/apple-watch-siri-recap-live-rewind-delayed-privacy/">404 Media</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-ff6e448e63">4. Police Arrest Kazu Ransomware Operator in Morocco</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [ransomware, law-enforcement]</p>
+<p class="lede">US and New Zealand agencies dismantled the Kazu ransomware gang&#x27;s infrastructure over the weekend, and Moroccan police arrested an alleged key operator of the group.</p>
+<p class="why"><strong>Why it matters:</strong> Kazu has hit at least 42 organizations across healthcare, government, and other sectors since mid-2025.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> The Akira takedown, Operation Dystopia, also produced the arrest of a 25-year-old Ukrainian in Romania accused of running a bulletproof hosting service, plus $3.2 million seized.</li><li><strong>The big picture:</strong> Ukraine&#x27;s Security Service detained dozens of people in a separate operation against two scam center networks that ran deepfake and dating fraud.</li></ul>
+<p class="sources">Sources: <a href="https://therecord.media/ransomware-kazu-morocco-arrest">The Record</a> &middot; <a href="https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/">SecurityWeek</a> &middot; <a href="https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/">SecurityWeek</a> &middot; <a href="https://therecord.media/ukraine-sbu-operation-against-scam-centers">The Record</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-c6540ec126">5. Woolworths Counts $180 Million Cyberattack Loss</h3>
+<p class="tags">Data Breaches &middot; [breach, retail]</p>
+<p class="lede">Woolworths reported $180 million in lost sales after the cyberattack that forced the Australian retailer to shut down online shopping last week.</p>
+<p class="why"><strong>Why it matters:</strong> The figure prices out days of e-commerce downtime and dwarfs the ransom demands these gangs typically make.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Barnes &amp; Noble separately warned customers that hackers breached one of its service providers and exposed their personal information.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/">BleepingComputer</a> &middot; <a href="https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/">SecurityWeek</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-22aca5320f">6. Kryptos Logic Accused of Arming Predator Spyware</h3>
+<p class="tags">Nation-State Activity &middot; [spyware, zero-day, policy]</p>
+<p class="lede">Amnesty International&#x27;s Security Lab and Lighthouse Reports said US firm Kryptos Logic supplied the zero-day exploits Intellexa&#x27;s Predator spyware used against phones from 2021 to 2024.</p>
+<p class="why"><strong>Why it matters:</strong> An American security company fed working exploits to a surveillance vendor the US Treasury sanctioned, exposing how little governs exploit sales.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> Kryptos Logic confirmed it worked with Intellexa and said it stopped once it learned of the Treasury sanctions.</li><li><strong>Between the lines:</strong> The researchers allege the company kept supplying exploits even after the US government blacklisted the spyware maker.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/">SecurityWeek</a> &middot; <a href="https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-f205f8addb">7. EU Sanctions Iranian Unit Over Supermarket Sabotage</h3>
+<p class="tags">Nation-State Activity &middot; [apt, policy, critical-infrastructure]</p>
+<p class="lede">The European Union sanctioned a military cyber unit of Iran&#x27;s Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration at about 700 French supermarkets.</p>
+<p class="why"><strong>Why it matters:</strong> Iranian operators reached into commercial building controls, spoiling stock and costing retailers money far from any military target.</p>
+<p class="sources">Sources: <a href="https://therecord.media/iran-cyberattacks-france-eu">The Record</a> &middot; <a href="https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/">SecurityWeek</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-5ba57fb401">8. Hostile Harbor Kit Hijacks Microsoft 365 Accounts</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [phishing, credential-theft]</p>
+<p class="lede">Attackers wielding a phishing kit called Hostile Harbor automated more than 2,800 Microsoft 365 account takeovers across 265 organizations.</p>
+<p class="why"><strong>Why it matters:</strong> The kit plants persistent access in 18 seconds, far faster than a help desk can triage a suspicious sign-in alert.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Audit Microsoft 365 tenants for attacker-created mail rules, app registrations, and device enrollments, and require phishing-resistant multifactor authentication.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-62d3a9ee52">9. Suspected AI Agent Exploits Citrix NetScaler Flaw</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [patch, ai, exploitation]</p>
+<p class="lede">Defused Cyber said an agentic threat actor exploited Citrix NetScaler Service Virtual Machine flaw CVE-2026-141110 and stole appliance configurations in a six-hour attack.</p>
+<p class="why"><strong>Why it matters:</strong> The flaw, rated 9.4, needs no authentication, and stolen configurations hand attackers the credentials and certificates for everything behind the appliance.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Install Citrix&#x27;s patch for CVE-2026-141110, then rotate every credential and certificate stored in the NetScaler configuration.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-5276f906dc">10. Researchers Recover 678 Bitcoin Taproot Keys</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [cryptography, cryptocurrency]</p>
+<p class="lede">Researchers recovered 678 Bitcoin Taproot private keys after spotting a hidden pattern in signatures produced by unidentified signing software, according to a study dated late last week.</p>
+<p class="why"><strong>Why it matters:</strong> Those keys held about 102.83 BTC in August, and a single key alone moves any bitcoin it holds.</p>
+<ul class="axioms"><li><strong>Between the lines:</strong> The researchers never used the keys and are withholding both the keys and the addresses.</li><li><strong>Flashback:</strong> Ledger warned on December 12 that signing enough transactions with one key lets an attacker derive it, hitting Taproot accounts and seven other apps.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="business">Business and Politics</h2>
+<h3 id="i-3aeb9143d0">Crypto Slides as Dollar Hits Peak</h3>
+<p class="lede">Cryptocurrencies fell Tuesday as investors rotated out of risk assets and the dollar reached a fresh 21-month high on firming bets for more Federal Reserve rate increases.</p>
+<p class="why"><strong>Why it matters:</strong> Leveraged crypto holders face forced selling, and a stronger dollar squeezes dollar borrowers and exporters across emerging markets.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Gold rose as the crypto slide pushed buyers back toward a traditional store of wealth, EverBank said. United States stocks fell even after a strong Oracle report.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/currencies/crypto-crumbles-as-u-s-rate-rise-bets-hit-sentiment-20a86818?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/finance/commodities-futures/gold-edges-higher-despite-dollar-pressure-7923f411?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/finance/stocks/u-s-futures-rise-ahead-of-inflation-data-fc906bb6?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-b32f8e95cc">LME Curbs Aluminum Trading Amid Squeeze</h3>
+<p class="lede">The London Metal Exchange tightened trading restrictions Tuesday to ease a historic aluminum supply squeeze and keep its markets orderly.</p>
+<p class="why"><strong>Why it matters:</strong> Traders, banks, and manufacturers with aluminum exposure face new position limits as the world&#x27;s largest industrial metals venue steps in to stop disorderly pricing.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The exchange is the oldest and largest marketplace for industrial metals. Its intervention signals the squeeze has outrun normal market mechanics.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/commodities-futures/lme-tightens-aluminum-trading-restrictions-to-ease-squeeze-9f07dffc?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-11fba964b4">UK Regulator Scraps Car Finance Redress Scheme</h3>
+<p class="lede">Britain&#x27;s Financial Conduct Authority abandoned its 9.1 billion pound motor finance compensation scheme and will stop defending legal challenges to it.</p>
+<p class="why"><strong>Why it matters:</strong> United Kingdom lenders that wrote car loans shed a mass redress liability, and borrowers lose the automatic payout route the regulator had promised.</p>
+<ul class="axioms"><li><strong>What&#x27;s next:</strong> Claims now move through the courts. The regulator will not contest the legal challenges aimed at the scheme it designed.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/564f67c9-1b47-464a-a7f4-4f64daa6fe71?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-ac6c18eb33">Trump Hosts Xi for Miami G-20 Dinner</h3>
+<p class="lede">President Trump said at the Miami Group of 20 summit that he will discuss artificial-intelligence guardrails with Chinese President Xi Jinping at Tuesday&#x27;s private dinner.</p>
+<p class="why"><strong>Why it matters:</strong> Artificial-intelligence chip export controls, tariffs, and delayed aid to Taiwan sit on the table, and the outcome moves global supply chains.</p>
+<ul class="axioms"><li><strong>Between the lines:</strong> Trump staged the summit at one of his Florida golf clubs and stamped personal touches on the opening day&#x27;s events.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/20c8b381-cea0-4ad4-b26b-02fd89c126af?syn-25a6b1a6=1">FT Home</a> &middot; <a href="https://www.wsj.com/politics/policy/five-takeaways-from-the-first-day-of-the-g-20-summit-f9bd59e0?mod=rss_worldnews">WSJ World News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-33c93ffc35">Trump and Modi Sign $500 Billion Trade Deal</h3>
+<p class="lede">President Trump and Indian Prime Minister Narendra Modi signed a trade deal under which India plans to buy $500 billion in United States goods over five years.</p>
+<p class="why"><strong>Why it matters:</strong> Exporters and importers in both countries still lack tariff details, leaving companies unable to price products or rework supply chains.</p>
+<ul class="axioms"><li><strong>What to watch:</strong> Negotiators have published no tariff schedules. Until they do, firms cannot model the deal&#x27;s effect on specific product lines.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/economy/trade/u-s-and-india-sign-trade-deal-with-tariff-details-still-unclear-6c647b45?mod=rss_worldnews">WSJ World News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-03c2b08df0">Bank Stocks Slide as Profit Threats Mount</h3>
+<p class="lede">The KBW Bank Index has fallen 22% from its August peak as investors price in higher interest rates and cyber risk at United States lenders, the Financial Times reported.</p>
+<p class="why"><strong>Why it matters:</strong> The slide ends a multiyear winning streak for bank shares and raises the cost of capital for lenders heading into 2027.</p>
+<ul class="axioms"><li><strong>Between the lines:</strong> Rising rates hit lenders&#x27; bond portfolios and borrower credit quality at once. Cyberattacks add a second, harder-to-model threat to earnings.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/9aa76620-9cfd-4af2-bebd-14f9ebaa8c3e?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-2c1df3305c">AI Batters Risky Software Company Loans</h3>
+<p class="lede">Write-downs on information technology company debt hit a six-year high as artificial-intelligence tools proliferate and undercut software vendors, the Wall Street Journal reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> Banks and private credit funds holding software loans face mounting losses as artificial intelligence erodes the recurring revenue those deals were underwritten against.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> The Journal&#x27;s bankruptcy briefing puts roughly $20 billion in private software loans at risk from the artificial-intelligence boom.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/investing/risky-loans-to-software-companies-are-getting-battered-7298fdf0?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/pro/bankruptcy/daily-briefing-echostar-and-bondholders-clash-over-hughes-control-7a5088d3?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-58d60d74c5">State Street Eyes UBS Business Deals</h3>
+<p class="lede">State Street is weighing an approach for UBS businesses as the Swiss bank considers options to cut its exposure to tougher capital rules, the Financial Times reported.</p>
+<p class="why"><strong>Why it matters:</strong> A deal would shift assets out of Switzerland&#x27;s largest global bank and expand a United States custodian&#x27;s reach over institutional money.</p>
+<ul class="axioms"><li><strong>What&#x27;s next:</strong> Talks remain exploratory. The Financial Times reported State Street has not yet made a formal approach.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/304ef6b2-c945-471b-87a0-f7ad7a916e64?syn-25a6b1a6=1">FT Home</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="pittsburgh">Pittsburgh</h2>
+<h3>Weather</h3>
+<p>This Afternoon: Slight Chance Light Rain, high 48F.</p>
+<p>Tonight: Rain And Snow Likely, low 29F.</p>
+<p>Wednesday: Chance Light Snow, high 37F.</p>
+<h3>Business</h3>
+<h4 id="i-3acf0980a2">Allegiant Plans Largest Summer Schedule at PIT</h4>
+<p class="lede">Allegiant Air is preparing its largest schedule to date at Pittsburgh International Airport for next summer, Blue Sky News reported.</p>
+<p class="why"><strong>Why it matters:</strong> Pittsburgh travelers gain more ultra-low-cost seats and destinations heading into the 2027 summer travel season.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The carrier has grown at Pittsburgh International for a decade and integrated with Sun Country Airlines after a May 2026 acquisition.</li></ul>
+<p class="sources">Sources: <a href="https://www.pittsburghmagazine.com/more-flights-to-come-to-pit-ahead-of-summer-travel-season/">Pittsburgh Magazine</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-90ec10f988">Pittsburgh Cracks Realtor.com Top 10 Markets</h4>
+<p class="lede">Pittsburgh landed in the top 10 of Realtor.com&#x27;s annual Top Housing Markets ranking for 2027, WPXI reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> The ranking steers buyers, builders, and investors toward a region whose affordability now stands out nationally.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/pittsburgh-cracks-realtorcoms-top-10-housing-markets/GEAFWM6X2NETROEDIMGA4YLTL4/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-4a9cb2e30b">Point Breeze Pill Bottle Makes Time List</h4>
+<p class="lede">Parcel Health&#x27;s Tully Tube, the first paper and recyclable prescription pill bottle, made Time&#x27;s best inventions of 2026, WTAE reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> National recognition puts the Point Breeze company&#x27;s product in front of pharmacies and health systems trying to cut plastic waste.</p>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/parcel-health-tully-tube-point-breeze-pittsburgh/74707753">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-15a070e55d">Madura Steel Lands $42M ALCOSAN Subcontract</h4>
+<p class="lede">Madura Steel, a firm with a public record of far smaller jobs, won a $42 million piece of the $1 billion Ohio River Tunnel, PublicSource reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> The Allegheny County Sanitary Authority, or ALCOSAN, meets its diverse contracting goals on the region&#x27;s largest infrastructure project by leaning on one lightly tested supplier.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The tunnel work has spurred a push for more inclusion of minority-owned firms in regional contracting.</li></ul>
+<p class="sources">Sources: <a href="https://www.publicsource.org/alcosan-ohio-river-tunnel-madura-steel-contract/">PublicSource</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-60d5d07cab">County Agency to Detail Penn State Campus</h4>
+<p class="lede">Details on Penn State New Kensington&#x27;s future could come after Thursday&#x27;s meeting of the Westmoreland County Industrial Development Corporation, which bought the closing campus for $1.</p>
+<p class="why"><strong>Why it matters:</strong> New Kensington&#x27;s economy hinges on what replaces the campus, and the buyer has released nothing about its plans so far.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> Penn State&#x27;s board of trustees voted December 11, 2026, to sell its closing New Kensington and Fayette campuses to county economic development agencies for $1 each.</li></ul>
+<p class="sources">Sources: <a href="https://triblive.com/local/valley-news-dispatch/details-on-psnk-future-could-come-after-thursday-county-meeting/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-d458b81569">Robertson Expands East Vandergrift Bakery</h4>
+<p class="lede">Jamie Robertson is expanding her East Vandergrift in-home bakery with a farmstand on Kennedy Avenue, TribLive reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> The farmstand gives the Alle-Kiski Valley borough a new retail food stop and moves Robertson&#x27;s business beyond her home kitchen.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/valley-news-dispatch/building-the-valley-east-vandergrift-in-home-bakery-expands-footprint-with-kennedy-avenue-farmstand/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Around Town</h3>
+<h4 id="i-e5ee8a0959">Kinkead Challenges Zappala for District Attorney</h4>
+<p class="lede">State Representative Emily Kinkead announced Tuesday that she will run for Allegheny County district attorney, attacking incumbent Stephen Zappala&#x27;s record as she launched her campaign.</p>
+<p class="why"><strong>Why it matters:</strong> Zappala, the county&#x27;s long-serving top prosecutor, now faces a sitting Democratic state lawmaker in next year&#x27;s race.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> Kinkead declared it is time for change, TribLive reported.</li></ul>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/emily-kinkead-allegheny-county-district-attorney-campaign/74709534">WTAE</a> &middot; <a href="https://triblive.com/local/kinkead-rips-into-zappala-as-she-launches-bid-to-replace-him-as-allegheny-county-da/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-4a856860f0">Pennsylvania American Water Expands Debt Forgiveness</h4>
+<p class="lede">Pennsylvania American Water expanded its debt forgiveness program before the holidays, letting customers reduce what they owe on at least one utility bill, KDKA reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> Households behind on payments get relief in the stretch of the year when heating and holiday costs peak.</p>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/news/pennsylvania-american-water-expands-debt-forgiveness-program/">KDKA</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-f2fb08eee0">Jeannette Holds Taxes in $6.7M Budget</h4>
+<p class="lede">Jeannette council unanimously passed a $6.7 million 2027 budget last week that keeps the Westmoreland County city&#x27;s property tax rate flat.</p>
+<p class="why"><strong>Why it matters:</strong> Jeannette property owners avoid an increase as nearby municipalities raise taxes and fees for 2027.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/westmoreland/jeannette-passes-6-7m-2027-budget-with-no-tax-hike/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-36d6c7bd0d">Vitalant Declares Emergency Type O Shortage</h4>
+<p class="lede">Vitalant declared an emergency shortage of type O blood across the Pittsburgh region Tuesday, with its supply at the lowest level to start December since 2022.</p>
+<p class="why"><strong>Why it matters:</strong> Regional hospitals lean on type O for trauma cases and surgery, and the nonprofit blood center is pressing donors to book appointments now.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/vitalant-declares-emergency-blood-shortage-pittsburgh-region-urges-donations/O4ZTADTJE5E4BBPE464UCFGEJM/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-436ef46bf5">County Cuts Sheriff&#x27;s Budget by $870,000</h4>
+<p class="lede">Allegheny County will cut the Sheriff&#x27;s Office budget by $870,000 next year as a dispute over hospital security duty drags on, WTAE reported Monday.</p>
+<p class="why"><strong>Why it matters:</strong> The reduction squeezes an office already deadlocked with county government over who guards hospitalized inmates.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> TribLive&#x27;s editorial board wrote Tuesday that the county created the standoff itself, calling blame on partisan gridlock misplaced.</li></ul>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/allegheny-county-executive-cuts-sheriffs-office-budget-hospital-watch-dispute/74703224">WTAE</a> &middot; <a href="https://triblive.com/opinion/editorial-allegheny-countys-hospital-security-standoff-is-a-self-inflicted-mess/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-ad94422395">Season&#x27;s First Measurable Snow Possible Tonight</h4>
+<p class="lede">WTAE now expects the season&#x27;s first accumulating snow across the Pittsburgh region Tuesday night, landing mostly on grass and rooftops as temperatures fall from the 50s into the 30s.</p>
+<p class="why"><strong>Why it matters:</strong> Slick roads threaten Tuesday evening and Wednesday morning travel after a stretch of unusually mild December weather.</p>
+<ul class="axioms"><li><strong>What to watch:</strong> WPXI expects a few showers during the morning commute, then several dry hours before scattered showers return in the afternoon.</li></ul>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/western-pa-turning-colder-flurries-arrive-late/74705247">WTAE</a> &middot; <a href="https://www.wpxi.com/weather/rain-changes-snow-tuesday-night-colder-air-moves-into-pittsburgh-area/XUH5NGDX2FADRB7DDGJBWPYAII/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-62321c0343">Delmont Council Again Delays Captain Promotion</h4>
+<p class="lede">A divided Delmont Council tabled the borough&#x27;s police captain promotion again, pushing the decision into 2027 and extending a six-month stalemate, TribLive reported Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> Delmont&#x27;s police department stays without a captain even though the borough&#x27;s newly approved budget funds the position.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/westmoreland/delmont-council-tables-police-captain-promotion-again-extending-6-month-delay/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Events</h3>
+<h4 id="i-ded98cd607">Wreaths Across America Returns This Weekend</h4>
+<p class="lede">Volunteers unloaded thousands of wreaths Tuesday morning at the National Cemetery of the Alleghenies, preparing to place one at every veteran&#x27;s grave during this weekend&#x27;s Wreaths Across America ceremony.</p>
+<p class="why"><strong>Why it matters:</strong> The ceremony gives families and volunteers a public way to honor every veteran buried at the cemetery.</p>
+<ul class="axioms"><li><strong>When:</strong> This weekend, KDKA and WPXI reported.</li><li><strong>Where:</strong> National Cemetery of the Alleghenies.</li></ul>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/video/volunteers-prepare-for-wreaths-across-america-ceremony-at-national-cemetery-of-the-alleghenies/">KDKA</a> &middot; <a href="https://www.wpxi.com/news/local/volunteers-unload-thousands-wreaths-ahead-ceremony-national-cemetery-alleghenies/VKV6I5KHBFHMHCBFLR4NDSONN4/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-bc1a2538a9">Pittsburgh Playhouse Opens Yuletide Holiday Musical</h4>
+<p class="lede">The Pittsburgh Playhouse stages Yuletide! A Holiday Spectacular, a new family musical that journeys through time with humor, dance, and spectacle.</p>
+<p class="why"><strong>Why it matters:</strong> The run gives Pittsburgh families a new stage option in the last full week before Christmas.</p>
+<ul class="axioms"><li><strong>When:</strong> Thursday, December 17, through Sunday, December 20, 2026.</li><li><strong>Where:</strong> Pittsburgh Playhouse.</li></ul>
+<p class="sources">Sources: <a href="https://www.pittsburghmagazine.com/things-to-do-this-weekend-in-pittsburgh/">Pittsburgh Magazine</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-735d2a6308">Heinz History Center Shows Steel Industry Art</h4>
+<p class="lede">The Heinz History Center is exhibiting Painting the Steel City, which gathers art of Pittsburgh&#x27;s steel industry, among it Aaron Harry Gorson&#x27;s circa-1914 Steel Mill on the Monongahela River.</p>
+<p class="why"><strong>Why it matters:</strong> Pittsburgh once led the world in steel and in paintings of industry, and the show puts that second legacy on public view.</p>
+<ul class="axioms"><li><strong>Where:</strong> Heinz History Center. The Gorson oil painting came to the museum as a gift of Carl Borntraeger.</li></ul>
+<p class="sources">Sources: <a href="https://www.pittsburghmagazine.com/heinz-history-center-aaron-gorson-exhibit-2026-2027/">Pittsburgh Magazine</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-5f60b60cbd">Free Care Fund Telethon Returns Thursday</h4>
+<p class="lede">KDKA stages its 73rd annual Free Care Fund Telethon on Thursday, raising money so UPMC Children&#x27;s Hospital of Pittsburgh turns no child away for lack of payment.</p>
+<p class="why"><strong>Why it matters:</strong> Donations cover care for families who cannot pay, including this year&#x27;s junior co-host, Madison, whose story anchors the broadcast.</p>
+<ul class="axioms"><li><strong>When:</strong> Thursday, December 17, 2026, 3 p.m. to 8 p.m.</li><li><strong>Where:</strong> Broadcast on KDKA-TV, benefiting the Free Care Fund at UPMC Children&#x27;s Hospital of Pittsburgh.</li></ul>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/video/meet-one-of-the-kdka-free-care-fund-telethon-junior-co-hosts/">KDKA</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-eec2f66d4c">Senza Plans Feast of Seven Potatoes</h4>
+<p class="lede">Chef Alex Brown will mark Christmas Eve at Etna wine bar Senza with a Feast of the Seven Potatoes, seven special menu items built around the tuber.</p>
+<p class="why"><strong>Why it matters:</strong> Brown&#x27;s seafood allergy gives Pittsburgh diners an Italian-American Christmas Eve menu that skips the traditional seven fishes entirely.</p>
+<ul class="axioms"><li><strong>Where:</strong> Senza, 372 Butler Street, Etna. Menu details at senzawinebar.com.</li></ul>
+<p class="sources">Sources: <a href="https://www.pghcitypaper.com/food-drink/seven-spuds-gwar-beer-goth-pickled-eggs-and-more-pittsburgh-food-news/">Pittsburgh City Paper</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="sports">Sports</h2>
+<p class="team">Steelers (8-5)</p>
+<p class="gameline"><span class="lbl">Mon Dec 14 &middot;</span> <a class="game" href="https://plaintextsports.com/nfl/2026/week14/pit-jax">Steelers 9 · Jaguars 27 · Final</a></p>
+<p class="sub">Jaguars lean on ground game and defense to beat Steelers 27-9 in a steady rain</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nfl/2026/week15/bal-pit">Ravens @ Steelers</a> <span class="lbl">&middot; Sun Dec 20, 1:00 PM</span></p>
+<p class="team">Penguins (13-18)</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nhl/2026-12-15/tbl-pit">Lightning @ Penguins</a> <span class="lbl">&middot; Tue Dec 15, 7:00 PM</span></p>
+<h3>Around the Teams</h3>
+<h4 id="i-2d41c38088">Steelers Players Address Jacksonville Defeat</h4>
+<p class="lede">Jamel Dean, T.J. Watt, Jaylen Warren, and Pat Freiermuth faced reporters for the Steelers&#x27; Press Pass after Monday night&#x27;s Week 14 loss at the Jacksonville Jaguars.</p>
+<p class="why"><strong>Why it matters:</strong> Their remarks are the only player-level accounting Pittsburgh has published from the road trip.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> The channel also posted the Week 13 Press Pass with Nick Herbig, Chris Boswell, Patrick Queen, and Max Hurleman from the home win over the Houston Texans.</li></ul>
+<p class="sources">Sources: <a href="https://www.youtube.com/watch?v=k4ihQV8syzA">Pittsburgh Steelers (YouTube)</a> &middot; <a href="https://www.youtube.com/watch?v=qa8OwegiGE4">Pittsburgh Steelers (YouTube)</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-95fb17d690">Steelers Share Heyward Pick, Postgame Pressers</h4>
+<p class="lede">The Steelers&#x27; YouTube channel posted Cameron Heyward&#x27;s interception and an Alex Highsmith highlight from Monday night in Jacksonville, then the postgame session with Mike McCarthy and Mason Rudolph.</p>
+<p class="why"><strong>Why it matters:</strong> McCarthy, Rudolph, and Heyward gave the team&#x27;s only public accounting of the Week 14 road trip.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Darnell Washington and Gennings Dunker met reporters Saturday, December 12, the last availability the channel posted before the team flew south.</li></ul>
+<p class="sources">Sources: <a href="https://www.youtube.com/watch?v=HjM0fTRy4Ac">Pittsburgh Steelers (YouTube)</a> &middot; <a href="https://www.youtube.com/shorts/dIZLO39gM5U">Pittsburgh Steelers (YouTube)</a> &middot; <a href="https://www.youtube.com/watch?v=DY4nzombGQk">Pittsburgh Steelers (YouTube)</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-3e621fb311">Heyward Launches 12 Days of NJF</h4>
+<p class="lede">Cam Heyward and Hayden Walsh opened the 12 Days of NJF on Tuesday with rapper Lil Wayne breaking down which athletes can actually rap.</p>
+<p class="why"><strong>Why it matters:</strong> Heyward&#x27;s Not Just Football podcast adds a daily holiday clip series while keeping its full episodes on Wednesdays.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Lil Wayne also told Heyward the story behind his lighter-flick intro and gave his take on Verzuz battles.</li></ul>
+<p class="sources">Sources: <a href="https://www.youtube.com/watch?v=S8vVzCYR4tg">Not Just Football with Cam Heyward</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<details class="fold" id="reading">
+<summary><h2>Reading</h2></summary>
+<ul>
+<li id="i-0e84f4b132"><strong>Ed Zitron</strong> &mdash; <a href="https://www.wheresyoured.at/skyvault-doesnt-want-you-reading-this-article/">SkyVault Doesn&#x27;t Want You Reading This Article</a>. Zitron recounts the legal threats SkyVault AI LLC sent him after his reporting on the company, and publishes the findings anyway.</li>
+<li id="i-303f883e59"><strong>Stratechery</strong> &mdash; <a href="https://stratechery.com/2026/the-lakers-rsn-deal-the-mlb-lockout/">The Lakers RSN Deal, The MLB Lockout</a>. Ben Thompson argues free distribution is dismantling regional sports networks, explaining both the Lakers&#x27; deal trouble and Major League Baseball&#x27;s lockout.</li>
+<li id="i-9efca0190e"><strong>Cal Newport</strong> &mdash; <a href="https://calnewport.com/the-internet-is-dying-maybe-thats-okay/">The Internet is Dying. Maybe That&#x27;s Okay?</a>. Newport responds to a viral Mrwhosetheboss video, arguing the decay of the open internet may be no loss worth mourning.</li>
+</ul>
+</details>
+<details class="fold" id="markets">
+<summary><h2>Markets</h2></summary>
+<p class="tags">weekly average, change vs prior week</p>
+<pre class="markets">S&amp;P 500     7,122.49  <span class="down">▼ -3.0%</span>
+Dow        49,623.20  <span class="down">▼ -2.5%</span>
+Nasdaq     23,664.11  <span class="down">▼ -3.2%</span>
+WTI crude      80.19  <span class="down">▼ -5.1%</span>
+EUR/USD       1.0835  <span class="down">▼ -0.1%</span>
+GBP/USD       1.2978  <span class="down">▼ -0.2%</span>
+USD/JPY       161.03  <span class="up">▲ +0.3%</span></pre>
+</details>
+<details class="fold" id="health">
+<summary><h2>Feed Health</h2></summary>
+<p class="health">Security: 24 of 24 feeds loaded, 76 items in the 24-hour window. No recent items: Krebs on Security, Google Online Security Blog, Cisco Talos, Graham Cluley, Google Project Zero, The DFIR Report, Kim Zetter (Zero Day), Frank on Fraud.</p>
+<p class="health">Pittsburgh: 8 of 9 feeds loaded, 60 items in the 48-hour window. Failed: Pittsburgh Post-Gazette (ForbiddenXMLError: DTD or entity declarations are not allowed).</p>
+<p class="health">Business and Politics: 8 of 8 feeds loaded, 60 items in the 36-hour window.</p>
+<p class="health">Events: 2 of 4 feeds loaded, 1 item in the 120-hour window. Failed: Post-Gazette Arts &amp; Entertainment (ForbiddenXMLError: DTD or entity declarations are not allowed); Post-Gazette Music (ForbiddenXMLError: DTD or entity declarations are not allowed). No recent items: NEXTpittsburgh Events.</p>
+<p class="health">Sports media: 4 of 6 feeds loaded, 17 items in the 96-hour window. Failed: Post-Gazette Pirates (ForbiddenXMLError: DTD or entity declarations are not allowed); Post-Gazette Steelers (ForbiddenXMLError: DTD or entity declarations are not allowed). No recent items: Footbahlin with Ben Roethlisberger, Ben Roethlisberger / Channel Seven (YouTube).</p>
+<p class="health">Team USA: 3 of 3 feeds loaded, 38 items in the 72-hour window. No recent items: Guardian Olympics.</p>
+<p class="health">Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.</p>
+<p class="health">Markets (Yahoo Finance): 7 of 7 rows</p>
+<p class="health">Weather (NWS): 3 forecast periods</p>
+<p class="health">Scores (ESPN, plaintextsports): 2 teams via ESPN</p>
+<p class="health">Summaries: 3 model call(s) served by claude-opus-5 (359s of model time; $2.01 at API list price).</p>
+</details>
+</main>
+<hr>
+<footer>
+<p>Generated 2026-12-15 13:35 EST. Updated weekdays at about 7:05 AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about 8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh feeds; 4 Pittsburgh arts and events feeds; 6 Pittsburgh sports beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ Markets, WSJ US Business, WSJ Politics, The Economist, FT Home, FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport. Market data from Yahoo Finance (weekly averages), weather from the National Weather Service, scores from ESPN or plaintextsports.com.</p>
+<p>Summaries are AI-generated from the linked reporting; verify details at the sources.</p>
+</footer>
+<script>
+function openTarget() {
+  var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+  var el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+  el.scrollIntoView();
+}
+addEventListener("hashchange", openTarget);
+openTarget();
+</script>
+</body></html>
