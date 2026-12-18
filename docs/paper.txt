@@ -1,28 +1,52 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Hackers looted a Justice Department alert system through NemesIIS as Microsoft confirmed attackers are exploiting the IIS2Bleed memory leak.
+Hackers stole Justice Department database backups through NemesIIS as PHP and Node.js shipped critical remote code execution fixes.
 
-*Edition:* Thursday, December 17, 2026, 1:37 PM EST
+*Edition:* Thursday, December 17, 2026, 7:38 PM EST
 
-*Inside:* 10 security, 28 business and local, 7 sports, 3 reading.
+*Inside:* 10 security, 34 business and local, 11 sports, 3 reading.
 
-*1 big thing:* Regulators Fine Google and TikTok Billions
+*1 big thing:* PHP Patches Critical mod_php Command Execution Bugs
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Switzerland and Australia pin December's attack surge on AI agents, while Germany hijacked Keenadu's command servers to paint warnings on victims' screens.
+*Trend:* AI-assisted intrusion tooling hit the Justice Department's crisis alert system and a wave of attacks on US banks that investigators trace to China.
 
-*Trend:* Attackers keep mining old code: PHP shipped five critical mod_php fixes, and Barracuda, Drupal and IIS2Bleed flaws are under active exploitation.
+*Updated:* Redis says attackers looted its and Julia's release infrastructure, pushed malicious workflows into public repos and exposed customer database backups.
 
-*Trend:* Developer pipelines keep bleeding secrets, with Redis and Julia losing build credentials and malicious workflows pushed into public repositories.
+*Updated:* CISA flagged exploited Barracuda and Drupal bugs, CVE-2026-151754 and CVE-2026-154269, as Microsoft confirmed IIS2Bleed attacks on the Windows HTTP.sys driver.
 
-*New:* Alberta told 5 million residents attackers stole their personal data, and Pennie extended enrollment to December 22 after a security-driven outage.
+*Trend:* Decades-old runtime code keeps paying off: PHP fixed five critical mod_php execution bugs, and Node.js 26 patched a remote JSON.parse crash.
+
+SECURITY | VULNERABILITIES AND EXPLOITS
+PHP Patches Critical mod_php Command Execution Bugs
 
-*New:* Pittsburgh council passed a $727 million budget, Shapiro joined a suit against PJM and awarded $44 million for rail, and UPMC nurses picketed Magee.
+The PHP development team fixed 15 security flaws across all supported versions Thursday, five of them critical remote code execution bugs in the Apache module mod_php.
+
+*Why it matters:* Two of the critical bugs have sat in mod_php since 2003 and 2005, letting attackers with no account crash workers and reach command execution.
+
+*By the numbers:* The releases also resolve three high-severity and seven moderate-severity defects.
+
+*What to do:* Install the releases the PHP Foundation shipped on December 17, 2026, on every Apache web server that loads mod_php.
+
+Sources: The Hacker News, BleepingComputer, SecurityWeek
+
+SECURITY | SUPPLY CHAIN SECURITY
+Attackers Loot Redis and Julia Build Systems
+
+Redis said attackers breached its development and software release infrastructure, pushed malicious workflows into public repositories, and exposed customer database backups.
+
+*Why it matters:* Build systems hold live cloud keys and package publishing tokens, so one stolen credential can poison software that thousands of downstream teams install.
+
+*Zoom in:* Julia maintainers said attackers stole 4 Amazon Web Services access keys and 2 PyPI publishing tokens from the systems that build the language.
+
+*What to do:* Rotate every secret stored in continuous integration, and pin GitHub Actions to commit hashes instead of mutable version tags.
+
+Sources: SecurityWeek, BleepingComputer, The Hacker News, Help Net Security
 
 SECURITY | POLICY AND REGULATION
 Regulators Fine Google and TikTok Billions
@@ -49,52 +73,30 @@ Hackers stole backups of eight databases from the US Justice Department crisis c
 Sources: The Hacker News, BleepingComputer, SecurityWeek
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-PHP Patches Critical mod_php Command Execution Bugs
+Attackers Exploit Barracuda and Drupal Flaws
 
-The PHP development team fixed 15 security flaws across all supported versions Thursday, five of them critical remote code execution bugs in the Apache module mod_php.
+CISA added the exploited Barracuda Email Security Gateway and Drupal core bugs, CVE-2026-151754 and CVE-2026-154269, to its Known Exploited Vulnerabilities catalog Thursday.
 
-*Why it matters:* Two of the critical bugs have sat in mod_php since 2003 and 2005, letting attackers with no account crash workers and reach command execution.
+*Why it matters:* Both products stand at the front door--email filtering and public web content--and the Barracuda intruders took root and deleted the logs investigators need.
 
-*What to do:* Install the releases the PHP Foundation shipped on December 17, 2026, on every Apache web server that loads mod_php.
+*Between the lines:* CISA also flagged Ping Identity PingAM flaw CVE-2026-133146 as exploited, pushing three products onto federal remediation deadlines in one day.
 
-Sources: The Hacker News, BleepingComputer
+*What to do:* Apply Barracuda's patch and Drupal's fixed releases, issued for the three supported branches plus Drupal 10 as an exception.
+
+Sources: The Hacker News, CISA Advisories
 
-SECURITY | POLICY AND REGULATION
-Switzerland, Australia Blame AI Attack Surge
+SECURITY | VULNERABILITIES AND EXPLOITS
+Research Ties WeChat Zero-Click Attack to Candiru
 
-Switzerland said critical infrastructure operators reported more cyberattacks in the first two weeks of December than in all of November, blaming hackers using AI agents.
+Citizen Lab reconstructed a WeChat for Android attack chain it links to spyware maker Candiru, where an unaccepted friend request ran code inside the app.
 
-*Why it matters:* Two national governments now treat agent-driven intrusions as a crisis, a shift that drives fresh reporting duties and emergency guidance for operators.
+*Why it matters:* WeChat carries 1.4 billion users, and a zero-click chain demands no victim mistake, putting every account within reach of whoever buys the exploit.
 
-*Zoom in:* Australia will convene a national cabinet meeting next week to discuss artificial intelligence and its recent run of cyber incidents.
+*By the numbers:* Logs show the tool aimed at a small number of phone numbers in Israel, Finland, China, and Yemen, which researchers read as development and testing.
 
-*What's next:* Senator Mark Warner plans an AI-centered agenda as incoming chair of the Senate Intelligence Committee next year.
+*What to do:* Push the latest WeChat version to every managed device, and treat unsolicited friend requests on the platform as an attack path.
 
-Sources: The Record
-
-SECURITY | SUPPLY CHAIN SECURITY
-Attackers Loot Redis and Julia Build Systems
-
-Redis said a threat actor compromised its credentials, pushed malicious workflows into internal and public repositories, and exposed customer data.
-
-*Why it matters:* Build systems hold live cloud keys and package publishing tokens, so one stolen credential can poison software that thousands of downstream teams install.
-
-*Zoom in:* Julia maintainers said attackers stole 4 Amazon Web Services access keys and 2 PyPI publishing tokens from the systems that build the language.
-
-*What to do:* Rotate every secret stored in continuous integration, and pin GitHub Actions to commit hashes instead of mutable version tags.
-
-Sources: SecurityWeek, The Hacker News, Help Net Security
-
-SECURITY | PUBLIC SECTOR SECURITY
-Germany Hijacks Keenadu Backdoor to Warn Victims
-
-Germany's Federal Office for Information Security rerouted Keenadu's command-and-control traffic to its own servers and used the malware to draw infection warnings on screens.
-
-*Why it matters:* Keenadu ships from the factory inside the firmware and preinstalled apps of low-cost Android tablets, so owners cannot uninstall it and had no way to learn they were infected.
-
-*What to do:* Treat warned devices as compromised and retire them; a factory reset leaves firmware-level malware in place.
-
-Sources: The Record, The Hacker News, BleepingComputer
+Sources: Wired Security, The Hacker News, The Record
 
 SECURITY | VULNERABILITIES AND EXPLOITS
 Microsoft Confirms IIS2Bleed Exploitation in Attacks
@@ -109,31 +111,27 @@ Microsoft said attackers are exploiting IIS2Bleed, now tracked as CVE-2026-14570
 
 Sources: SecurityWeek, BleepingComputer
 
-SECURITY | VULNERABILITIES AND EXPLOITS
-Attackers Exploit Barracuda and Drupal Flaws
+SECURITY | DATA BREACHES
+Abbott Notifies 14.5 Million of Breach
 
-Barracuda patched a critical Email Security Gateway flaw after attackers took root, installed persistent files, and erased log entries, and Drupal fixed an exploited JSON:API bug.
+Abbott started notifying 14.5 million people that attackers stole their data in the cyberattack on its Cancer Diagnostics business, formerly Exact Sciences.
 
-*Why it matters:* Both products stand at the front door--email filtering and public web content--and the Barracuda intruders deleted the logs investigators need.
+*Why it matters:* Cancer diagnostic records link names to medical conditions, handing extortionists and fraudsters uniquely sensitive health data at enormous scale.
 
-*Zoom in:* The Drupal flaw exposes restricted site data and affects only sites running the core JSON:API module.
+*Zoom in:* Abbott is working through cyber incidents in two separate divisions, alongside a Class 1 device recall, the Food and Drug Administration's most serious category.
 
-*What to do:* Apply Barracuda's patch and Drupal's fixed releases, issued for the three supported branches plus Drupal 10 as an exception.
-
-Sources: The Hacker News
+Sources: SecurityWeek, Dark Reading
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Research Ties WeChat Zero-Click Attack to Candiru
+Node.js Fixes Critical JSON.parse Execution Flaw
 
-Citizen Lab reconstructed a WeChat for Android attack chain it links to spyware maker Candiru, where an unaccepted friend request ran code inside the app.
+The Node.js project disclosed a critical flaw in the JSON.parse function of Node.js 26 that lets a remote attacker crash an application with no login.
 
-*Why it matters:* WeChat carries 1.4 billion users, and a zero-click chain demands no victim mistake, putting every account within reach of whoever buys the exploit.
+*Why it matters:* One privately reported exploit went further and ran code on the server, exposing any service on the 26 line that parses attacker-supplied JSON.
 
-*Zoom in:* Tencent fixed the underlying flaws in October, and the code ran once the target reopened the app.
+*What to do:* Upgrade every Node.js 26 deployment to version 26.15.1 and restart the services.
 
-*What to do:* Push the latest WeChat version to every managed device, and treat unsolicited friend requests on the platform as an attack path.
-
-Sources: Wired Security, The Hacker News
+Sources: The Hacker News
 
 SECURITY | DATA BREACHES
 Alberta Warns 5 Million of Data Theft
@@ -147,26 +145,46 @@ Alberta told more than five million residents Wednesday evening that attackers s
 Sources: The Record
 
 BUSINESS AND POLITICS
+Banks Face AI-Fueled Chinese Cyberattacks
+
+United States banks face a wave of artificial-intelligence-fueled cyberattacks that investigators suspect came from China and other state actors, people familiar with the matter told the Wall Street Journal.
+
+*Why it matters:* The attackers sought intelligence on the United States financial system, putting bank networks and the customer data behind them at the center of state espionage.
+
+*What to do:* Treat intelligence-gathering intrusions, not fraud, as the primary threat model. Hunt for persistence and data staging in systems holding market and payments information.
+
+Sources: WSJ Markets
+
+BUSINESS AND POLITICS
+Congress Overrides Trump's Epstein Veto
+
+Congress overrode President Trump's veto of the Epstein Files Transparency Act II on Thursday, with the House voting 415 to 5 and the Senate 98 to 1.
+
+*Why it matters:* The law lets state prosecutors and survivors sue the Justice Department for records it has kept hidden.
+
+*The big picture:* Republican-controlled chambers broke with Trump by margins far above the two-thirds threshold, a rare override of a president from their own party.
+
+Sources: FT Home, WSJ Politics
+
+BUSINESS AND POLITICS
+Block Pays $1 Billion Laundering Settlement
+
+Block, the owner of Cash App and Square, agreed Thursday to pay nearly $1 billion and admitted criminal conduct to settle a United States money laundering investigation.
+
+*Why it matters:* A criminal admission over failures to stop transactions financing offenses resets the compliance bar for every payments company handling consumer transfers.
+
+Sources: FT Home
+
+BUSINESS AND POLITICS
 Nasdaq Soars as AI Trade Revives
 
-The Nasdaq Composite jumped Thursday as traders pivoted back into artificial-intelligence shares, with Nvidia leading the advance after weeks of violent swings on Wall Street.
+The Nasdaq Composite jumped 4.1% Thursday as traders rushed back into artificial-intelligence shares, capping its best two-day stretch of 2026 with Nvidia leading the advance.
 
 *Why it matters:* The late-year rally pares a selloff that had pushed the Dow Jones Industrial Average and the Nasdaq negative for 2026 this week.
 
-*By the numbers:* Gold futures rose as the dollar eased back from Wednesday's 21-month high settlement.
+*By the numbers:* The WSJ Dollar Index fell 0.4% to 100.47, snapping a three-day winning streak. Gold futures recovered the prior session's losses.
 
 Sources: FT Home, WSJ Markets
-
-BUSINESS AND POLITICS
-Burnham Moves to Abolish House of Lords
-
-United Kingdom Prime Minister Andy Burnham will legislate to abolish the 700-year-old House of Lords and replace it with a senate of the nations and regions.
-
-*Why it matters:* The plan opens a constitutional fight that could consume Burnham's 10-year program, which leans on tax rises to fund a larger state.
-
-*Between the lines:* The palace is seeking assurances over the proposal, the Financial Times reported. Peers are unlikely to surrender the chamber quietly.
-
-Sources: WSJ World News, FT Home, FT World
 
 BUSINESS AND POLITICS
 ECB Raises Rates as BOE Holds
@@ -182,13 +200,15 @@ Sources: FT Home, FT World, WSJ World News, WSJ Markets
 BUSINESS AND POLITICS
 Oil Climbs Past $80 on Shipping Attacks
 
-West Texas Intermediate crude rose 3% back above $80 a barrel Thursday as escalating attacks on merchant shipping in the Middle East threatened Persian Gulf energy flows.
+West Texas Intermediate crude settled back above $80 a barrel Thursday, rising a second straight day as Iran stepped up attacks on merchant shipping in the Middle East.
 
 *Why it matters:* The rebound raises fuel costs for shippers, airlines, and refiners that had just priced in cheaper crude.
 
+*Zoom in:* A Saudi-owned vessel came under attack off East Africa, expanding the danger zone for commercial shipping well beyond the Persian Gulf.
+
 *Between the lines:* Brent sank to a four-month low before this week's turn. The Financial Times argues traders may be underestimating the odds of another supply shock.
 
-Sources: WSJ US Business, FT Markets
+Sources: WSJ US Business, FT Markets, WSJ World News
 
 BUSINESS AND POLITICS
 Lutnick Shelved China Chip Export Curbs
@@ -199,7 +219,7 @@ Commerce Secretary Howard Lutnick blamed Treasury Secretary Scott Bessent and ot
 
 *Flashback:* Lutnick shelved curbs on advanced chip exports to China as internal warnings piled up, the Wall Street Journal reported Thursday.
 
-*Zoom in:* Marco Rubio's National Security Council circulated a fall memo pressing for a chip smuggling crackdown, frustrated by Commerce Department inaction.
+*By the numbers:* About 40 members of Congress disclosed Nvidia stakes worth as much as $62 million, among them lawmakers on committees investigating the chip maker.
 
 Sources: FT Home, WSJ Politics, WSJ World News, FT World
 
@@ -214,25 +234,34 @@ United States and United Kingdom banks gained a $2.2 trillion capital boost from
 
 Sources: FT Home
 
-BUSINESS AND POLITICS
-EU Fines TikTok $2 Billion
+PITTSBURGH BUSINESS
+County Authority Approves $75 Million Airport Bonds
 
-European Union regulators fined TikTok 1.9 billion euros, about $2 billion, on Thursday over addictive design that they say harms users, among them many children.
+The Allegheny County Industrial Development Authority approved up to $75 million in tax-exempt facility bonds for Pittsburgh International Airport to modernize its central utility plant.
 
-*Why it matters:* Brussels' largest digital penalty puts the engagement mechanics of every large platform into legal jeopardy under the bloc's online-content rules.
+*Why it matters:* The financing pays for new heating, cooling, and electrical systems at the plant that serves the airport's terminals.
 
-*What's next:* Regulators ordered TikTok to change the app's infinite scroll and autoplay functions.
-
-Sources: WSJ World News, FT Home
+Sources: TribLive
 
-BUSINESS AND POLITICS
-Drahi Cedes Optimum in $25 Billion Restructuring
+PITTSBURGH BUSINESS
+Career Center, AHN Eye New Kensington Campus
 
-French billionaire Patrick Drahi gave up control of Optimum, the former Altice USA, as the cable operator filed for bankruptcy in a $25 billion debt restructuring.
+Westmoreland County officials said Thursday that the county career and technology center and an Allegheny Health Network nursing school could fill the former Penn State New Kensington campus in Upper Burrell.
 
-*Why it matters:* Lenders take control of a major United States cable operator, and Drahi absorbs heavy losses on his debt-fueled expansion.
+*Why it matters:* The plan gives the closed campus a second life as a job-training and health-education site in the Alle-Kiski Valley.
 
-Sources: FT World
+*Flashback:* Penn State sold the New Kensington campus to a Westmoreland County economic development agency for $1.
+
+Sources: WTAE, TribLive
+
+PITTSBURGH BUSINESS
+City Shuts Downtown Smithfield Tobacco Shop
+
+Pittsburgh secured a court order Thursday closing Smithfield Tobacco at 412 Smithfield Street downtown, saying the vape shop operated in violation of the city's zoning code.
+
+*Why it matters:* The city showed it will go to court to shut storefronts operating without zoning approval, and a downtown block loses a tenant.
+
+Sources: WTAE, WPXI
 
 PITTSBURGH BUSINESS
 Hillman Co. Moves to One Oxford Centre
@@ -270,9 +299,11 @@ Nurses walked a picket line outside UPMC Magee-Womens Hospital for the first tim
 
 *Why it matters:* A labor fight at the region's largest employer puts staffing levels at a major Pittsburgh maternity hospital in play.
 
+*By the numbers:* Talks are nearing a 50th bargaining session. Nurses say the hospital system has refused to engage on staffing and pay.
+
 *Zoom in:* The action was informational. Nurses stayed on the job and did not strike.
 
-Sources: WTAE, KDKA
+Sources: WTAE, KDKA, TribLive
 
 PITTSBURGH BUSINESS
 Group Seeks to Void Springdale Data Center Deal
@@ -315,6 +346,35 @@ Allegheny County Council voted Tuesday to grant the New Granada project in Pitts
 Sources: WTAE
 
 AROUND TOWN
+Westmoreland Commissioners Approve $453 Million Budget
+
+Westmoreland County's Republican commissioners, Sean Kertes and Doug Chew, approved a $453 million 2027 budget Thursday on a 2-1 vote that holds property taxes at current levels.
+
+*Why it matters:* County residents avoid a tax increase, and the plan trims more than $10 million from the spending proposal unveiled last month.
+
+Sources: TribLive, KDKA
+
+AROUND TOWN
+Police Probe 6,000 Missing Toys for Tots Gifts
+
+Police are investigating reports that roughly 6,000 Christmas gifts donated to the Pittsburgh area's Toys for Tots campaign have vanished, TribLive reported Thursday.
+
+*Why it matters:* Children signed up for the campaign could go without presents a week before Christmas.
+
+*Between the lines:* After WPXI's 11 Investigates reported the loss, viewers and another toy drive program offered donations to replace the missing gifts.
+
+Sources: TribLive, WPXI
+
+AROUND TOWN
+North Allegheny Accepts Higher Elementary Bids
+
+North Allegheny school directors voted December 16 to accept construction bids for renovations at Hosack, Ingomar, and Peebles elementary schools after prices came in above estimates.
+
+*Why it matters:* The district keeps its three-school renovation on schedule and absorbs the cost overrun rather than rebidding the work.
+
+Sources: TribLive
+
+AROUND TOWN
 Council Approves $727 Million City Budget
 
 Pittsburgh City Council approved a 2027 spending plan Thursday that differs little from the $727 million operating budget Mayor Corey O'Connor proposed last month, despite sharp criticism from some members.
@@ -323,7 +383,9 @@ Pittsburgh City Council approved a 2027 spending plan Thursday that differs litt
 
 *By the numbers:* The package carries a $145 million capital budget alongside the operating plan.
 
-Sources: TribLive
+*Between the lines:* The vote was not unanimous. Members who dissented cited unresolved funding for the city's Stop the Violence program.
+
+Sources: TribLive, KDKA, WTAE
 
 AROUND TOWN
 Pennie Extends Enrollment Deadline to December 22
@@ -353,6 +415,8 @@ Pitt volleyball star Olivia Babcock spoke out Wednesday against online abuse of 
 *Why it matters:* The four-time All-American turns a national spotlight on harassment of college players during the sport's biggest week.
 
 *When:* The national semifinals are Thursday, December 17 in San Antonio, Texas.
+
+*Zoom in:* Panthers coach Dan Fisher won 2026 Division I Coach of the Year from the American Volleyball Coaches Association before Pitt's match with Wisconsin.
 
 Sources: KDKA, TribLive
 
@@ -439,18 +503,47 @@ Sources: NEXTpittsburgh Arts & Entertainment
 PITTSBURGH
 Weather
 
-This Afternoon: Partly Sunny, high 41F.
-
 Tonight: Chance Rain And Snow, low 32F.
 
 Friday: Chance Light Rain then Mostly Cloudy, high 39F.
+
+Friday Night: Mostly Cloudy, low 25F.
 
 SPORTS
 Scoreboard
 
 *Steelers (8-5):* Next: Ravens @ Steelers, Sun Dec 20, 1:00 PM.
 
-*Penguins (14-18):* Next: Kings @ Penguins, Thu Dec 17, 7:00 PM.
+*Penguins (14-18):* Thu Dec 17: Kings 0 - Penguins 1 - 8:03 - 1st (in progress at last update). Next: Kraken @ Penguins, Fri Dec 18, 7:00 PM.
+
+AROUND THE TEAMS
+Snoop Dogg Recounts Ravens Flap on NJF
+
+Snoop Dogg told Cam Heyward on Thursday's 12 Days of Not Just Football how Baltimore once got him in hot water with Steeler Nation, and talked about drafting T.J. Watt.
+
+*Why it matters:* The rapper's visit lands in Ravens week, three days before Baltimore plays at Acrisure Stadium.
+
+*When:* Day 4 of the show's 12 Days of NJF run posted Thursday, December 17.
+
+Sources: Not Just Football with Cam Heyward
+
+AROUND THE TEAMS
+SNR Drive Hunts Fix for Run Game
+
+Matt Williamson and Wes Uhler spent Thursday's SNR Drive on the Steelers' run game and how to repair it, then dug through Williamson's Week 15 statistics packet.
+
+*Why it matters:* The hosts put the ground game at the center of Pittsburgh's offensive problems with Baltimore arriving Sunday.
+
+Sources: Pittsburgh Steelers (YouTube)
+
+AROUND THE TEAMS
+Steelers Starters Face Media Before Ravens
+
+Patrick Queen, DK Metcalf, Jaquan Brisker, and Cameron Heyward met reporters Thursday, December 17, after head coach Mike McCarthy held his own session.
+
+*Why it matters:* The appearances close out Pittsburgh's Ravens week availability before Sunday's kickoff at Acrisure Stadium.
+
+Sources: Pittsburgh Steelers (YouTube)
 
 AROUND THE TEAMS
 Ravens Rivalry Film Premieres Thursday Night
@@ -486,6 +579,15 @@ Santonio Holmes told Not Just Football that a Miami receivers coach turned him d
 Sources: Not Just Football with Cam Heyward
 
 TEAM USA
+Swanson Signs Landmark Chicago Stars Deal
+
+United States forward Mallory Swanson signed a new contract with Chicago Stars FC through 2029, the first deal struck under the National Women's Soccer League's High Impact Player rule.
+
+*Why it matters:* Chicago locks up a United States attacker for three more seasons, six months before the 2027 Women's World Cup.
+
+Sources: ESPN Soccer
+
+TEAM USA
 Hayes Recalls Andi Sullivan for January Camp
 
 United States coach Emma Hayes called midfielder Andi Sullivan into January camp, her first national team call-up in more than three years, while Catarina Macario stays sidelined.
@@ -506,7 +608,7 @@ Sources: ESPN Soccer
 TEAM USA
 Belgium Weighs Legal Action Over Balogun Reprieve
 
-Belgium's football association is seeking external legal expertise and pressing FIFA for answers after United States striker Folarin Balogun escaped a World Cup ban, ESPN reported Thursday.
+FIFA said Thursday it was "surprised" that Belgium's football association is weighing legal action over United States striker Folarin Balogun's reprieve from a World Cup ban.
 
 *Why it matters:* The challenge keeps a case hanging over a United States forward and over FIFA's handling of eligibility and discipline.
 
