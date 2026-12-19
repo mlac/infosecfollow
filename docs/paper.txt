@@ -1,622 +1,232 @@
 INFOSECFOLLOW
 Today's Briefing
 
-The US State Department pulled systems offline amid exploitation of a critical Windows flaw, as attackers hit edge device bugs at SonicWall, Mitel, and Barracuda.
+CISA flags exploited Acronis backup flaws as the FBI exposes a North Korean fake-interview front and 1Password's extension leaks vault data.
 
-*Edition:* Friday, December 18, 2026, 7:37 PM EST
+*Edition:* Saturday, December 19, 2026, 8:07 AM EST
 
-*Inside:* 10 security, 33 business and local, 7 sports, 3 reading.
+*Inside:* 6 security, 8 business and local, 2 sports, 3 reading.
 
-*1 big thing:* Attackers Exploit SonicWall and Ping Identity Flaws
+*1 big thing:* Attackers Exploit Acronis cPanel Backup Flaws
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* CISA flagged 10 exploited bugs as attacks hit SonicWall SMA 1000, Mitel, PingAM, Barracuda's email gateway and ServiceNow's AI Platform.
+*Trend:* Attackers log in rather than break in, as The Com hijacks enterprise cloud identities and North Korea's CITA Lab front plants malware through sham interviews.
 
-*New:* The State Department pulled systems offline amid an investigation while Poland's Orlen lost gas station sales and Tauron probed stolen customer data.
+*Trend:* Trusted tooling is the soft spot: the 1Password extension leaks vault data to any site, and Acronis cPanel backup bugs hit CISA's exploited list.
 
-*Trend:* 1Password traced its breach to malware from a fake job interview, as North Korean crews drove crypto thefts past a record $10 billion.
+*New:* Jann Horn triggered the critical Linux kernel TCP flaw over one ordinary connection, so disabling Multipath TCP no longer puts servers out of range.
 
-*Trend:* Quest Diagnostics now pegs its October breach at 2.45 million patients, as 22 British brands warn customers and a watchdog reprimands HMRC.
+*New:* Elastic named SUOMIRAT, a worming Rust backdoor that ClickFix lures on hacked WordPress sites deliver via the KongTuke traffic distribution system.
 
-*New:* Allegheny County Council fell two votes short on sheriff funding, Hill District leaders pressed to reopen Miller K-5, and U.S. Steel lost $4 million appeals.
+*Trend:* Boardrooms and Washington react: CEOs hire ransom negotiators and print records on paper, while Commerce blacklists dozens of chip and cloud firms.
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Attackers Exploit SonicWall and Ping Identity Flaws
+Attackers Exploit Acronis cPanel Backup Flaws
 
-CISA added 10 exploited bugs Friday, seven of them in Mitel MiCollab and MiVoice, extending a week of attacks on SonicWall's SMA 1000 bypass and PingAM.
+CISA added two high-severity Acronis Backup plugin flaws for cPanel and WebHost Manager to its Known Exploited Vulnerabilities catalog Friday after limited, targeted exploitation.
 
-*Why it matters:* These appliances gate remote access, voice, and identity for corporate networks, so one bypass hands unauthenticated attackers configurations, operating-system control, and elevated privileges.
+*Why it matters:* Linux web hosting servers put thousands of customer sites behind one plugin, and privilege escalation hands an attacker root on all of them.
 
-*What to do:* Install the SonicWall SMA 1000 fix and Mitel's updated hardening script. Harden self-hosted PingAM, where CVE-2026-133146 scores 9.5 in default deployments.
+*Zoom in:* Both bugs allow local privilege escalation, so an attacker needs an existing foothold on the host first.
 
-*Zoom in:* Acronis said attackers used two more privilege escalation flaws in its cPanel and WHM backup plugin in limited, targeted attacks. Build 1.9.3.1039 fixes them.
+*What to do:* Update the Acronis Backup plugin on every cPanel and WHM server. Federal agencies face a KEV remediation deadline.
 
-Sources: BleepingComputer, The Hacker News, SecurityWeek
+Sources: SecurityWeek, The Hacker News
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Barracuda Patches Third Exploited ESG Zero-Day
+Google Widens Reach of Linux Kernel Flaw
 
-Barracuda Networks shipped patches for an Email Security Gateway command injection flaw exploited as a zero-day, the third exploited ESG bug the vendor has reported since November.
+Google Project Zero researcher Jann Horn triggered a critical Linux kernel TCP flaw over a single ordinary connection, showing that switching off Multipath TCP leaves servers in range.
 
-*Why it matters:* Attackers used CVE-2026-151754 to gain root access on ESG appliances, delete logs, and plant persistent files, erasing the evidence responders need.
+*Why it matters:* Administrators who deferred the patch because Multipath TCP was disabled now face a far larger exposed fleet.
 
-*Zoom in:* Attackers run commands through the appliance's own log files. The flaw carries a CVSS score of 9.2.
+*Yes, but:* Horn ran the test on a modified kernel that widened the timing window, so exploitation on stock builds remains unproven.
 
-*What to do:* Apply the patch, then hunt for unexplained log gaps and new files on appliances rather than assuming the update evicts the intruder.
-
-Sources: BleepingComputer, SecurityWeek, Help Net Security, Dark Reading
-
-SECURITY | DATA BREACHES
-1Password Ties Breach to Fake Interview
-
-1Password said malware infected a developer's personal computer during a fake job interview; attackers then used a stolen GitHub CLI OAuth token to push unreviewed code into production.
-
-*Why it matters:* The rogue code downloaded customer account records, showing how one personal device becomes a production code push.
-
-*Yes, but:* 1Password found no evidence that attackers reached encrypted vaults or the keys that protect them.
-
-*Zoom in:* Researchers separately found a side-channel flaw in the 1Password browser extension that can leak names, email addresses, and credit card data to any site visited while the vault is unlocked.
-
-*What to do:* Scope developer tokens tightly and block unreviewed code from reaching production.
-
-SECURITY | DATA BREACHES
-British Brands Report Christmas Breach Wave
-
-At least 22 brands operating in Britain warned customers of cyber incidents in the past 10 days, with many intrusions traced to shared technology suppliers.
-
-*Why it matters:* Stolen records run from home addresses to medical prescriptions, handing fraudsters material for convincing holiday phishing and voice scams against millions of consumers.
-
-*Zoom in:* Booking.com disclosed its second breach of 2026, at an independent identity verification provider it declined to name, exposing identification document data.
-
-*By the numbers:* Hostelworld confirmed hackers took guests' names, phone numbers, and booking details, and scammers now send WhatsApp messages demanding payment for those bookings again.
-
-SECURITY | CRITICAL INFRASTRUCTURE SECURIT
-Polish Energy Giants Orlen, Tauron Report Attacks
-
-Orlen said a cyberattack disrupted sales at its gas stations, and Polish power supplier Tauron said it is investigating a data breach and possible theft of customer information.
-
-*Why it matters:* A fuel retailer and an electricity supplier serving millions of Poles now face service disruptions and data loss in midwinter.
-
-*What to watch:* Neither company has named a culprit. Governments warn that attacks on critical infrastructure will grow more common as attackers adopt artificial intelligence.
-
-Sources: The Record, BleepingComputer, Dark Reading
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-Crypto Thefts Hit Record $10 Billion
-
-Blockchain analysis firm Chainalysis said hackers stole more than $10 billion in cryptocurrency during 2026, a record, with North Korean groups responsible for most of the losses.
-
-*Why it matters:* Pyongyang converts those proceeds into state revenue, which keeps exchanges, custodians, and the engineers who work for them under sustained targeting into 2027.
-
-*Zoom in:* The FBI said North Korean group TraderTraitor has used a fake company, CITA Lab, since July to lure developers into interviews and code review tests that install malware.
-
-Sources: The Record
-
-SECURITY | CRITICAL INFRASTRUCTURE SECURIT
-State Department Pulls Systems Offline
-
-The US State Department has taken systems offline amid a cybersecurity investigation, which coincides with active exploitation of a critical Windows flaw.
-
-*Why it matters:* The department runs US diplomacy and passport issuance, so an outage there stalls citizen services and raises the cost of the month's Windows exploitation wave.
-
-*The big picture:* Federal networks have absorbed repeated intrusions this month, including breaches at US Cyber Command and the Justice Department's crisis alert system.
-
-Sources: Ars Technica Security
-
-SECURITY | DATA BREACHES
-Quest Diagnostics Breach Exposes 2.45 Million
-
-Quest Diagnostics confirmed that the breach it disclosed in October exposed the personal and medical information of roughly 2.45 million patients.
-
-*Why it matters:* Laboratory records pair identity data with test results and diagnoses, giving fraudsters durable material that no password reset repairs.
-
-Sources: BleepingComputer
-
-SECURITY | VULNERABILITIES AND EXPLOITS
-ServiceNow Patches Exploited AI Platform Flaw
-
-ServiceNow fixed three AI Platform flaws, including CVE-2026-138442, a CVSS 9.3 script sandbox escape that lets an unauthenticated user run arbitrary code on an instance.
-
-*Why it matters:* ServiceNow instances hold workflow, ticketing, and employee data for large enterprises, so code execution exposes that data and the automation built on top of it.
-
-*What to do:* Install the ServiceNow updates covering all three flaws and review instance logs for unexpected script execution.
+*What to do:* Deploy the kernel fix that has been available since October.
 
 Sources: The Hacker News
 
-SECURITY | POLICY AND REGULATION
-Watchdog Reprimands HMRC Over Hidden Hack
+SECURITY | NATION-STATE ACTIVITY
+FBI Exposes North Korean Interview Front
 
-Britain's Information Commission reprimanded HM Revenue and Customs on Friday for never telling 8.5 million people that hackers stole their data.
+The FBI said North Korean group TraderTraitor has run a fake company called CITA Lab since July to install malware through sham interviews and code review tests.
 
-*Why it matters:* The tax agency left millions of taxpayers with no warning to watch for fraud, and regulators now treat silence itself as a violation.
+*Why it matters:* Developers holding blockchain and repository access are the target, and a single stolen token can reach production code.
 
-*Zoom in:* The watchdog faulted HMRC for failing to patch CVE-2017-10271, an easily exploitable Oracle WebLogic server flaw first disclosed in 2017.
+*The big picture:* 1Password traced its own breach to the same playbook, where malware on a developer's personal computer yielded a GitHub CLI OAuth token.
 
-*What to do:* Inventory internet-facing WebLogic and other legacy middleware, and close nine-year-old vulnerabilities before regulators find them.
+*What to do:* Treat unsolicited recruiters and take-home code tests as hostile. Keep candidate and employer code off machines with production access.
 
-Sources: The Record
+Sources: The Record, SecurityWeek
+
+SECURITY | VULNERABILITIES AND EXPLOITS
+1Password Extension Leaks Vault Data
+
+Researchers disclosed a side-channel flaw in the 1Password browser extension that leaks email addresses, user names, and credit card data to any site visited while the vault is unlocked.
+
+*Why it matters:* The default configuration carries the risk, so users expose identity and payment details simply by browsing with an unlocked vault.
+
+*What to do:* Lock the vault when it sits idle and limit automatic form filling until 1Password ships a fix.
+
+Sources: BleepingComputer
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+The Com Hijacks Identities for Cloud Extortion
+
+Unit 42 detailed how Com-affiliated attackers hijack enterprise identities to move laterally through cloud environments and extort victims.
+
+*Why it matters:* Identity abuse leaves almost nothing on the endpoint, so detection rests on cloud and sign-in telemetry many teams barely watch.
+
+*What to do:* Hunt for anomalous role assumptions and federated sign-ins. Unit 42 published detection guidance with the research.
+
+Sources: Unit 42 (Palo Alto)
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+ClickFix Lures Deploy Rust SUOMIRAT Backdoor
+
+Elastic Security Labs named SUOMIRAT, a Rust backdoor with worming capability that ClickFix lures on compromised WordPress sites deliver through the KongTuke traffic distribution system.
+
+*Why it matters:* The loader maps the agent straight into memory, so file-based detection on employee workstations misses the implant.
+
+*What to do:* Train staff to reject copy-and-paste repair prompts on web pages. Audit WordPress installations for injected scripts.
+
+Sources: The Hacker News
 
 BUSINESS AND POLITICS
-France Passes Budget, Averting Market Backlash
+CEOs Scramble as Global Cyberattacks Spread
 
-France's minority government survived two no-confidence votes Friday, clearing a pre-election budget with 47 billion euros of spending cuts and tax increases before year-end.
+United States executives are hiring ransom negotiators and printing critical records on paper as a hacking wave disrupts operations worldwide, the Wall Street Journal reported Friday.
 
-*Why it matters:* Passage removes a sovereign-debt flashpoint for holders of French bonds after months of political deadlock in the euro area's second-largest economy.
+*Why it matters:* Operational risk now sits beside credit and market risk, with outages hitting supply chains, store shelves, and flights in the peak holiday trading week.
 
-*Between the lines:* Lawmakers from Marine Le Pen's far-right party kept the government afloat after it agreed to more generous state pensions.
+*Zoom in:* Australia's Woolworths is battling information technology chaos that forced farmers to dump produce and left gaps on supermarket shelves before Christmas, the Financial Times reported.
 
-Sources: WSJ World News, FT World
+Sources: WSJ US Business, FT Home
 
 BUSINESS AND POLITICS
-White House Readies Report on Firing Cook
+Iran Fight Stalls Annual Defense Bill
 
-President Trump said Friday he would "like to" fire Federal Reserve governor Lisa Cook, calling her incompetent, days after a closed-door White House hearing on mortgage-fraud allegations.
+A deadlock over Democrats' push to curtail President Trump's military action against Iran threatens to derail the annual United States defense bill for the first time in 65 years.
 
-*Why it matters:* Removing a sitting Fed governor would test central-bank independence and give markets a fresh reason to reprice United States rate risk.
+*Why it matters:* A failed bill would leave the Pentagon without its yearly policy and spending authorities and expose how deeply Congress splits over the Iran campaign.
 
-*Zoom in:* Trump also said the central bank "ought to lower the interest rates." A White House committee is preparing a report on whether he has cause.
+*Between the lines:* The administration is widening military pressure elsewhere, sending Marines to Guantanamo Bay for an exercise meant to keep Cuban leaders guessing, the Wall Street Journal reported.
 
-Sources: WSJ Politics
+Sources: FT Home, WSJ World News
 
 BUSINESS AND POLITICS
-Congress Sends $1.4 Trillion Farm Bill to Trump
+Commerce Blacklists Chip and Cloud Firms
 
-The Senate passed a five-year farm bill Friday and sent it to President Trump, a plan the Congressional Budget Office says supports $1.4 trillion in spending through 2036.
+The Commerce Department added dozens of chip and cloud computing companies to its export blacklist Friday, days after Secretary Howard Lutnick faced Senate pressure over Nvidia chip smuggling.
 
-*Why it matters:* The bill delays SNAP cuts two years, locking in food aid for millions of households and reshaping federal farm support.
+*Why it matters:* The listings bar United States companies from dealing with those firms, forcing banks and exporters to rescreen counterparties across the semiconductor supply chain.
 
-*Zoom in:* The package boosts ethanol and sets new rules on imported beef.
+*Between the lines:* President Trump met Lutnick and Treasury Secretary Scott Bessent, whose feud over the Nvidia scandal has spilled into public view, the Financial Times reported.
 
-Sources: WSJ Politics
-
-BUSINESS AND POLITICS
-Bessent's Stealth QE Strains Funding Markets
-
-Treasury Secretary Scott Bessent's "stealth quantitative easing" has gone into overdrive and is already causing stresses in short-term funding markets, the Financial Times reported Friday.
-
-*Why it matters:* Funding strains lift overnight borrowing costs for banks and dealers, the plumbing that keeps Treasury and repo trading liquid.
-
-*Zoom in:* United States Treasury yields finished little changed Friday as investors looked toward calmer trade over the holiday season.
-
-Sources: FT Home, WSJ Markets
-
-BUSINESS AND POLITICS
-Attacks Struck 500 Ships in 2026
-
-Conflicts from the Persian Gulf to the Black Sea struck more than 500 ships in 2026, global shipping's most dangerous year in decades, the Financial Times reported Friday.
-
-*Why it matters:* Marine insurers, exporters, and oil buyers face higher premiums and longer routes as attack risk spreads well beyond the Red Sea.
-
-*Zoom in:* Crude futures ended Friday mixed but gained for the week after increased attacks on shipping in the Middle East.
-
-*Between the lines:* Dubai is trucking in eggs and flying in Christmas trees to work around Iran's intensifying strikes near the Strait of Hormuz.
-
-Sources: FT World, WSJ Markets, WSJ World News
-
-BUSINESS AND POLITICS
-Bank of Japan Raises Rates to 1.5%
-
-The Bank of Japan lifted its policy rate a quarter point to 1.5% on Friday, a 31-year high, as Japanese inflation hit its fastest pace in a year.
-
-*Why it matters:* Higher Japanese rates squeeze the yen carry trade that funds global risk assets, pulling capital home and lifting borrowing costs worldwide.
-
-*The big picture:* Central banks tightened in sequence this week. The European Central Bank raised rates Thursday, and Russia's central bank held Friday while warning of increases in 2027.
-
-Sources: FT World, WSJ World News
-
-BUSINESS AND POLITICS
-US Cyber Insurance Claims Hit Record
-
-United States cyber insurance claims reached a record after a surge in artificial-intelligence-powered attacks, the Financial Times reported Friday, leaving insurers struggling to process the volume.
-
-*Why it matters:* Companies face slower payouts and costlier renewals as carriers reprice coverage for attacks that now breach defenses at machine speed.
-
-*Between the lines:* The claims wave follows weeks of outages and intrusions at United States banks, cloud providers, and retirement plan administrators.
-
-Sources: FT World
-
-BUSINESS AND POLITICS
-Micron Outlook Stalls AI Stock Rally
-
-United States stocks reversed early losses Friday and extended Thursday's big rally, shaking off Micron's cautious guidance on artificial-intelligence memory demand.
-
-*Why it matters:* Retail investors now hold more than a third of their equity exposure in artificial-intelligence stocks, so the sector's swings move household wealth.
-
-*By the numbers:* Analysts expect more than $400 billion of artificial-intelligence bonds next year, adding pressure to a corporate bond market the sector already battered in 2026.
-
-*Zoom in:* The Congressional Budget Office said Friday that consumer spending and the artificial-intelligence build-out will keep boosting United States growth.
-
-Sources: WSJ Markets, FT Markets, FT World
+Sources: WSJ US Business, FT World
 
 PITTSBURGH BUSINESS
-U.S. Steel Loses $4 Million Pollution Appeals
+Investors Targeted Springdale's Shuttered Power Plant
 
-A hearing officer Thursday rejected U.S. Steel's appeals of $4 million in Allegheny County fines for clean-air violations at its Clairton Coke Works, TribLive reported.
+Industry insiders had flagged the former Cheswick Generating Station site in Springdale as an artificial-intelligence hub before New York investors bid to build a data center there, TribLive reported.
 
-*Why it matters:* The company owes the penalties, and the county gains leverage as it enforces air quality limits at the largest coke plant in North America.
+*Why it matters:* Residents of the small Allegheny River borough say the project would bring noise, pollution, and grid strain, and they are organizing to stop it.
 
-*By the numbers:* The decision upholds $1.8 million in fines tied to violations during and after the August 11, 2025 explosion at the Clairton plant.
+*Zoom in:* The grassroots group Save Allegheny Valley Environment meets every Wednesday evening to fight the development, with one resident telling TribLive she is "fighting for my life."
 
 Sources: TribLive
 
 PITTSBURGH BUSINESS
-PIT Fills Spirit's Counters After Airline Closure
+Warm Spell Delays Seven Springs Ski Opening
 
-Pittsburgh International Airport will hand Spirit Airlines' former ticket counters to new tenants after the carrier shut down, TribLive reported Friday.
+Seven Springs is unlikely to open its ski slopes before Christmas because forecast warm weather is delaying operations, WPXI reported Friday.
 
-*Why it matters:* The reassignment puts prime check-in space at the new terminal back in use and changes the lineup Pittsburgh passengers see at the counters.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-WVU Medicine Adds Greensburg Pediatric Unit
-
-WVU Medicine announced Friday it will open a dedicated pediatric unit at Westmoreland Hospital in Greensburg, months after acquiring the medical center.
-
-*Why it matters:* Westmoreland County families gain inpatient pediatric beds close to home as UPMC weighs deep cuts at its Pittsburgh children's hospital.
-
-*What's next:* WVU Medicine also plans to expand neonatal intensive care, emergency, and specialty services at the Greensburg hospital.
-
-Sources: TribLive, WTAE
-
-PITTSBURGH BUSINESS
-PublicSource Charts UPMC Adolescent Clinic Fight
-
-PublicSource published a timeline Friday of UPMC's 18-month conflict with Children's Hospital providers over gender-affirming care, a dispute that produced an investigation and a pause in appointments.
-
-*Why it matters:* Patients of the Adolescent and Young Adult Medicine clinic wait for appointments while UPMC and its physicians disagree over treatment for people 18 and under.
-
-*Between the lines:* The standoff took shape as the Trump administration moved to stamp out gender-affirming care for minors.
-
-Sources: PublicSource
-
-PITTSBURGH BUSINESS
-Trace Brewing Shifts to Employee Ownership
-
-Trace Brewing founder Dave Kushner will hand ownership of the Bloomfield brewery to 10 employees on January 1, 2027, Pittsburgh Magazine reported Friday.
-
-*Why it matters:* The handoff keeps a seven-year-old neighborhood brewery out of outside hands and gives its workers a stake in the business.
-
-*What's next:* Trace hosts a New Year's Eve bash on December 31, the last night under Kushner's ownership.
-
-Sources: Pittsburgh Magazine
-
-PITTSBURGH BUSINESS
-County Approves $95 Million for Airport, Libraries
-
-Allegheny County authorities approved up to $95 million in bond financing for utility upgrades at Pittsburgh International Airport and capital renovations across the Carnegie Library of Pittsburgh system.
-
-*Why it matters:* Tax-exempt debt now covers the airport's central utility plant overhaul and repairs at library branches throughout the city.
-
-*Flashback:* The Allegheny County Industrial Development Authority signed off earlier this week on up to $75 million in tax-exempt facility bonds for the airport's utility plant.
-
-Sources: WPXI
-
-PITTSBURGH BUSINESS
-DEP Reviews Shell Monaca Air Permit
-
-The Pennsylvania Department of Environmental Protection held a public meeting Thursday on an air quality permit application from the Shell Polymers plastics plant in Monaca, Beaver County.
-
-*Why it matters:* The permit sets what the Ohio River petrochemical complex may emit, and residents get their say before the state rules on the application.
-
-*Zoom in:* Shell proposed consolidating several existing air quality requirements into a single operating permit. Neighbors told WPXI they worry about local air quality.
-
-*What's next:* DEP takes public input as part of its review of the application.
-
-Sources: WTAE, WPXI
-
-PITTSBURGH BUSINESS
-South Huntingdon Pitches Data Center Alternative
-
-Two of the three Westmoreland County commissioners rejected South Huntingdon's request Friday to move a proposed $25 million Route 31 data center into a county industrial park.
-
-*Why it matters:* The refusal leaves the contested project aimed at the Route 31 corridor, where township meetings have drawn overwhelming opposition.
-
-*Flashback:* The developer filed two lawsuits this month asking Westmoreland County judges to strike down the township's new data center ordinance.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-UPMC Children's Delays Briefing on Cuts
-
-UPMC Children's Hospital of Pittsburgh pushed a faculty meeting on cuts worth tens of millions of dollars to after the holidays, according to a letter published Friday in TribLive.
-
-*Why it matters:* Doctors at the region's only pediatric hospital wait in limbo while some of its 20 clinical divisions face mergers or elimination.
-
-*Flashback:* The hospital's president told the full staff in a letter earlier this month that the budget cuts will not hurt patient care.
-
-Sources: TribLive
-
-AROUND TOWN
-County Council Fails to Restore Sheriff Funds
-
-Allegheny County Council fell two votes short Friday of overriding County Executive Sara Innamorato's line-item veto of more than $870,000 from the Sheriff's Office 2027 budget.
-
-*Why it matters:* The sheriff's office enters next year with the cut intact, hardening the standoff over who guards hospitalized Allegheny County Jail inmates.
-
-*Zoom in:* Council called a special evening meeting Friday for the override attempt.
-
-Sources: TribLive, WTAE
-
-AROUND TOWN
-Hill District Leaders Press Schools on Miller
-
-Hill District faith leaders, parents, and advocates asked the Pittsburgh Public Schools board Friday to reverse the closure of Miller K-5 and challenged the district's projected deficits.
-
-*Why it matters:* The push targets a closure and reconfiguration plan that would send Hill District children out of their neighborhood elementary school.
-
-*What they're saying:* Advocates called on district leadership to balance the budget, make spending transparent, and address what they call mismanagement.
-
-Sources: WTAE, TribLive
-
-AROUND TOWN
-DEP Sets Deadline at Meadows Mobile Park
-
-The Pennsylvania Department of Environmental Protection set a firm deadline for the owner of The Meadows mobile home park in Westmoreland County to act on a repair plan.
-
-*Why it matters:* Residents have boiled their water for four months and need the repairs before the advisory can lift.
+*Why it matters:* The delay costs the Laurel Highlands resort its most lucrative stretch of the year and leaves Pittsburgh-area skiers without a nearby option over the holiday break.
 
 Sources: WPXI
 
 AROUND TOWN
-Judge Frees Sheriff From Hospital Guard Duty
+Westmoreland Warns of Decade-End Budget Deficit
 
-An Allegheny County judge on Friday vacated a 1996 order that required the sheriff's office to guard Allegheny County Jail prisoners after they are admitted to hospitals.
+Westmoreland County officials warned this week that the county could face a substantial deficit by decade's end, with too little in its rainy day fund to balance the books.
 
-*Why it matters:* The ruling undercuts the county's push to make deputies staff hospital watches and leaves responsibility for guarding hospitalized inmates unsettled.
+*Why it matters:* Property taxes stay flat for 2027, so closing any later shortfall points toward tax increases or service cuts for county residents.
 
-*Flashback:* Allegheny County Council voted in December to require the sheriff's office to supervise incarcerated patients.
-
-Sources: TribLive
-
-AROUND TOWN
-Pittsburgh Opens 11 Tree Recycling Sites
-
-Pittsburgh Public Works will open 11 Christmas tree recycling drop-off locations that accept live trees from city residents through January 26, 2027.
-
-*Why it matters:* City households get a free way to dispose of real trees after the holiday instead of putting them on the curb as trash.
-
-Sources: WPXI, WTAE
-
-AROUND TOWN
-Baldwin-Whitehall Equips Buses With Cameras
-
-The Baldwin-Whitehall School District partnered with BusPatrol to install safety camera technology on every district-owned bus that carries its students.
-
-*Why it matters:* Cameras now monitor the routes Baldwin-Whitehall children ride to and from school each day.
-
-Sources: WPXI
-
-AROUND TOWN
-Pitt Volleyball Reaches First National Final
-
-Pitt beat Wisconsin 3-1 in San Antonio on Thursday behind Olivia Babcock's season-high 29 kills, reaching the NCAA championship match for the first time in program history.
-
-*Why it matters:* The Panthers end five straight Final Four exits and put a Pittsburgh program in a national title match.
-
-*Zoom in:* Louisville swept Penn State 25-21, 26-24, 29-27 in the other semifinal.
-
-*What's next:* Pitt plays Louisville for the national championship Sunday afternoon at the Alamodome.
-
-Sources: TribLive, KDKA, WTAE
-
-AROUND TOWN
-Allegheny County Libraries Drop Hoopla
-
-Allegheny County libraries will eliminate Hoopla, changing how patrons reach e-books and other digital media, WPXI reported Thursday.
-
-*Why it matters:* Cardholders who borrow e-books, audiobooks, and films through Hoopla need another route to check out digital titles.
-
-Sources: WPXI
-
-AROUND TOWN
-South Fayette Teachers Authorize Strike
-
-South Fayette Township School District teachers voted Thursday, with what the union called super majority support, to authorize a strike months after their contract expired.
-
-*Why it matters:* A walkout would shut classrooms for students in the Allegheny County district, and neither side has said when picket lines might form.
-
-*What's next:* Contract negotiations continue. The union has set no strike date.
-
-Sources: TribLive, WTAE, WPXI
-
-AROUND TOWN
-Oakmont Raises Property Taxes 15%
-
-Oakmont approved a 2027 budget that raises borough property taxes 15%, TribLive reported Friday.
-
-*Why it matters:* Oakmont property owners pay more starting in January, while neighbors including Lower Burrell and Cheswick held their rates flat for next year.
-
-*The big picture:* Allegheny County communities split this budget season. McCandless added a half mill and O'Hara raised both real estate and earned income taxes.
-
-*Zoom in:* Leechburg approved a 6% property tax increase for 2027 and will cut its sewer user fee.
+*Flashback:* Commissioners Sean Kertes and Doug Chew approved the $453 million 2027 budget on a 2-1 vote on December 17, holding the tax rate unchanged.
 
 Sources: TribLive
 
 AROUND TOWN
-Three Fire Services Announce Regional Merger
+Pittsburgh Warms Up Heading Into Christmas
 
-Volunteer fire departments in Millvale, Etna, Sharpsburg, and Aspinwall have agreed to combine into one regional operation, with the merger expected to be complete by 2028.
+Pittsburgh forecasters expect a dry, mostly cloudy Saturday with highs only in the mid-30s, then rising temperatures starting Sunday and running through Christmas.
 
-*Why it matters:* The four Allegheny County communities pool volunteers, apparatus, and budgets under one command to speed response times.
+*Why it matters:* Holiday travelers get dry roads across Western Pennsylvania, and the mild stretch keeps measurable snow out of the Christmas week forecast.
 
-*What they're saying:* Chief Mike Daniher told KDKA what the consolidation will mean for the boroughs involved.
-
-Sources: WPXI, KDKA
+Sources: WPXI, WTAE, KDKA
 
-EVENTS
-Harry Jenkins Classic Tips Off Saturday
+AROUND TOWN
+Penguins Debut Zonnon in Youth-Heavy Lineup
 
-La Roche University hosts the Harry Jenkins Classic on Saturday, a one-day boys basketball event honoring the late Western Pennsylvania coach.
+The Penguins dressed a lineup Friday at PPG Paints Arena in which 2025 first-round pick Bill Zonnon made his National Hockey League debut.
 
-*Why it matters:* Fans can watch high school basketball in one building, and Trib HSSN carries the games for those staying home.
+*Why it matters:* The 15-18-3 team is showing fans what its coming youth movement looks like, with only one forward outside the top line older than 27.
 
-*When:* Saturday, December 19, 2026.
-
-*Where:* La Roche University, Allegheny County.
-
-Sources: TribLive
-
-EVENTS
-Pitt Hosts Free Volleyball Title Watch Party
-
-Pitt announced a free watch party at the Petersen Events Center for Sunday's NCAA women's volleyball championship match, the program's first title game.
-
-*Why it matters:* Fans who cannot travel to San Antonio can watch the Panthers play for a national championship on campus at no cost.
-
-*When:* Sunday, December 20, 2026, in the afternoon.
-
-*Where:* Petersen Events Center, Pitt's campus in Oakland.
-
-*Tickets:* Free admission.
-
-Sources: TribLive
-
-EVENTS
-Aviary Launches Songs of the Season
-
-The National Aviary will launch Songs of the Season, a new seasonal theme built around bird song across its habitats, in January.
-
-*Why it matters:* The program gives Pittsburgh families an indoor outing after the holiday markets and light displays close for the winter.
-
-*When:* Opens Wednesday, January 6, 2027.
-
-*Where:* National Aviary, Pittsburgh's North Side, including the Grasslands habitat presented by Birdfy.
-
-Sources: Pittsburgh Magazine
-
-EVENTS
-Market Square Holiday Market Beats Shipping Deadlines
-
-KDKA toured the Peoples Gas Holiday Market in Market Square, where vendors sell last-minute gifts shoppers can carry home.
-
-*Why it matters:* Shoppers who missed online shipping cutoffs can still finish their lists downtown before Christmas.
-
-*Where:* Market Square, downtown Pittsburgh.
-
-Sources: KDKA
-
-EVENTS
-Holiday Markets and Shows Fill Weekend
-
-NEXTpittsburgh's guide to the last weekend before Christmas lists more than 15 things to do, led by Steel City Squares, Nerd Nite, the Solstice Soiree, and the Queer Craft Market.
-
-*Why it matters:* This is the final stretch of holiday markets, shows, and live music in Pittsburgh before Christmas.
-
-*When:* Thursday, December 17 through Sunday, December 20, 2026.
-
-Sources: NEXTpittsburgh Events
+Sources: WPXI, TribLive
 
 PITTSBURGH
 Weather
 
-Tonight: Slight Chance Snow Showers then Mostly Cloudy, low 27F.
+Today: Scattered Snow Showers then Mostly Cloudy, high 37F.
 
-Saturday: Partly Sunny, high 37F.
+Tonight: Partly Cloudy, low 28F.
 
-Saturday Night: Partly Cloudy, low 26F.
+Sunday: Partly Sunny, high 46F.
 
 SPORTS
 Scoreboard
 
 *Steelers (8-5):* Next: Ravens @ Steelers, Sun Dec 20, 1:00 PM.
 
-*Penguins (14-18):* Fri Dec 18: Kraken 1 - Penguins 1 - 6:00 - 1st (in progress at last update). Next: Sabres @ Penguins, Tue Dec 22, 7:00 PM.
+*Penguins (15-18):* Fri Dec 18: Kraken 4 - Penguins 5 - Final (OT). Next: Sabres @ Penguins, Tue Dec 22, 7:00 PM.
 
 AROUND THE TEAMS
-SNR Drive Predicts Steelers-Ravens Outcome
+Watt, Pittman, Dowdle Close Ravens Week
 
-Matt Williamson and Wes Uhler gave their final predictions for Sunday's game against the Baltimore Ravens on Friday's SNR Drive, with sideline reporter Missi Matthews calling in.
+T.J. Watt, Michael Pittman Jr., and Rico Dowdle met reporters Friday, December 18, as the Steelers finished preparation for their home game against the Baltimore Ravens.
 
-*Why it matters:* The hosts' matchup breakdown lays out where Pittsburgh must win an AFC North game that shapes its playoff position.
+*Why it matters:* Pittsburgh hosts its chief division rival a week after the loss at Jacksonville that put the run game under review.
 
-*Zoom in:* T.J. Watt, Michael Pittman Jr., and Rico Dowdle met reporters Friday, December 18, in the Steelers' last media session before kickoff.
-
-Sources: Pittsburgh Steelers (YouTube)
-
-AROUND THE TEAMS
-Paul Rudd Crashes Not Just Football Episode
-
-Paul Rudd surprised Jeffrey Dean Morgan on Cam Heyward's Not Just Football, the fifth installment of the show's 12 Days of NJF holiday run.
-
-*Why it matters:* Heyward's podcast is stacking celebrity guests through the holidays, giving Steelers fans a lighter listen during the playoff push.
-
-*Flashback:* Earlier days of the run featured Lil Wayne, Jon Gruden, and Snoop Dogg, who recounted how Baltimore once got him in trouble with Steeler Nation.
-
-Sources: Not Just Football with Cam Heyward
-
-AROUND THE TEAMS
-Rivalry Film Lands Before Ravens Sunday
-
-The Steelers posted "A Steelers Story: The Ravens Rivalry" on their channel, with Bill Cowher, Mike Tomlin, and Troy Polamalu recounting what playing and coaching the series felt like.
-
-*Why it matters:* The team frames Sunday's home game against Baltimore, set for 1 p.m. Eastern on CBS, as the next chapter of the rivalry.
-
-*What they're saying:* Matt Williamson and Wes Uhler devoted Thursday's SNR Drive to the Steelers' run game and how to repair it before the Ravens arrive.
+*When:* The team's channel set kickoff for Sunday, December 20 at 1 p.m. Eastern on CBS at Acrisure Stadium.
 
 Sources: Pittsburgh Steelers (YouTube)
 
 TEAM USA
-Martinez Nears Deal to Coach USMNT
+Turner Shines in Revolution's MLS Cup Loss
 
-The United States Soccer Federation is in the final stages of a deal for former Belgium and Portugal manager Roberto Martinez to coach the men's national team, sources told ESPN.
+The Vancouver Whitecaps beat the New England Revolution 1-0 on Friday for their first MLS Cup, and coach Marko Mitrovic credited goalkeeper Matt Turner for keeping his team close.
 
-*Why it matters:* Martinez would replace Mauricio Pochettino and end the federation's search, taking over a squad now led by interim coach Steve Cherundolo.
+*Why it matters:* Turner, who missed out on the United States World Cup roster this year, closes 2026 in strong form after a sixth straight final defeat for New England.
 
-*What they're saying:* ESPN's panel debated Friday whether Martinez is the right pick, noting the federation wanted another big name after Pochettino left for Manchester United.
-
-*Flashback:* Cherundolo guided the United States to a 4-0 friendly win over Jamaica on December 13 and had drawn support for the permanent job.
-
-Sources: ESPN Soccer
-
-TEAM USA
-USADA Bans Division III Track Champion
-
-Rowan University said Friday it will forfeit its NCAA Division III indoor track title after runner Seth Clevenger received a four-year doping ban from the United States Anti-Doping Agency.
-
-*Why it matters:* The forfeiture costs Rowan a team championship and adds force to USADA's charge that the NCAA runs a weak anti-doping program.
-
-*Zoom in:* Clevenger won individual national titles in the 3,000 and 5,000 meters for Rowan.
-
-Sources: ESPN Olympics
-
-TEAM USA
-Macuga Wins Super-G After Knee Surgery
-
-Lauren Macuga won a World Cup super-G on Friday in just her fourth race back since tearing the anterior cruciate ligament in her right knee.
-
-*Why it matters:* The victory restores a United States winner to the women's speed events and confirms Macuga's recovery is complete.
-
-*Zoom in:* Macuga caught a break with the weather and used the conditions expertly, ESPN reported.
-
-Sources: ESPN Olympics
-
-TEAM USA
-FIFA Confirms Netflix World Cup Rights
-
-FIFA announced Thursday that Netflix won the United States streaming rights to the 2030 and 2034 men's World Cups.
-
-*Why it matters:* American viewers will watch both tournaments through a Netflix subscription, moving soccer's biggest event onto a streaming service.
-
-*Flashback:* The Associated Press reported the agreement December 11, citing three people with knowledge of the negotiations.
+*The big picture:* Vancouver lifted the trophy while an unresolved relocation threat hangs over the club, ESPN reported, giving the city its first major soccer title.
 
 Sources: ESPN Soccer
 
 READING | ED ZITRON
 Premium: The Hater's Guide to Supermicro
 
-Zitron argues Supermicro, a major artificial-intelligence server maker and Nvidia customer, rests on a record of accounting scandals, circular financing, and near-delistings.
+Zitron argues that Supermicro, a top artificial-intelligence server maker and major Nvidia buyer, rests on accounting scandals, circular financing, and repeated brushes with delisting.
 
 READING | STRATECHERY
 An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic...
 
-Amazon chief executive Andy Jassy argues artificial intelligence is the biggest opportunity the company has ever seen and explains what agentic commerce means for retail.
+Amazon chief executive Andy Jassy explains how AWS was built, why he calls artificial intelligence Amazon's biggest opportunity ever, and what agentic commerce actually means.
 
 READING | CAL NEWPORT
 The Internet is Dying. Maybe That's Okay?
 
-Newport takes up a viral Mrwhosetheboss video on the internet's decline and argues the web's unraveling could improve how people spend attention.
+Newport takes up a viral video on the dying internet and argues the web's decay may be an acceptable outcome.
