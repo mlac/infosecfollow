@@ -1260,5 +1260,34 @@ class Paper(unittest.TestCase):
         self.assertTrue(all(ch == "\f" or ch == "\n" or 32 <= ord(ch) <= 126 for ch in out))
 
 
+class FeedFilterTest(unittest.TestCase):
+    ITEMS = [{"url": "https://www.post-gazette.com/" + p} for p in (
+        "sports/steelers/a/", "sports/colleges/pitt/b/", "culture/music/c/", "education/d/")]
+
+    def urls(self, **filters):
+        with mock.patch.object(generate, "fetch_feed", return_value=list(self.ITEMS)):
+            got = generate.feed_items({"name": "PG", "url": "https://x.example/f", **filters})
+        return [i["url"].split(".com/")[1] for i in got]
+
+    def test_sections_split_one_feed_without_overlap(self):
+        self.assertEqual(len(self.urls()), 4)
+        self.assertEqual(self.urls(exclude_paths=["/sports/", "/culture/"]), ["education/d/"])
+        self.assertEqual(self.urls(paths=["/culture/"]), ["culture/music/c/"])
+        self.assertEqual(self.urls(paths=["/sports/steelers/"]), ["sports/steelers/a/"])
+
+    def test_failed_feed_publishes_only_a_status_code(self):
+        exc = generate.safefetch.urllib.error.HTTPError(
+            "https://x", 403, "visit evil.example", {}, None)
+        stats = {}
+        with mock.patch.object(generate, "fetch_feed", side_effect=exc):
+            _, failed = generate.fetch_all([{"name": "F", "url": "https://x"}], stats)
+        self.assertEqual(failed, [{"name": "F", "error": "HTTP 403"}])
+
+    def test_non_feed_document_does_not_publish_its_root_name(self):
+        with self.assertRaises(generate.safefetch.PublicError) as cm:
+            list(generate.parse_feed("F", b"<visit.evil.example/>"))
+        self.assertNotIn("evil", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
