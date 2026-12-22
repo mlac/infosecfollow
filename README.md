@@ -1,10 +1,10 @@
 # infosecfollow
 
 A plain-text briefing site, regenerated several times a day: security,
-business and politics, markets, and Pittsburgh. The engine pulls 57 feeds in
+business and politics, markets, and Pittsburgh. The engine pulls 55 feeds in
 seven groups (`engine/feeds.json`): 24 security feeds, 9 Pittsburgh-local
-feeds, 8 business/politics feeds (WSJ ×4, The Economist, FT ×3), 4 Pittsburgh
-arts/events feeds, 6 sports-media feeds (Steelers/Pirates podcasts, YouTube,
+feeds, 8 business/politics feeds (WSJ ×4, The Economist, FT ×3), 3 Pittsburgh
+arts/events feeds, 5 sports-media feeds (Steelers/Pirates podcasts, YouTube,
 beat writers), 3 Team USA feeds (ESPN Soccer, ESPN Olympics, Guardian
 Olympics), and 3 commentary feeds (Ed Zitron, Stratechery, Cal Newport). It
 asks Claude to cluster them into the day's topics (security trends/topics;
@@ -32,6 +32,8 @@ engine/feed_pubdates.py  feed publish-time sampler (schedule tuning; OPERATIONS.
 engine/feeds.json        curated feed groups: security, pittsburgh, bizpol, events,
                          sports_media, team_usa, reading
 engine/test_hardening.py, engine/test_generate.py   unit tests
+docs/                    generated pages. The container writes them to the `site`
+                         branch, which GitHub Pages serves; a local run writes here
 docs/index.html          today's briefing (generated)
 docs/digest.txt          plain-text rendition of today's briefing
 docs/paper.txt           today's briefing for the PaperS3 e-ink reader, one story
@@ -66,7 +68,12 @@ in the page's Feed Health section.
 
 Other knobs: `$INFOSECFOLLOW_ARCHIVE_RETENTION_DAYS` (default 0 = keep
 everything), `$INFOSECFOLLOW_SCHEDULE_NOTE` (the footer sentence describing
-the update schedule), `$INFOSECFOLLOW_SITE_URL` (canonical link).
+the update schedule), `$INFOSECFOLLOW_SITE_URL` (canonical link),
+`$INFOSECFOLLOW_SITE_DIR` (output directory, default `docs/`).
+
+A feed in `engine/feeds.json` may carry `paths` or `exclude_paths`, lists of URL
+path prefixes that keep or drop its items. The Post-Gazette publishes one
+outlet-wide feed, so three entries share its address and split it by section.
 
 View the site by opening `docs/index.html` directly, or:
 
@@ -99,7 +106,8 @@ Every page (and `digest.txt`) carries, in order, whichever of these have content
 - **Reading** — collapsed by default on the page.
 - **Markets** — collapsed by default on the page.
 - **Feed Health** — per group: feeds loaded vs total, items in window, failed
-  feeds with the error text, loaded feeds with no recent items; markets /
+  feeds with a status code or a message the engine wrote (never the remote
+  server's wording), loaded feeds with no recent items; markets /
   weather / scores status with error text (e.g. an ESPN 403) and which score
   source each run used; the model ids, call count, model time and list-price
   cost of the run. The same data is stored as `feed_health` in the day's JSON,
@@ -149,9 +157,9 @@ within about a minute.
 
 - Windows: security 24h, widened to 48h automatically when fewer than 12 items
   (the page then shows a "Quiet day" note); Pittsburgh 48h; business/politics
-  36h; events 120h; sports media 96h; Team USA 72h; reading 14 days. All 57
+  36h; events 120h; sports media 96h; Team USA 72h; reading 14 days. All 55
   feeds are fetched through one 8-worker pool; each fetch is bounded to 8 MiB
-  and 60 s wall clock.
+  and 60 s wall clock, connection handshake and headers included.
 - Feed failures are tolerated and reported in Feed Health; the run aborts only
   if fewer than 2 **security** feeds load or no security item falls in the
   window.

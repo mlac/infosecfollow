@@ -2,12 +2,13 @@ name: Redeploy to GitHub Pages (manual)
 
 # MANUAL fallback only. The site is normally published by GitHub's built-in
 # "pages build and deployment" pipeline (Settings -> Pages -> Source: Deploy
-# from a branch, main:/docs), which runs on every push to main. This workflow
+# from a branch, site:/docs), which runs on every push to site. This workflow
 # exists for the day that pipeline is stuck or fails: trigger it from the
-# Actions tab WITH "main" SELECTED in the "Use workflow from" dropdown (a
-# branch-source Pages site only accepts deployments from runs on main) and it
-# re-uploads docs/ from main with three deploy attempts and backoff. It has no
-# push trigger, so the two pipelines never race.
+# Actions tab WITH "main" SELECTED in the "Use workflow from" dropdown (the
+# workflow lives only there; Settings -> Environments -> github-pages must list
+# main as an allowed branch) and it re-uploads docs/ from site with three
+# deploy attempts and backoff. It has no push trigger, so the two pipelines
+# never race.
 on:
   workflow_dispatch:
 
@@ -28,12 +29,14 @@ jobs:
       - name: Require a dispatch from main
         run: |
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "::error::Dispatch this workflow from main (Use workflow from: main); Pages only accepts deployments from main"
+            echo "::error::Dispatch this workflow from main (Use workflow from: main)"
             exit 1
           fi
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
