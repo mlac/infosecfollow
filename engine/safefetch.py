@@ -10,15 +10,21 @@ ingests — third-party feed content and the servers behind feed URLs:
    tailnet host, or a cloud metadata endpoint (169.254.169.254) whose contents
    would otherwise be summarized into the public briefing.
 
-2. read_bounded: read a response with BOTH a byte cap and a wall-clock
-   deadline. urllib's timeout bounds each socket operation, not the whole
+2. time_limit + read_bounded: bound a whole request in wall-clock time and in
+   bytes. urllib's timeout bounds each socket operation, not the whole
    transfer, so a server that trickles one byte every few seconds could
-   otherwise hold a worker (and the whole scheduler) indefinitely.
+   otherwise hold a worker (and the whole scheduler) indefinitely. time_limit
+   covers the TLS handshake, status line, headers, redirects, and body by
+   shutting the connection down when the time is up.
 
 3. safe_fromstring: parse RSS/Atom/RDF with DTDs and entity declarations
    forbidden, defeating "billion laughs"/entity-expansion denial of service.
    The five predefined XML entities (&amp; &lt; &gt; &quot; &apos;) are not
    DTD-declared, so real feeds keep parsing; only the attack vector is refused.
+
+4. public_error: the text of a failure that may appear on the public page. A
+   remote server controls the wording of many exceptions (the HTTP reason
+   phrase, a bogus status line), so only messages this engine wrote pass.
 
 Honest limitation (item 1): the host check resolves the name and inspects the
 addresses, then a separate connection is made, so a determined DNS-rebind
@@ -30,7 +36,9 @@ the realistic cases.
 import ipaddress
 import re
 import socket
+import threading
 import time
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import TreeBuilder
@@ -38,6 +46,11 @@ from xml.parsers import expat
 
 ALLOWED_SCHEMES = ("http", "https")
 READ_CHUNK = 64 * 1024
+
+
+class PublicError(ValueError):
+    """A failure whose message this engine composed, with no remote text in it,
+    so public_error may relay it to the page."""
 
 
 class BlockedURLError(ValueError):
@@ -54,6 +67,112 @@ class ResponseTooLargeError(ValueError):
 
 class ResponseTooSlowError(TimeoutError):
     """Raised when a response is not fully read before its wall-clock deadline."""
+
+
+def public_error(exc):
+    """Publishable text for a failed fetch. Feed Health prints it on the public
+    page, so anything a remote server could have worded is reduced to a status
+    code or a class name; callers log the full exception themselves."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    if isinstance(exc, (PublicError, BlockedURLError, ForbiddenXMLError,
+                        ResponseTooLargeError, ResponseTooSlowError)):
+        return " ".join(str(exc).split())[:200]
+    if isinstance(exc, expat.ExpatError):  # fixed expat wording plus a position
+        return f"invalid XML: {exc}"[:200]
+    if isinstance(exc, urllib.error.URLError) and isinstance(exc.reason, Exception):
+        return f"connection failed ({type(exc.reason).__name__})"
+    return type(exc).__name__
+
+
+# --------------------------------------------------------------------- time limit
+
+_active = threading.local()  # .limit: the time_limit in force on this thread
+
+
+class time_limit:
+    """Context manager bounding every request made inside it, on this thread, to
+    `seconds` of wall-clock time in total. When the time is up the connection is
+    shut down, which wakes any blocked read, and ResponseTooSlowError is raised
+    on exit whatever that read did (a shut-down connection can look like a
+    normal end of body, so the outcome is never inferred from it).
+
+    Name resolution and the TCP connect are not interrupted; they have their own
+    bounds, and a connection made after the limit is refused.
+    """
+
+    def __init__(self, seconds):
+        self.seconds = seconds
+        self.expired = False
+        self._socks = []
+        self._lock = threading.Lock()
+
+    def __enter__(self):
+        self._outer = getattr(_active, "limit", None)
+        _active.limit = self
+        self._timer = threading.Timer(self.seconds, self._expire)
+        self._timer.daemon = True
+        self._timer.start()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self._timer.cancel()
+        _active.limit = self._outer
+        with self._lock:
+            expired = self.expired
+            for sock in self._socks:
+                sock.close()
+            self._socks = []
+        if expired and (exc_type is None or issubclass(exc_type, Exception)):
+            raise self._error() from None
+        return False
+
+    def _error(self):
+        return ResponseTooSlowError(f"response not complete after {self.seconds}s")
+
+    def _expire(self):
+        with self._lock:
+            self.expired = True
+            for sock in self._socks:
+                try:
+                    sock.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass  # already disconnected
+
+    def watch(self, sock):
+        # Keep a duplicate descriptor: wrapping a socket in TLS detaches the
+        # original object, but shutdown() on a duplicate acts on the connection.
+        with self._lock:
+            if self.expired:
+                sock.close()
+                raise self._error()
+            self._socks.append(sock.dup())
+        return sock
+
+
+class _WatchedMixin:
+    """Hand each new connection's socket to the time_limit in force, if any."""
+
+    def do_open(self, http_class, req, **http_conn_args):
+        limit = getattr(_active, "limit", None)
+        if limit is None:
+            return super().do_open(http_class, req, **http_conn_args)
+
+        def connection(host, **kwargs):
+            conn = http_class(host, **kwargs)
+            create = conn._create_connection
+            conn._create_connection = lambda *a, **k: limit.watch(create(*a, **k))
+            return conn
+
+        return super().do_open(connection, req, **http_conn_args)
+
+
+class _HTTPHandler(_WatchedMixin, urllib.request.HTTPHandler):
+    pass
+
+
+class _HTTPSHandler(_WatchedMixin, urllib.request.HTTPSHandler):
+    pass
 
 
 # --------------------------------------------------------------------------- SSRF
@@ -118,7 +237,7 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-_opener = urllib.request.build_opener(SafeRedirectHandler())
+_opener = urllib.request.build_opener(SafeRedirectHandler(), _HTTPHandler(), _HTTPSHandler())
 
 
 def safe_open(req, timeout):
@@ -126,8 +245,8 @@ def safe_open(req, timeout):
 
     `req` is a urllib.request.Request (or a URL string). Returns the response,
     usable as a context manager exactly like urlopen. `timeout` bounds each
-    socket operation; use read_bounded on the response to bound the whole
-    transfer.
+    socket operation; wrap the call and the read in time_limit to bound the
+    whole request.
     """
     url = req.full_url if isinstance(req, urllib.request.Request) else req
     validate_url(url)
@@ -138,16 +257,19 @@ def read_bounded(resp, max_bytes, deadline):
     """Read the whole response body, raising if it exceeds `max_bytes` or is not
     complete within `deadline` seconds of wall-clock time.
 
-    Reads in chunks so a slow-drip server cannot hold the caller for longer
-    than the deadline (plus one socket timeout).
+    Uses read1, which returns whatever one receive delivers. read(n) would
+    block until n bytes arrived, so a slow-drip server could postpone the
+    deadline check indefinitely. The headers have already been read by the time
+    this runs; time_limit bounds those.
     """
+    read = getattr(resp, "read1", None) or resp.read
     start = time.monotonic()
     chunks, total = [], 0
     while True:
         if time.monotonic() - start > deadline:
             raise ResponseTooSlowError(
                 f"response not complete after {deadline}s ({total} bytes read)")
-        chunk = resp.read(READ_CHUNK)
+        chunk = read(READ_CHUNK)
         if not chunk:
             break
         total += len(chunk)

@@ -42,7 +42,7 @@ NEXT_GAME_HORIZON = timedelta(days=15)  # covers an NFL bye week; skips off-seas
 def _get_raw(url, headers=None):
     req = urllib.request.Request(url, headers=headers or {
         "User-Agent": USER_AGENT, "Accept": "application/json"})
-    with safefetch.safe_open(req, timeout=TIMEOUT) as resp:
+    with safefetch.time_limit(DEADLINE), safefetch.safe_open(req, timeout=TIMEOUT) as resp:
         return safefetch.read_bounded(resp, MAX_BYTES, DEADLINE)
 
 

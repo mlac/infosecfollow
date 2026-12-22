@@ -46,7 +46,7 @@ def fetch_group_items(groups):
     items, failed = [], []
 
     def fetch_one(group, feed):
-        return group, feed, generate.fetch_feed(feed["name"], feed["url"])
+        return group, feed, generate.feed_items(feed)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {pool.submit(fetch_one, g, f): (g, f) for g, f in jobs}

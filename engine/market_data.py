@@ -52,7 +52,7 @@ def _closes(symbol, now_ts=None):
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
            f"{urllib.parse.quote(symbol)}?range=1mo&interval=1d")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (infosecfollow)"})
-    with safefetch.safe_open(req, timeout=TIMEOUT) as resp:
+    with safefetch.time_limit(DEADLINE), safefetch.safe_open(req, timeout=TIMEOUT) as resp:
         raw = safefetch.read_bounded(resp, MAX_BYTES, DEADLINE)
     data = json.loads(raw.decode("utf-8", "replace"))
     result = data["chart"]["result"][0]
@@ -78,7 +78,7 @@ def weekly_rows(errors=None):
         try:
             closes = _closes(symbol)
             if len(closes) < 10:
-                raise ValueError(f"only {len(closes)} closes available")
+                raise safefetch.PublicError(f"only {len(closes)} closes available")
             current, previous = mean(closes[-5:]), mean(closes[-10:-5])
             pct = (current - previous) / previous * 100
             arrow = "=" if abs(pct) < 0.05 else ("▲" if pct > 0 else "▼")
@@ -89,10 +89,9 @@ def weekly_rows(errors=None):
                 "arrow": arrow,
             })
         except Exception as exc:
-            reason = str(exc)[:120]
-            print(f"  markets: {label} unavailable: {reason}")
-            if errors is not None:
-                errors.append(f"{label}: {reason}")
+            print(f"  markets: {label} unavailable: {type(exc).__name__}: {str(exc)[:120]}")
+            if errors is not None:  # published in Feed Health
+                errors.append(f"{label}: {safefetch.public_error(exc)}")
     return rows
 
 

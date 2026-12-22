@@ -1,23 +1,23 @@
 # infosecfollow — Operations Runbook
 
 Everything needed to check, fix, and maintain the site from any machine,
-with no AI assistant in the loop. Written 2026-07-29, revised 2026-09-02.
+with no AI assistant in the loop. Written 2026-07-29, revised 2026-12-21.
 
 ---
 
 ## 1. What runs where
 
 ```
-┌─────────────────────────┐   git push main    ┌──────────────────────────┐
+┌─────────────────────────┐   git push site    ┌──────────────────────────┐
 │ Synology NAS            │ ─────────────────► │ GitHub mlac/infosecfollow │
 │ "workbench-nas"         │                    │                          │
-│ Tailscale 100.70.40.114 │                    │  push to main triggers   │
+│ Tailscale 100.70.40.114 │                    │  push to site triggers   │
 │                         │                    │  GitHub's built-in        │
 │ Docker container        │                    │  "pages build and        │
 │  name: infosecfollow    │                    │   deployment" (Source:   │
-│  volume:                │                    │   branch main, /docs)    │
-│  infosecfollow-data     │                    │      │                   │
-│  → /data/infosecfollow  │                    │      ▼                   │
+│  volume:                │                    │   branch site, /docs)    │
+│  infosecfollow-work     │                    │      │                   │
+│  → /data                │                    │      ▼                   │
 │                         │                    │  GitHub Pages            │
 │                         │                    │  https://infosecfollow.com│
 └─────────────────────────┘                    └──────────────────────────┘
@@ -28,20 +28,21 @@ with no AI assistant in the loop. Written 2026-07-29, revised 2026-09-02.
   weekdays** and **8:02, 19:32 ET on weekends**, plus **once immediately
   whenever the container (re)starts**. Slots sit just after the feeds' four
   daily publish waves (per the 2026-07 publish-time analysis). Each run:
-  take the run lock → `git reset --hard origin/main` → `python3
-  engine/generate.py` (fetches 57 feeds, calls the Claude CLI to cluster;
-  bounded to 25 min) → commit `docs/` → push to `main` (git network calls
+  take the run lock → reset the code checkout to `origin/main` and the pages
+  checkout (`/data/site`) to `origin/site` → `python3
+  engine/generate.py` (fetches 55 feeds, calls the Claude CLI to cluster;
+  bounded to 25 min) → commit `docs/` → push to `site` with the deploy key (git network calls
   bounded to 2 min). A successful cycle touches
   `/tmp/infosecfollow.last-success` (read by the Docker health check) and,
   if `HEARTBEAT_URL` is set, GETs that URL; a failed cycle exits non-zero and
   GETs `HEARTBEAT_URL/fail`.
 - **The site is served by GitHub's built-in Pages pipeline** (Settings →
-  Pages → Source: *Deploy from a branch*, `main` `/docs`): every push to
-  `main` produces a "pages build and deployment" run in the Actions tab. This
+  Pages → Source: *Deploy from a branch*, `site` `/docs`): every push to
+  `site` produces a "pages build and deployment" run in the Actions tab. This
   has been the case all along; the custom deploy workflow added in July never
   switched the source, so both pipelines ran on every push. That workflow is
   now `.github/workflows/redeploy-pages.yml`, a **manual fallback**
-  (`workflow_dispatch` only) that re-uploads `docs/` from `main` with three
+  (`workflow_dispatch` only) that re-uploads `docs/` from `site` with three
   deploy attempts and backoff — nothing custom runs on push any more. A stale
   site can therefore be EITHER a missing commit (container problem) OR a
   failed Pages build (GitHub problem).
@@ -53,8 +54,10 @@ with no AI assistant in the loop. Written 2026-07-29, revised 2026-09-02.
 Secrets live in **`/volume1/docker/infosecfollow/.env` on the NAS** (the
 compose folder — the four build files sit flat in it; never in the repo):
 `CLAUDE_CODE_OAUTH_TOKEN` (Claude subscription token, ~1-year life),
-`GITHUB_TOKEN` (fine-grained PAT, Contents R/W on mlac/infosecfollow),
-`GIT_REMOTE_URL`, `GIT_AUTHOR_NAME/EMAIL` (a blank value is treated as unset).
+`GIT_AUTHOR_NAME/EMAIL` (a blank value is treated as unset).
+Beside it, **`deploy_key`** is the SSH private key that pushes the `site`
+branch. The code is fetched anonymously, and a ruleset keeps the key off `main`,
+so nothing on the NAS can change the code the NAS runs.
 Optional: `HEARTBEAT_URL` (dead-man monitor such as healthchecks.io or an
 Uptime Kuma push URL; set its grace period to ~15 h), `INFOSECFOLLOW_MODEL`
 (default `opus`), `INFOSECFOLLOW_FALLBACK_MODEL` (default `sonnet`),
@@ -70,7 +73,7 @@ Field reference: `deploy/.env.example` in the repo.
 1. **Is the site current?** Open https://infosecfollow.com — the header shows
    the generation timestamp. Current = no older than the previous slot
    (≤ ~6h during a weekday; the overnight and weekend-midday gaps run ~11h).
-2. **Did commits land?** https://github.com/mlac/infosecfollow/commits/main —
+2. **Did commits land?** https://github.com/mlac/infosecfollow/commits/site —
    expect a `briefing YYYY-MM-DD HH:MM EDT/EST` commit ~3–5 min after each slot.
 3. **Did the deploy succeed?** https://github.com/mlac/infosecfollow/actions —
    the newest **"pages build and deployment"** run should be green.
@@ -179,19 +182,18 @@ token, then on the NAS edit `/volume1/docker/infosecfollow/.env`
 `docker compose up -d` (Container Manager → project → Action → Build/Up also
 works). Verify with a manual run (§4.3).
 
-**5.2 GitHub token expired/revoked.** Symptom: runs generate fine, then the
-log shows `push FAILED:` with git's 403 text, the scheduler logs `run at
-HH:MM failed with status 1 (continuing)`, and the heartbeat monitor (if any)
-receives `/fail`; commits stop while generation succeeds. (Before 2026-09
-this was disguised as the harmless "concurrent update" message.) Fix: new
-fine-grained PAT at github.com/settings/tokens?type=beta — Repository access:
-only `mlac/infosecfollow`; Permissions: **Contents: Read and write**. Update
-`GITHUB_TOKEN=` in `/volume1/docker/infosecfollow/.env`, then
-`docker compose up -d` from there.
+**5.2 Deploy key missing or removed.** Symptom: `deploy key missing or
+unreadable` at the start of a run, or a finished run ending in `push FAILED:`
+with `Permission denied (publickey)`. Check that
+`/volume1/docker/infosecfollow/deploy_key` is a file readable by uid 10001 and
+that the key is still listed, with write access, under GitHub → repository →
+Settings → Deploy keys. To replace it, repeat `deploy/README.md` section 1b.
+`push FAILED:` naming a *ruleset* means the `site` branch was included in the
+ruleset meant for `main`.
 
 **5.3 NAS rebooted / power loss.** The container has `restart: unless-stopped`
 — it comes back on its own and immediately publishes (start-run). A clean
-shutdown sends SIGTERM: the scheduler lets an in-flight run finish (compose grants a 30-minute grace period, sized to the longest
+shutdown sends SIGTERM: the scheduler lets an in-flight run finish (compose grants a 36-minute grace period, sized to the longest
 possible run; a NAS reboot's own service timeout may be shorter) and exits. Nothing to do unless someone
 manually *stopped* it before the reboot (then §4.1).
 
@@ -203,20 +205,20 @@ cleared (including dot-files) before the clone, and the log says
 needed any more; `docker restart infosecfollow` is enough if it ever loops.
 
 **5.5 "push rejected (concurrent update); next run will regenerate from
-origin"** in logs: a genuine non-fast-forward race (someone pushed to `main`
+origin"** in logs: a genuine non-fast-forward race (something else pushed to `site`
 at the same moment); harmless, the run still counts as a success and the next
-run resets to origin/main and regenerates. Any *other* push failure is logged
+run resets to origin/site and regenerates. Any *other* push failure is logged
 as `push FAILED:` and fails the run (§5.2). Only investigate the race message
-if every run says it — that means something else is pushing to main (is the
+if every run says it — that means something else is pushing to site (is the
 old Mac LaunchAgent loaded again? §1).
 
 **5.6 Commit landed but the site didn't update.** GitHub Actions tab → open
 the newest red **"pages build and deployment"** run → **Re-run all jobs**. If
 that pipeline is stuck or keeps failing, trigger **"Redeploy to GitHub Pages
 (manual)"** (Actions → that workflow → *Run workflow*): it re-uploads `docs/`
-from `main` with three deploy attempts and backoff. A red built-in run
+from `site` with three deploy attempts and backoff. A red built-in run
 usually means a real Pages outage; re-run when GitHub recovers. Settings →
-Pages → Source should read *Deploy from a branch*, `main` `/docs`.
+Pages → Source should read *Deploy from a branch*, `site` `/docs`.
 
 **5.7 Run aborts because feeds won't load.** By design, `generate.py` refuses
 to publish when fewer than 2 of the **security** feeds are reachable (log:
@@ -269,8 +271,12 @@ GETs per run, `engine/plaintextsports.py`). Read the
 
 ## 6. Routine maintenance
 
-- **Rotate both tokens yearly** (§5.1, §5.2). Put a May 2027 reminder in your
-  calendar for the Claude token; the PAT expiry is whatever you chose.
+- **Rotate the Claude token yearly** (§5.1). Put a May 2027 reminder in your
+  calendar. The deploy key does not expire.
+- **Rebuild the image quarterly**, since the base image, git, and OpenSSH get
+  security patches only on a rebuild: `docker compose build --pull --no-cache &&
+  docker compose up -d` from the compose folder, then one manual cycle (§4.3).
+  Bump the pinned CLI (next item) at the same time.
 - **Bump the pinned Claude CLI**: change `ARG CLAUDE_CLI_VERSION` in
   `deploy/Dockerfile`, copy it to the NAS compose folder, `docker compose up -d
   --build`, then run one manual cycle (§4.3) and check it ends in `published`.
@@ -285,7 +291,8 @@ GETs per run, `engine/plaintextsports.py`). Read the
   `deploy/Dockerfile`, `deploy/docker-compose.yml`): these are **baked into the
   image**. After changing any of them: copy the four files to the NAS compose
   folder (per `deploy/README.md`) and `docker compose up -d --build`. The
-  2026-09 change set touched all four, so it needs one such rebuild.
+  2026-12 change set needs the one-time steps in `deploy/README.md`,
+  "Migrating from the main-branch publisher".
 - **`.env` changes** (tokens, `HEARTBEAT_URL`, `INFOSECFOLLOW_*` knobs):
   `docker compose up -d` from the compose folder; no rebuild.
 - **Changing the update schedule**: edit `WEEKDAY_SLOTS` / `WEEKEND_SLOTS` at
@@ -358,6 +365,8 @@ DOCKER=/usr/local/bin/docker; [ -x "$DOCKER" ] || DOCKER=docker
   wave-aligned as of 2026-07 — before that it was 6:02/9:02/12:02/16:02/21:02
   daily). The 4-slot `com.infosecfollow.refresh.plist` at the repo root is the
   retired Mac LaunchAgent, kept for reference.
-- **Branch layout**: `main` = generated site + engine (no branch protection);
+- **Branch layout**: `main` = engine, deployment files, and docs (a ruleset
+  limits pushes to repository admins); `site` = generated pages only, written by
+  the container;
   `feed-pubdates-data` = sampler output only, created by the first snapshot
   (never merge it); `claude/*` = assistant work branches.

@@ -34,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import market_data
 import paper
@@ -43,7 +43,9 @@ import safefetch
 
 ENGINE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = ENGINE_DIR.parent
-SITE_DIR = PROJECT_DIR / "docs"  # GitHub Pages publishes this directory
+# The directory GitHub Pages publishes. The container points this at its checkout
+# of the `site` branch (deploy/run-briefing.sh); elsewhere it is ./docs.
+SITE_DIR = Path(os.environ.get("INFOSECFOLLOW_SITE_DIR") or PROJECT_DIR / "docs")
 SITE_URL = os.environ.get("INFOSECFOLLOW_SITE_URL", "https://infosecfollow.com/")
 
 USER_AGENT = "infosecfollow/1.0 (RSS aggregator)"
@@ -147,7 +149,8 @@ def http_get(url):
         "User-Agent": USER_AGENT,
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
     })
-    with safefetch.safe_open(req, timeout=FETCH_TIMEOUT) as resp:
+    with safefetch.time_limit(FETCH_DEADLINE), \
+            safefetch.safe_open(req, timeout=FETCH_TIMEOUT) as resp:
         raw = safefetch.read_bounded(resp, MAX_FEED_BYTES, FETCH_DEADLINE)
         encoding = resp.headers.get("Content-Encoding", "").lower()
         charset = resp.headers.get_content_charset()
@@ -164,6 +167,24 @@ def fetch_feed(name, url):
     """Fetch and parse one feed into a list of item dicts."""
     raw, charset = http_get(url)
     return list(parse_feed(name, raw, charset=charset, base=url))
+
+
+def feed_items(feed):
+    """Fetch one feeds.json entry and apply its optional section filter.
+
+    "paths" keeps only items whose URL path starts with one of the prefixes and
+    "exclude_paths" drops those that do, so one outlet-wide feed can supply
+    several groups without a story appearing in two of them."""
+    items = fetch_feed(feed["name"], feed["url"])
+    keep, drop = tuple(feed.get("paths") or ()), tuple(feed.get("exclude_paths") or ())
+    if not keep and not drop:
+        return items
+
+    def wanted(item):
+        path = urlsplit(item["url"]).path
+        return (not keep or path.startswith(keep)) and not (drop and path.startswith(drop))
+
+    return [i for i in items if wanted(i)]
 
 
 def _local(tag):
@@ -321,7 +342,8 @@ def parse_feed(source_name, raw, charset=None, base=""):
     elif root_name == "feed":
         elems = [c for c in root if _local(c.tag) == "entry"]
     else:
-        raise ValueError(f"unrecognized feed root <{root_name}>")
+        print(f"  {source_name}: unrecognized feed root <{sanitize(root_name)[:80]}>")
+        raise safefetch.PublicError("not an RSS or Atom document")
 
     for elem in elems:
         entry_base = _xml_base(elem, base)
@@ -2466,7 +2488,7 @@ def fetch_groups(feeds, stats, groups=FEED_GROUPS):
         futures = []
         for group in groups:
             for feed in feeds[group]:
-                futures.append((group, feed, pool.submit(fetch_feed, feed["name"], feed["url"])))
+                futures.append((group, feed, pool.submit(feed_items, feed)))
         for group, feed, future in futures:
             try:
                 got = future.result()
@@ -2476,9 +2498,9 @@ def fetch_groups(feeds, stats, groups=FEED_GROUPS):
                 print(f"  ok   {feed['name']}: {len(got)} items{note}")
                 stats[feed["name"]] = {"items": len(got), "dated": dated, "error": None}
             except Exception as exc:
-                error = f"{type(exc).__name__}: {sanitize(exc)[:200]}"
+                error = safefetch.public_error(exc)  # published; the log gets it all
                 failures[group].append({"name": feed["name"], "error": error})
-                print(f"  FAIL {feed['name']}: {error}")
+                print(f"  FAIL {feed['name']}: {type(exc).__name__}: {sanitize(exc)[:200]}")
                 stats[feed["name"]] = {"items": 0, "dated": 0, "error": error}
     return items, failures
 
@@ -2575,8 +2597,8 @@ def main():
         try:
             return fn()
         except Exception as exc:
-            reason = sanitize(exc)[:200]
-            print(f"  {label} unavailable: {reason}")
+            print(f"  {label} unavailable: {type(exc).__name__}: {sanitize(exc)[:200]}")
+            reason = safefetch.public_error(exc)
             aux.append({"label": label, "ok": False, "detail": f"unavailable ({reason})"})
             return None
 

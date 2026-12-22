@@ -5,6 +5,10 @@ Run from the repository root (no network needed):
     python3 -m unittest discover -s engine -p 'test_*.py'
 """
 
+import urllib.error
+import time
+import threading
+import http.client
 import io
 import socket
 import unittest
@@ -161,6 +165,90 @@ class BoundedRead(unittest.TestCase):
             with self.assertRaises(safefetch.ResponseTooSlowError):
                 safefetch.read_bounded(Drip(), 10**9, 12)
         self.assertLessEqual(clock[0], 20)  # gave up after ~3 chunks, not 10**9
+
+
+class SlowServerTest(unittest.TestCase):
+    """The wall-clock limits against real sockets. A fake response object whose
+    read() returns promptly cannot show that a blocking read honours them."""
+
+    LIMIT = 0.6
+
+    def serve(self, chunks, pause=0.1):
+        server = socket.socket()
+        server.bind(("127.0.0.1", 0))
+        server.listen(5)
+        self.addCleanup(server.close)
+
+        def run():
+            try:
+                conn, _ = server.accept()
+                with conn:
+                    conn.recv(4096)
+                    for chunk in chunks:
+                        conn.sendall(chunk)
+                        time.sleep(pause)
+            except OSError:
+                pass  # the client hung up, which is the point
+        threading.Thread(target=run, daemon=True).start()
+        return f"http://127.0.0.1:{server.getsockname()[1]}/feed"
+
+    def fetch(self, url, limit=LIMIT):
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}), safefetch._HTTPHandler())
+        with mock.patch.object(safefetch, "validate_url", lambda u: u), \
+                mock.patch.object(safefetch, "_opener", opener):
+            with safefetch.time_limit(limit), safefetch.safe_open(url, timeout=2) as resp:
+                return safefetch.read_bounded(resp, 10**6, limit)
+
+    def assert_cut_off(self, chunks):
+        url = self.serve(chunks)
+        start = time.monotonic()
+        with self.assertRaises(safefetch.ResponseTooSlowError):
+            self.fetch(url)
+        self.assertLess(time.monotonic() - start, self.LIMIT + 1)
+
+    def test_dripped_body(self):
+        self.assert_cut_off([b"HTTP/1.1 200 OK\r\n\r\n"] + [b"x"] * 40)
+
+    def test_dripped_chunked_body(self):
+        self.assert_cut_off([b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"]
+                            + [b"1\r\nx\r\n"] * 40)
+
+    def test_dripped_headers(self):
+        self.assert_cut_off([b"HTTP/1.1 200 OK\r\nX-Slow: "] + [b"x"] * 40)
+
+    def test_silent_server(self):
+        self.assert_cut_off([b""] * 40)
+
+    def test_normal_response_is_untouched(self):
+        url = self.serve([b"HTTP/1.1 200 OK\r\nContent-Length: 6\r\n\r\n", b"<rss/>"], 0.01)
+        self.assertEqual(self.fetch(url, 5), b"<rss/>")
+        self.assertIsNone(safefetch._active.limit)
+
+    def test_http_error_passes_through(self):
+        url = self.serve([b"HTTP/1.1 404 Gone Fishing\r\nContent-Length: 0\r\n\r\n"])
+        with self.assertRaises(urllib.error.HTTPError):
+            self.fetch(url, 5)
+
+
+class PublicErrorTest(unittest.TestCase):
+    def test_remote_wording_never_reaches_the_page(self):
+        lure = "visit evil.example and sign in"
+        for exc, want in (
+                (urllib.error.HTTPError("https://x", 403, lure, {}, None), "HTTP 403"),
+                (http.client.BadStatusLine(lure), "BadStatusLine"),
+                (urllib.error.URLError(lure), "URLError"),
+                (urllib.error.URLError(ConnectionResetError(lure)),
+                 "connection failed (ConnectionResetError)"),
+                (ValueError(lure), "ValueError")):
+            self.assertEqual(safefetch.public_error(exc), want)
+
+    def test_our_own_messages_are_kept(self):
+        self.assertEqual(safefetch.public_error(safefetch.ForbiddenXMLError("no DTDs")), "no DTDs")
+        self.assertEqual(safefetch.public_error(safefetch.ResponseTooSlowError("slow")), "slow")
+        with self.assertRaises(Exception) as cm:
+            safefetch.safe_fromstring(b"<rss><a></rss>")
+        self.assertIn("invalid XML: mismatched tag", safefetch.public_error(cm.exception))
 
 
 if __name__ == "__main__":

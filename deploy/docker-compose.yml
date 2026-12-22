@@ -12,19 +12,28 @@ services:
     restart: unless-stopped
     # Run the scheduler under a minimal init so SIGTERM reaches it promptly,
     # and give an in-flight briefing time to finish before a stop kills it:
-    # the longest possible run is GENERATE_TIMEOUT + 2*GIT_TIMEOUT in
-    # run-briefing.sh (1500 + 240 s), so 30 minutes covers it. A normal run
+    # the longest possible run is GENERATE_TIMEOUT + 5*GIT_TIMEOUT in
+    # run-briefing.sh (1500 + 600 s), so 36 minutes covers it. A normal run
     # takes about four minutes, and `docker stop` returns as soon as the
     # scheduler exits, so the grace period only matters for a degraded run.
     init: true
-    stop_grace_period: 30m
+    stop_grace_period: 36m
+    # The image already runs as an unprivileged user (uid 10001). Nothing here
+    # needs a kernel capability, and nothing may gain one through a setuid binary.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     env_file:
       - .env
     environment:
       # Drives both the schedule and the date stamps in the site.
       TZ: America/New_York
     volumes:
-      - infosecfollow-data:/data/infosecfollow
+      - infosecfollow-work:/data
+      # Deploy key for the `site` branch (README section 1b). Must be readable
+      # by uid 10001.
+      - ./deploy_key:/run/secrets/deploy_key:ro
     # Cap container logs at 3 x 10MB so they can't grow without bound.
     logging:
       driver: json-file
@@ -33,4 +42,4 @@ services:
         max-file: "3"
 
 volumes:
-  infosecfollow-data:
+  infosecfollow-work:
