@@ -1,11 +1,11 @@
 ================================================================
 INFOSECFOLLOW -- security, markets, business, pittsburgh
-Wednesday, December 23, 2026 - 7:06 AM EST
+Wednesday, December 23, 2026 - 10:05 AM EST
 ================================================================
 
-Attackers abuse stolen provider credentials to burrow into
-Microsoft tenants as ServiceNow and Trellix rush fixes for
-exploited zero-days.
+Microsoft finds Ivanti attackers minting their own tenant
+secrets as stolen credentials keep unlocking Redis and Scylla
+cloud systems.
 
 CONTENTS: Emerging Trends and Key Updates | Security | Business
 and Politics | Pittsburgh | Sports | Reading | Markets | Feed
@@ -13,58 +13,40 @@ Health
 
 EMERGING TRENDS AND KEY UPDATES
 ----------------------------------------------------------------
-* [TREND] Storm-3429 minted its own client secrets inside Entra
-  tenants, Scylla's intruder returned on deleted Jenkins
-  credentials, and the Demon Cookies kit beat Microsoft 365 MFA.
-  see: Storm-3429 Mints Own Secrets in Tenants; Attacker
-  Reenters Scylla Cloud With Deleted Credentials; Demon Cookies
-  Kit Defeats Microsoft 365 MFA
-* [TREND] CISA urged urgent patching of a ServiceNow AI Platform
-  sandbox escape as Trellix fixed three critical HX appliance
-  flaws, both already exploited as zero-days.
+* [TREND] Retired secrets keep letting intruders back in, with
+  Redis confirming abuse, Scylla Cloud reentered on deleted
+  keys, and Storm-3429 minting its own Entra secrets.
+  see: Redis Confirms Abuse of Stolen Credentials; Attacker
+  Reenters Scylla Cloud With Deleted Credentials; Storm-3429
+  Mints Own Secrets in Tenants
+* [TREND] Attackers are breaking the vendors defenders trust,
+  exploiting a ServiceNow AI Platform zero-day CISA flagged and
+  three critical Trellix HX appliance flaws.
   see: CISA Urges Patching of ServiceNow Zero-Day; Trellix
   Patches Exploited HX Appliance Flaws
-* [UPDATE (new)] A hacker breached W3C through its public HTML
-  validator and copied hashed passwords, while Voya said thieves
-  took advisors' Social Security numbers.
-  see: Hacker Breaches W3C Through HTML Validator; Voya, Nestle,
-  Dicker Data Disclose Breaches
-* [UPDATE (new)] Commerce spared Megaspeed and dozens more from
-  export blacklisting, PJM's capacity auction fell 16.3
-  gigawatts short, and Trump ruled out immediate Iran strikes.
-  see: Commerce Balked at Blacklisting Chip Suppliers; PJM
-  Auction Falls 16.3 Gigawatts Short; Trump Rules Out Immediate
-  Iran Strikes
-* [UPDATE (new)] Highlands sent illegal-absence notices for a
-  closure it ordered, Armstrong's board dropped school-closing
-  talks, and West Deer's panel rejected the Manchester Heights
-  amendment.
-  see: Highlands Families Got Absence Notices; Armstrong Board
-  Halts Elementary Closure Talks; West Deer Panel Rejects
-  Manchester Heights Amendment
+* [UPDATE (new)] A fresh DNSSEC validation flaw made BIND, Knot
+  Resolver and PowerDNS Recursor return forged addresses for
+  nonexistent names and mark them authenticated.
+  see: DNSSEC Flaw Lets Resolvers Authenticate Forged Answers
+* [UPDATE (new)] Nine news sites across six countries, including
+  Gulf daily Khaleej Times, served the Coruna and DarkSword
+  chains to hijack visitors' iPhones.
+  see: DarkSword Chains Hijack iPhones via News Sites
+* [TREND] Login defenses keep buckling, as the Demon Cookies kit
+  replays Microsoft 365 sessions past MFA and W3C reset every
+  password after a validator breach.
+  see: Demon Cookies Kit Defeats Microsoft 365 MFA; Hacker
+  Breaches W3C Through HTML Validator
+* [UPDATE (new)] Around Pittsburgh: rain and gusts snarl travel,
+  mutual aid networks in Wilkinsburg fill late-benefit food
+  gaps, and Plum students raised $150,000 for Make-A-Wish.
+  see: Rain and Wind Hit Travel Wednesday; Mutual Aid Groups
+  Fill Food Gaps; Plum Students Raise $150,000 for Make-A-Wish
 
 SECURITY
 ----------------------------------------------------------------
 
-1. STORM-3429 MINTS OWN SECRETS IN TENANTS
-   Data Breaches · [breach, apt, ai]
-   Microsoft said Storm-3429 created its own client secrets for
-   applications inside victim Entra ID tenants, and Ivanti shut
-   down every commercial cloud ITSM environment.
-   Why it matters: Rotating the credentials Ivanti lost will not
-   evict the attackers, who hold a separate route back into
-   mailboxes and Microsoft Graph.
-   - What to do: Audit Entra ID service principals for client
-     secrets you did not issue. Match key IDs in successful
-     sign-in logs against your own records.
-   - By the numbers: Hundreds of Ivanti customers reported
-     attempts to use the stolen integration credentials against
-     their environments.
-   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
-   - The Hacker News: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
-   - Help Net Security: https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/
-
-2. VOYA, NESTLE, DICKER DATA DISCLOSE BREACHES
+1. VOYA, NESTLE, DICKER DATA DISCLOSE BREACHES
    Data Breaches · [breach, cloud]
    Voya Financial said hackers accessed two of its online
    portals in October and stole the personal data of thousands
@@ -82,6 +64,25 @@ SECURITY
    - SecurityWeek: https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/
    - BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/
    - SecurityWeek: https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/
+
+2. STORM-3429 MINTS OWN SECRETS IN TENANTS
+   Data Breaches · [breach, apt, ai]
+   Microsoft said Storm-3429 created its own client secrets for
+   applications inside victim Entra ID tenants, and Ivanti shut
+   down every commercial cloud ITSM environment.
+   Why it matters: Rotating the credentials Ivanti lost will not
+   evict the attackers, who hold a separate route back into
+   mailboxes and Microsoft Graph.
+   - What to do: Audit Entra ID service principals for client
+     secrets you did not issue. Match key IDs in successful
+     sign-in logs against your own records.
+   - By the numbers: Hundreds of Ivanti customers reported
+     attempts to use the stolen integration credentials against
+     their environments.
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/
 
 3. CISA URGES PATCHING OF SERVICENOW ZERO-DAY
    Vulnerabilities and Exploits · [zero-day, patch]
@@ -100,20 +101,40 @@ SECURITY
    - BleepingComputer: https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/
    - SecurityWeek: https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/
 
-4. ATTACKER REENTERS SCYLLA CLOUD WITH DELETED CREDENTIALS
-   Data Breaches · [breach, cloud]
-   Incident response firm NebuSec said the Scylla Cloud intruder
-   got back in on Saturday using credentials ScyllaDB had
-   already deleted from its Jenkins build server.
-   Why it matters: The services that issued those credentials
-   still accepted them, so cleanup at the build server left the
-   door open.
-   - What to do: Revoke tokens and keys at the issuing provider,
-     then test that they fail. Deleting a secret from a build
-     server does not retire it upstream.
-   - The Hacker News: https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html
+4. DNSSEC FLAW LETS RESOLVERS AUTHENTICATE FORGED ANSWERS
+   Vulnerabilities and Exploits · [vulnerability, patch, dns]
+   Researchers disclosed a DNSSEC validation flaw that made
+   BIND, Knot Resolver, and PowerDNS Recursor return forged
+   addresses for nonexistent names and mark them authenticated.
+   Why it matters: An attacker needed only a signed domain of
+   their own to poison lookups that validating resolvers then
+   certify as genuine.
+   - What to do: Update BIND, Knot Resolver, and PowerDNS
+     Recursor to the fixed releases. Operators of recursive
+     resolvers should treat this as a cache poisoning risk.
+   - Zoom in: Unit 42 found the cache flaws by analyzing the
+     DNSSEC specifications together, work presented at ACM CCS
+     2026, DNS-OARC 47, and IETF 127.
+   - The Hacker News: https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html
+   - Unit 42 (Palo Alto): https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/
 
-5. TRELLIX PATCHES EXPLOITED HX APPLIANCE FLAWS
+5. REDIS CONFIRMS ABUSE OF STOLEN CREDENTIALS
+   Supply Chain Security · [supply-chain, breach]
+   Redis said credentials exposed in last week's breach of its
+   development systems have been used to gain unauthorized
+   access, which the company has now restricted.
+   Why it matters: Attackers keep trying the exposed secrets, so
+   every project and customer that shared credentials with Redis
+   release infrastructure remains a target.
+   - What to do: Rotate any secret shared with Redis development
+     or release systems, then confirm the old values fail at the
+     issuing service.
+   - Yes, but: Redis has not said which systems the credentials
+     unlocked, when the access started, or who was behind it. It
+     found no additional affected customers.
+   - The Hacker News: https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html
+
+6. TRELLIX PATCHES EXPLOITED HX APPLIANCE FLAWS
    Vulnerabilities and Exploits · [zero-day, patch]
    Trellix patched three critical vulnerabilities in its HX
    endpoint security appliances and tied the flaws to zero-day
@@ -127,7 +148,35 @@ SECURITY
      appliance logs for unexplained administrative activity.
    - SecurityWeek: https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/
 
-6. HACKER BREACHES W3C THROUGH HTML VALIDATOR
+7. DARKSWORD CHAINS HIJACK IPHONES VIA NEWS SITES
+   Vulnerabilities and Exploits · [mobile, exploit, spyware]
+   Nine news sites in the United Arab Emirates, Turkey,
+   Argentina, Venezuela, Nigeria, and Georgia served the Coruna
+   and DarkSword exploit chains, including Gulf daily Khaleej
+   Times.
+   Why it matters: The chains steal iPhone passwords, messages,
+   and cryptocurrency wallets from anyone who reads a mainstream
+   regional news site.
+   - The big picture: These nine sites add to the ten media
+     brands reached by November's Optimizely supply-chain
+     attack, extending a sustained campaign against news
+     publishers.
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html
+
+8. ATTACKER REENTERS SCYLLA CLOUD WITH DELETED CREDENTIALS
+   Data Breaches · [breach, cloud]
+   Incident response firm NebuSec said the Scylla Cloud intruder
+   got back in on Saturday using credentials ScyllaDB had
+   already deleted from its Jenkins build server.
+   Why it matters: The services that issued those credentials
+   still accepted them, so cleanup at the build server left the
+   door open.
+   - What to do: Revoke tokens and keys at the issuing provider,
+     then test that they fail. Deleting a secret from a build
+     server does not retire it upstream.
+   - The Hacker News: https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html
+
+9. HACKER BREACHES W3C THROUGH HTML VALIDATOR
    Data Breaches · [breach, vulnerability]
    The World Wide Web Consortium reset every account password
    after an attacker broke in through its public HTML validator
@@ -143,7 +192,7 @@ SECURITY
      services.
    - The Hacker News: https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html
 
-7. DEMON COOKIES KIT DEFEATS MICROSOFT 365 MFA
+10. DEMON COOKIES KIT DEFEATS MICROSOFT 365 MFA
    Ransomware and Cybercrime · [phishing, identity]
    Researchers at ZeroBEC disclosed Demon Cookies, an
    adversary-in-the-middle phishing kit that steals Microsoft
@@ -162,6 +211,20 @@ SECURITY
 
 BUSINESS AND POLITICS
 ----------------------------------------------------------------
+* Hot PCE Reading Lifts Rate-Hike Bets
+  November's personal consumption expenditures price index, the
+  Federal Reserve's preferred inflation gauge, landed above
+  forecasts Wednesday, pushing the dollar higher and knocking
+  gold lower.
+  Why it matters: Traders moved toward pricing further Fed rate
+  increases, which raises funding costs and reshapes bond and
+  currency positions into year-end.
+  - By the numbers: Commerce Department data released the same
+    morning showed November durable goods orders fell more than
+    expected.
+  - WSJ Markets: https://www.wsj.com/finance/currencies/asian-currencies-consolidate-ahead-of-major-u-s-data-bb279c9a?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/gold-ticks-higher-as-key-u-s-data-loom-bcade0ae?mod=rss_markets_main
+  - WSJ US Business: https://www.wsj.com/economy/u-s-durable-goods-orders-fall-more-than-expected-in-november-233c664e?mod=pls_whats_news_us_business_f
 * Trump Rules Out Immediate Iran Strikes
   President Trump said after meeting Israel's new prime
   minister, Gadi Eisenkot, that he has no immediate plan for new
@@ -214,6 +277,18 @@ Weather:
   Thursday: Rain Showers Likely then Cloudy, high 58F.
 
 Business:
+* Beaver Valley Plan Would Add Gigawatt
+  WTAE reported Wednesday that the small modular reactors under
+  consideration at the Beaver Valley Nuclear Power Station in
+  Shippingport would add nearly a gigawatt of generating
+  capacity.
+  Why it matters: That is roughly half the output of the Hoover
+  Dam, landing in Beaver County as PJM Interconnection warns of
+  power supply shortfalls.
+  - Flashback: Vistra said Monday, December 21 that it is
+    exploring 12 X-Energy XE-100 reactors at the Shippingport
+    site in partnership with Amazon.
+  - WTAE: https://www.wtae.com/article/shippingport-beaver-valley-nuclear-reactors/74781270
 * Pittsburgh Uber Drivers Say Pay Shrank
   Pittsburgh Uber drivers told the Post-Gazette their share of
   each fare has fallen since 2014, when driver TJ Wesling says
@@ -238,6 +313,35 @@ Business:
   - Pittsburgh Post-Gazette: https://www.post-gazette.com/health/inclusive-gyms-pittsburgh-3UKOBNETOFF4TAS6QF5AYRUQCQ/
 
 Around town:
+* Rain and Wind Hit Travel Wednesday
+  Steady rain reached Western Pennsylvania by midday Wednesday
+  with most neighborhoods near 60 degrees, and WTAE forecasters
+  say gusts peak today east of Pittsburgh.
+  Why it matters: Drivers leaving Pittsburgh before Christmas
+  face a wet afternoon, and a second round of wind arrives on
+  Christmas Day.
+  - Zoom in: WPXI expects some breaks in the rain Wednesday
+    night.
+  - WTAE: https://www.wtae.com/article/impact-day-rain-today-windy-through-christmas-day/74779023
+  - WPXI: https://www.wpxi.com/news/local/rainy-windy-wednesday-with-seasonably-warm-temperatures/OYK5UJQIF5D2ZNXTGTHF7ZG5CA/
+* Mutual Aid Groups Fill Food Gaps
+  PublicSource reported Wednesday that volunteer mutual aid
+  networks in Wilkinsburg, Swissvale, and Braddock are meeting
+  rising demand for free meals as benefits arrive late.
+  Why it matters: Neighbor-to-neighbor food sharing now
+  backstops households that miss food bank hours or wait on
+  delayed SNAP and child support payments.
+  - What they're saying: "Our community is such that lots of
+    people give food," said Jennifer Gottschalk, who takes part
+    in the group.
+  - PublicSource: https://www.publicsource.org/pittsburgh-mutual-aid-free-meals/
+* Plum Students Raise $150,000 for Make-A-Wish
+  Plum High School students raised more than $150,000 in the
+  26th annual Make-A-Wish Telethon, TribLive reported Wednesday.
+  Why it matters: Dozens of students produced the broadcast
+  themselves, turning a school project into a six-figure gift to
+  the Make-A-Wish Foundation.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/plums-make-a-wish-telethon-raises-over-150000/
 * Armstrong Board Halts Elementary Closure Talks
   The Armstrong School District board voted Tuesday night to end
   discussion of closing Dayton and Elderton elementary schools
@@ -320,6 +424,17 @@ Around the Teams:
   - Post-Gazette Sports: https://www.post-gazette.com/sports/penguins/sabres-score-penguins-power-play-7KWBAWFV5JEFTD4YQRLVGVSF7M/
 
 Team USA:
+* ESPN Ranks Top 50 USWNT Americans
+  ESPN published a ranking Wednesday of the 50 best Americans in
+  the United States women's national team player pool, six
+  months before the 2027 Women's World Cup.
+  Why it matters: The list sets a public baseline for the
+  competition to make coach Emma Hayes's World Cup roster.
+  - Zoom in: ESPN also ranked the 50 best women's players in the
+    world for 2026, using a voting panel of coaches, sporting
+    directors, and analysts.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50819818/uswnt-ranked-top-50-americans-2027-womens-world-cup
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50650340/rank-best-50-women-soccer-players-world-cup-2026
 * Monaco Clears Balogun Exit to United
   Monaco will allow United States striker Folarin Balogun to
   leave in January, clearing the way for Manchester United to
@@ -370,8 +485,8 @@ FEED HEALTH
 Security: 24 of 24 feeds loaded, 54 items in the 24-hour window.
   No recent items: Krebs on Security, CISA Advisories, Ars
   Technica Security, Sophos News, Google Online Security Blog,
-  Cisco Talos, Graham Cluley, Google Project Zero, The DFIR
-  Report, Kim Zetter (Zero Day), Frank on Fraud.
+  Cisco Talos, Google Project Zero, The DFIR Report, Kim Zetter
+  (Zero Day), Frank on Fraud.
 Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.
 Business and Politics: 8 of 8 feeds loaded, 60 items in the
   36-hour window.
@@ -380,16 +495,16 @@ Events: 3 of 3 feeds loaded, 4 items in the 120-hour window. No
   Entertainment.
 Sports media: 5 of 5 feeds loaded, 27 items in the 96-hour
   window.
-Team USA: 3 of 3 feeds loaded, 32 items in the 72-hour window.
+Team USA: 3 of 3 feeds loaded, 33 items in the 72-hour window.
 Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
 Markets (Yahoo Finance): 7 of 7 rows
 Weather (NWS): 3 forecast periods
 Scores (ESPN, plaintextsports): 2 teams via ESPN
-Summaries: 3 model call(s) served by claude-opus-5 (352s of
-  model time; $1.71 at API list price).
+Summaries: 3 model call(s) served by claude-opus-5 (285s of
+  model time; $1.74 at API list price).
 
 ================================================================
-Generated 2026-12-23 07:06 EST. Updated weekdays at about 7:05
+Generated 2026-12-23 10:05 EST. Updated weekdays at about 7:05
 AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
 8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
 feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports
