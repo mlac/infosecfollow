@@ -1,11 +1,11 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Microsoft finds Ivanti attackers minting their own tenant secrets as stolen credentials keep unlocking Redis and Scylla cloud systems.
+Microsoft says the Ivanti intruders minted their own tenant secrets, while ServiceNow and Trellix patch zero-days exploited in the wild.
 
-*Edition:* Wednesday, December 23, 2026, 10:05 AM EST
+*Edition:* Wednesday, December 23, 2026, 1:36 PM EST
 
-*Inside:* 10 security, 14 business and local, 4 sports, 3 reading.
+*Inside:* 10 security, 23 business and local, 7 sports, 3 reading.
 
 *1 big thing:* Voya, Nestle, Dicker Data Disclose Breaches
 
@@ -14,13 +14,15 @@ Tap right for the next story, left to go back.
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Retired secrets keep letting intruders back in, with Redis confirming abuse, Scylla Cloud reentered on deleted keys, and Storm-3429 minting its own Entra secrets.
+*Trend:* Fidelity International's UK arm, Hargreaves Lansdown and Voya joined a pre-Christmas breach run as skimmers hit DigiCert and Barnes & Noble checkouts.
 
-*Trend:* Attackers are breaking the vendors defenders trust, exploiting a ServiceNow AI Platform zero-day CISA flagged and three critical Trellix HX appliance flaws.
+*Trend:* Stolen secrets keep working after cleanup: Redis confirmed abuse of leaked credentials while Storm-3429 minted its own client secrets inside Entra ID tenants.
 
-*New:* A fresh DNSSEC validation flaw made BIND, Knot Resolver and PowerDNS Recursor return forged addresses for nonexistent names and mark them authenticated.
+*New:* SecurityWeek pegs the AI-assisted aerospace and defense campaign at more than 130 organizations across the United States and Europe.
 
-*New:* Nine news sites across six countries, including Gulf daily Khaleej Times, served the Coruna and DarkSword chains to hijack visitors' iPhones.
+*New:* MongoDB patched a pre-auth Ops Manager password reset flaw and Grafana a critical SQL expressions bug, as CISA pressed ServiceNow zero-day patching.
+
+*New:* Duquesne will cover tuition for Pittsburgh Promise Scholars under $100,000, the Pittsburgh Foundation spread $9 million across 123 grants, and Turnpike tolls rise January 3.
 
 SECURITY | DATA BREACHES
 Voya, Nestle, Dicker Data Disclose Breaches
@@ -35,6 +37,19 @@ Voya Financial said hackers accessed two of its online portals in October and st
 
 Sources: SecurityWeek, BleepingComputer
 
+SECURITY | VULNERABILITIES AND EXPLOITS
+MongoDB and Grafana Patch Critical Flaws
+
+MongoDB disclosed CVE-2026-155101, which lets an attacker without a login reset the Ops Manager Global Owner password, and Grafana fixed a critical SQL expressions flaw.
+
+*Why it matters:* Both tools sit above entire database and monitoring estates, so one unauthenticated request can hand an attacker fleet-wide administrative control.
+
+*What to do:* Patch Ops Manager and turn off user self-registration, which MongoDB calls the default. Grafana's flaw is reachable by Viewer-role users and anonymous visitors.
+
+*By the numbers:* The Linux kernel project published 548 CVEs in one day, led by a 14-year-old TUN driver flaw that leaks kernel memory to local users.
+
+Sources: The Hacker News, Microsoft Security Blog
+
 SECURITY | DATA BREACHES
 Storm-3429 Mints Own Secrets in Tenants
 
@@ -48,6 +63,19 @@ Microsoft said Storm-3429 created its own client secrets for applications inside
 
 Sources: Microsoft Security Blog, The Hacker News, Help Net Security
 
+SECURITY | AI SECURITY
+AI-Assisted Campaign Targets 130 Defense Firms
+
+SecurityWeek put the AI-assisted campaign against aerospace and defense at more than 130 organizations in the United States and Europe.
+
+*Why it matters:* Component suppliers, weapons manufacturers, and policy institutions now face attackers that pick targets and exploit flaws with little human direction.
+
+*The big picture:* Eclypsium's December InfraTrust report tracks AI agents exploiting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks.
+
+*Zoom in:* A Russian-speaking operator used an AI penetration testing tool to hijack Vimm's Lair, MyRealGames, Ziperto, and two other download sites, swapping files for remote-access malware.
+
+Sources: SecurityWeek, BleepingComputer, The Hacker News
+
 SECURITY | VULNERABILITIES AND EXPLOITS
 CISA Urges Patching of ServiceNow Zero-Day
 
@@ -60,6 +88,32 @@ CISA called for urgent patching after ServiceNow warned customers that attackers
 *Flashback:* ServiceNow shipped fixes for three AI Platform flaws last week, including a script sandbox escape rated 9.3 on the CVSS scale.
 
 Sources: BleepingComputer, SecurityWeek
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+Card Skimmers Hit DigiCert and Barnes & Noble
+
+Hackers poisoned third-party scripts used by DigiCert and Barnes & Noble, stealing payment card data entered on DigiCert's checkout page.
+
+*Why it matters:* One compromised script steals cards from every site that loads it, including a certificate authority enterprises trust with their encryption.
+
+*By the numbers:* Guitar Center told four states that its November 27 e-commerce attack took payment card data on 4.3 million people, most cards already expired.
+
+*What to do:* Inventory every third-party script on payment pages and pin them with subresource integrity.
+
+Sources: BleepingComputer, The Record
+
+SECURITY | DATA BREACHES
+UK Investment Platforms Disclose Breach Wave
+
+The British arm of Fidelity International reported a data breach, joining Hargreaves Lansdown and AJ Bell in a run of pre-Christmas incidents.
+
+*Why it matters:* Brokerage records identify wealthy retail investors by name and holding, the exact input targeted fraud needs during a thin holiday staffing week.
+
+*Zoom in:* Cegid, the Lyon maker of accounting and payroll software with 750,000 customers in 130 countries, said it is investigating a security problem in two services.
+
+*What to watch:* Hackers have begun testing bank accounts tied to the Cegid incident.
+
+Sources: The Record
 
 SECURITY | VULNERABILITIES AND EXPLOITS
 DNSSEC Flaw Lets Resolvers Authenticate Forged Answers
@@ -83,7 +137,9 @@ Redis said credentials exposed in last week's breach of its development systems 
 
 *What to do:* Rotate any secret shared with Redis development or release systems, then confirm the old values fail at the issuing service.
 
-*Yes, but:* Redis has not said which systems the credentials unlocked, when the access started, or who was behind it. It found no additional affected customers.
+*Yes, but:* Redis has not said which systems the credentials unlocked or when the access started.
+
+*Zoom in:* NebuSec said the Scylla Cloud intruder returned Saturday using credentials ScyllaDB had already deleted from its Jenkins server.
 
 Sources: The Hacker News
 
@@ -100,53 +156,16 @@ Trellix patched three critical vulnerabilities in its HX endpoint security appli
 
 Sources: SecurityWeek
 
-SECURITY | VULNERABILITIES AND EXPLOITS
-DarkSword Chains Hijack iPhones via News Sites
+BUSINESS AND POLITICS
+Russia Strikes Ukraine Before Christmas Truce
 
-Nine news sites in the United Arab Emirates, Turkey, Argentina, Venezuela, Nigeria, and Georgia served the Coruna and DarkSword exploit chains, including Gulf daily Khaleej Times.
+Russia launched an hourslong missile and drone barrage across Ukraine on Wednesday, hours before the two-day Christmas Eve ceasefire that President Trump brokered takes effect.
 
-*Why it matters:* The chains steal iPhone passwords, messages, and cryptocurrency wallets from anyone who reads a mainstream regional news site.
+*Why it matters:* The truce is the first real test of Trump's peace track, and the strikes closed a damaged bridge in Kyiv, showing how fragile the pause may be.
 
-*The big picture:* These nine sites add to the ten media brands reached by November's Optimizely supply-chain attack, extending a sustained campaign against news publishers.
+*What to watch:* European defense stocks have regained momentum as Russian threats escalate, the Wall Street Journal reported, after cooling off from a long rally.
 
-Sources: The Hacker News
-
-SECURITY | DATA BREACHES
-Attacker Reenters Scylla Cloud With Deleted Credentials
-
-Incident response firm NebuSec said the Scylla Cloud intruder got back in on Saturday using credentials ScyllaDB had already deleted from its Jenkins build server.
-
-*Why it matters:* The services that issued those credentials still accepted them, so cleanup at the build server left the door open.
-
-*What to do:* Revoke tokens and keys at the issuing provider, then test that they fail. Deleting a secret from a build server does not retire it upstream.
-
-Sources: The Hacker News
-
-SECURITY | DATA BREACHES
-Hacker Breaches W3C Through HTML Validator
-
-The World Wide Web Consortium reset every account password after an attacker broke in through its public HTML validator and copied its store of hashed passwords.
-
-*Why it matters:* W3C accounts belong to standards engineers at major browser and platform vendors, which makes the hashes a credential reuse problem far beyond the organization.
-
-*By the numbers:* The attacker entered late last week and moved through internal systems for 32 hours before W3C cut off the access.
-
-*What to do:* Rotate any password reused from a W3C account and watch for credential stuffing against related developer services.
-
-Sources: The Hacker News
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-Demon Cookies Kit Defeats Microsoft 365 MFA
-
-Researchers at ZeroBEC disclosed Demon Cookies, an adversary-in-the-middle phishing kit that steals Microsoft 365 account access even when multi-factor authentication is on.
-
-*Why it matters:* Stolen session cookies sidestep MFA, letting attackers read mail and pivot through a tenant without ever knowing a password.
-
-*Zoom in:* ZeroBEC traced the kit to a campaign it found on December 11, 2026 that disguised its lure as an Adobe Sign request.
-
-*What to do:* Move to phishing-resistant authentication and alert on session tokens replayed from unfamiliar devices or networks.
-
-Sources: The Hacker News
+Sources: FT Home, WSJ World News
 
 BUSINESS AND POLITICS
 Hot PCE Reading Lifts Rate-Hike Bets
@@ -195,6 +214,37 @@ The Commerce Department last year declined to blacklist dozens of companies, inc
 Sources: WSJ World News, WSJ Markets
 
 PITTSBURGH BUSINESS
+Respironics Pays $335 Million Settlement
+
+Respironics agreed to pay more than $335 million to resolve federal investigations into how it sold sleep and respiratory care devices, officials announced this week.
+
+*Why it matters:* The agreement closes a long-running government inquiry into the device maker's breathing machines and lifts a major legal overhang.
+
+Sources: TribLive
+
+PITTSBURGH BUSINESS
+Howard Hanna Buys New York Brokerage
+
+Howard Hanna is acquiring City Connections Realty, a boutique New York City brokerage, in the Pittsburgh real estate firm's second acquisition in the city.
+
+*Why it matters:* The deal pushes Howard Hanna deeper into the country's most expensive housing market as it expands beyond its regional base.
+
+*By the numbers:* City Connections Realty brings roughly 60 agents and a portfolio of 150 New York City rental buildings under Howard Hanna's umbrella.
+
+Sources: WPXI
+
+PITTSBURGH BUSINESS
+Pennsylvania AI Ad Disclosure Law Arrives
+
+PublicSource reported Wednesday that Pennsylvania's law requiring businesses to disclose artificial intelligence use in advertising is now in force.
+
+*Why it matters:* Companies and marketing agencies that skip the disclosure can be sued by the attorney general or a district attorney to halt the practice.
+
+*By the numbers:* Violators face fines of up to $3,000 plus court costs and attorney fees.
+
+Sources: PublicSource
+
+PITTSBURGH BUSINESS
 Beaver Valley Plan Would Add Gigawatt
 
 WTAE reported Wednesday that the small modular reactors under consideration at the Beaver Valley Nuclear Power Station in Shippingport would add nearly a gigawatt of generating capacity.
@@ -226,6 +276,33 @@ The Post-Gazette reported Wednesday that dozens filled Happenstance Cafe in Lawr
 *The big picture:* Smaller gyms are opening across Allegheny County that pitch a calmer, less competitive alternative to big-box fitness centers, the Post-Gazette reported.
 
 Sources: Pittsburgh Post-Gazette
+
+AROUND TOWN
+Duquesne Offers Promise Scholars Free Tuition
+
+Duquesne University will cover full standard undergraduate tuition for eligible Pittsburgh Promise Scholars whose families earn $100,000 or less a year, the university announced.
+
+*Why it matters:* Qualifying Pittsburgh Public Schools graduates can now attend a private university in the city without a tuition bill.
+
+Sources: WPXI
+
+AROUND TOWN
+Turnpike Tolls Rise January 3
+
+The Pennsylvania Turnpike Commission reminded customers that toll rates increase January 3, the same day Open Road Tolling activates across the central and western regions of the state.
+
+*Why it matters:* Western Pennsylvania drivers pay more and shift to all-electronic tolling in the same week.
+
+Sources: TribLive
+
+AROUND TOWN
+Pittsburgh Foundation Awards $9 Million
+
+The Pittsburgh Foundation awarded $9 million in its fall grantmaking cycle, spread across 123 grants to Pittsburgh-area nonprofits and artists.
+
+*Why it matters:* The money reaches dozens of regional nonprofits and individual artists as they set 2027 budgets.
+
+Sources: WPXI
 
 AROUND TOWN
 Rain and Wind Hit Travel Wednesday
@@ -290,6 +367,32 @@ TribLive's editorial board asked Wednesday why Highlands School District parents
 Sources: TribLive
 
 EVENTS
+Grist House Hosts Merry Little Night Market
+
+Grist House Craft Brewery in Millvale hosts a Merry Little Night Market on Wednesday with 15 local vendors, a DJ, and Christmas movies.
+
+*Why it matters:* Last-minute shoppers get a final in-person market the night before Christmas Eve.
+
+*When:* Wednesday, December 23, 2026, from 6 to 10 p.m.
+
+*Where:* The Grist House taproom and patio, 10 E. Sherman St., Millvale.
+
+Sources: Pittsburgh Magazine
+
+EVENTS
+Weekend Guide Lists 14 Holiday Outings
+
+NEXTpittsburgh published its Christmas weekend guide Wednesday with more than 14 things to do, from holiday productions and Winter Tide to Chinese food with The Muppets.
+
+*Why it matters:* Readers hosting visiting relatives get one list of movies, music, and outings while most of the city shuts down for the holiday.
+
+*When:* Thursday, December 24 through Sunday, December 27, 2026.
+
+*Where:* Venues across Pittsburgh; the guide names the location for each listing.
+
+Sources: NEXTpittsburgh Events
+
+EVENTS
 City Paper Maps Pittsburgh New Year's Eve
 
 Pittsburgh City Paper published its New Year's Eve guide Wednesday, listing kid-friendly parties, a midnight spaghetti dinner, divorced dad rock, and all-night Afrobeats.
@@ -305,11 +408,11 @@ Sources: Pittsburgh City Paper
 PITTSBURGH
 Weather
 
-Today: Rain Showers, high 63F.
+This Afternoon: Light Rain, high 62F.
 
-Tonight: Rain Showers, low 49F.
+Tonight: Light Rain, low 55F.
 
-Thursday: Rain Showers Likely then Cloudy, high 58F.
+Thursday: Light Rain, high 57F.
 
 SPORTS
 Scoreboard
@@ -317,6 +420,26 @@ Scoreboard
 *Steelers (8-5-1):* Next: Panthers @ Steelers, Sun Dec 27, 1:00 PM.
 
 *Penguins (15-19):* Tue Dec 22: Sabres 4 - Penguins 3 - Final. Next: Penguins @ Hurricanes, Sat Dec 26, 7:00 PM.
+
+AROUND THE TEAMS
+Post-Gazette Maps Simpler Plan for Howard
+
+A Post-Gazette film study argues head coach Mike McCarthy should strip down the Steelers' struggling passing game for Will Howard, who starts Sunday against the Carolina Panthers.
+
+*Why it matters:* Howard is the first quarterback to take his first NFL snaps in a Steelers uniform since Kenny Pickett in 2022, with a playoff berth on the line.
+
+*When:* Carolina visits Pittsburgh on Sunday, December 27 at 1 p.m. Eastern on FOX.
+
+Sources: Post-Gazette Sports, Pittsburgh Steelers (YouTube)
+
+AROUND THE TEAMS
+Penguins Sit Last in Metropolitan Division
+
+The Post-Gazette wrote Wednesday that the Penguins hold last place in the Metropolitan Division with their toughest stretch of the schedule ahead.
+
+*Why it matters:* The paper argues the standings are beside the point, and that the development of Rutger McGroarty and Bill Zonnon is the season's real measure.
+
+Sources: Post-Gazette Sports
 
 AROUND THE TEAMS
 Heyward Breaks Down Howard's First Start
@@ -337,6 +460,15 @@ The Post-Gazette reported that the Penguins racked up chances and won the expect
 *Why it matters:* A cold man advantage keeps turning solid even-strength nights into lost standings points for Pittsburgh.
 
 Sources: Post-Gazette Sports
+
+TEAM USA
+Reign Pursue Record Deal for Cooper
+
+Seattle Reign is negotiating with the Kansas City Current for United States forward Michelle Cooper in what could become a record National Women's Soccer League intra-league transfer, sources told ESPN.
+
+*Why it matters:* A move would reshape two NWSL contenders and Cooper's playing time six months before the 2027 Women's World Cup.
+
+Sources: ESPN Soccer
 
 TEAM USA
 ESPN Ranks Top 50 USWNT Americans
@@ -361,9 +493,9 @@ Monaco will allow United States striker Folarin Balogun to leave in January, cle
 Sources: ESPN Soccer
 
 READING | ED ZITRON
-Premium: The Hater's Guide to Supermicro
+The 2026 Hater's Guide To The AI Bubble
 
-Zitron argues AI server maker Supermicro, one of Nvidia's largest GPU customers, rests on accounting scandals and circular financing that twice pushed it toward delisting.
+Zitron's year-end case that the artificial-intelligence boom rests on circular financing and unsustainable spending, and that 2026 marked the bubble beginning to deflate.
 
 READING | STRATECHERY
 An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic...

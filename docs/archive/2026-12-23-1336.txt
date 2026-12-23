@@ -1,0 +1,644 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Wednesday, December 23, 2026 - 1:36 PM EST
+================================================================
+
+Microsoft says the Ivanti intruders minted their own tenant
+secrets, while ServiceNow and Trellix patch zero-days exploited
+in the wild.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Fidelity International's UK arm, Hargreaves Lansdown
+  and Voya joined a pre-Christmas breach run as skimmers hit
+  DigiCert and Barnes & Noble checkouts.
+  see: UK Investment Platforms Disclose Breach Wave; Voya,
+  Nestle, Dicker Data Disclose Breaches; Card Skimmers Hit
+  DigiCert and Barnes & Noble
+* [TREND] Stolen secrets keep working after cleanup: Redis
+  confirmed abuse of leaked credentials while Storm-3429 minted
+  its own client secrets inside Entra ID tenants.
+  see: Redis Confirms Abuse of Stolen Credentials; Storm-3429
+  Mints Own Secrets in Tenants
+* [UPDATE (new)] SecurityWeek pegs the AI-assisted aerospace and
+  defense campaign at more than 130 organizations across the
+  United States and Europe.
+  see: AI-Assisted Campaign Targets 130 Defense Firms
+* [UPDATE (new)] MongoDB patched a pre-auth Ops Manager password
+  reset flaw and Grafana a critical SQL expressions bug, as CISA
+  pressed ServiceNow zero-day patching.
+  see: MongoDB and Grafana Patch Critical Flaws; CISA Urges
+  Patching of ServiceNow Zero-Day
+* [UPDATE (new)] Duquesne will cover tuition for Pittsburgh
+  Promise Scholars under $100,000, the Pittsburgh Foundation
+  spread $9 million across 123 grants, and Turnpike tolls rise
+  January 3.
+  see: Duquesne Offers Promise Scholars Free Tuition; Pittsburgh
+  Foundation Awards $9 Million; Turnpike Tolls Rise January 3
+* [UPDATE (new)] Will Howard starts Sunday against Carolina as
+  the Post-Gazette urges a simpler passing game, while the
+  Penguins sit last in the Metropolitan Division.
+  see: Post-Gazette Maps Simpler Plan for Howard; Penguins Sit
+  Last in Metropolitan Division
+
+SECURITY
+----------------------------------------------------------------
+
+1. VOYA, NESTLE, DICKER DATA DISCLOSE BREACHES
+   Data Breaches · [breach, cloud]
+   Voya Financial said hackers accessed two of its online
+   portals in October and stole the personal data of thousands
+   of financial advisors, including Social Security numbers.
+   Why it matters: Advisor identity records fuel account
+   takeover and tax fraud, and the week's other disclosures hit
+   the partners and directories enterprises trust.
+   - Zoom in: Dicker Data, one of Australia's largest technology
+     distributors, confirmed hackers breached its Microsoft
+     Cloud Solution Provider management environments and reached
+     several customer tenancies.
+   - Between the lines: A leaked copy of Nestle's Entra ID
+     directory exposed about 1 million employee and guest email
+     addresses and names.
+   - SecurityWeek: https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/
+   - SecurityWeek: https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/
+
+2. MONGODB AND GRAFANA PATCH CRITICAL FLAWS
+   Vulnerabilities and Exploits · [vulnerability, patch]
+   MongoDB disclosed CVE-2026-155101, which lets an attacker
+   without a login reset the Ops Manager Global Owner password,
+   and Grafana fixed a critical SQL expressions flaw.
+   Why it matters: Both tools sit above entire database and
+   monitoring estates, so one unauthenticated request can hand
+   an attacker fleet-wide administrative control.
+   - What to do: Patch Ops Manager and turn off user
+     self-registration, which MongoDB calls the default.
+     Grafana's flaw is reachable by Viewer-role users and
+     anonymous visitors.
+   - By the numbers: The Linux kernel project published 548 CVEs
+     in one day, led by a 14-year-old TUN driver flaw that leaks
+     kernel memory to local users.
+   - The Hacker News: https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html
+   - The Hacker News: https://thehackernews.com/2026/12/grafana-patches-critical-sql.html
+   - The Hacker News: https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+
+3. STORM-3429 MINTS OWN SECRETS IN TENANTS
+   Data Breaches · [breach, apt, ai]
+   Microsoft said Storm-3429 created its own client secrets for
+   applications inside victim Entra ID tenants, and Ivanti shut
+   down every commercial cloud ITSM environment.
+   Why it matters: Rotating the credentials Ivanti lost will not
+   evict the attackers, who hold a separate route back into
+   mailboxes and Microsoft Graph.
+   - What to do: Audit Entra ID service principals for client
+     secrets you did not issue. Match key IDs in successful
+     sign-in logs against your own records.
+   - By the numbers: Hundreds of Ivanti customers reported
+     attempts to use the stolen integration credentials against
+     their environments.
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/
+
+4. AI-ASSISTED CAMPAIGN TARGETS 130 DEFENSE FIRMS
+   AI Security · [ai, apt]
+   SecurityWeek put the AI-assisted campaign against aerospace
+   and defense at more than 130 organizations in the United
+   States and Europe.
+   Why it matters: Component suppliers, weapons manufacturers,
+   and policy institutions now face attackers that pick targets
+   and exploit flaws with little human direction.
+   - The big picture: Eclypsium's December InfraTrust report
+     tracks AI agents exploiting network appliances from
+     Fortinet, F5, Cisco, and Palo Alto Networks.
+   - Zoom in: A Russian-speaking operator used an AI penetration
+     testing tool to hijack Vimm's Lair, MyRealGames, Ziperto,
+     and two other download sites, swapping files for
+     remote-access malware.
+   - SecurityWeek: https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/
+   - The Hacker News: https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html
+
+5. CISA URGES PATCHING OF SERVICENOW ZERO-DAY
+   Vulnerabilities and Exploits · [zero-day, patch]
+   CISA called for urgent patching after ServiceNow warned
+   customers that attackers exploited a critical AI Platform
+   sandbox escape in the wild as a zero-day.
+   Why it matters: Remote, unauthenticated attackers can run
+   arbitrary code on instances that hold workflow, asset, and
+   employee records for large enterprises.
+   - What to do: Apply the ServiceNow AI Platform fix now.
+     Review instance logs for script execution outside the
+     sandbox.
+   - Flashback: ServiceNow shipped fixes for three AI Platform
+     flaws last week, including a script sandbox escape rated
+     9.3 on the CVSS scale.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/
+   - SecurityWeek: https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/
+
+6. CARD SKIMMERS HIT DIGICERT AND BARNES & NOBLE
+   Ransomware and Cybercrime · [skimming, supply-chain, payment]
+   Hackers poisoned third-party scripts used by DigiCert and
+   Barnes & Noble, stealing payment card data entered on
+   DigiCert's checkout page.
+   Why it matters: One compromised script steals cards from
+   every site that loads it, including a certificate authority
+   enterprises trust with their encryption.
+   - By the numbers: Guitar Center told four states that its
+     November 27 e-commerce attack took payment card data on 4.3
+     million people, most cards already expired.
+   - What to do: Inventory every third-party script on payment
+     pages and pin them with subresource integrity.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/
+   - The Record: https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach
+
+7. UK INVESTMENT PLATFORMS DISCLOSE BREACH WAVE
+   Data Breaches · [breach, finance]
+   The British arm of Fidelity International reported a data
+   breach, joining Hargreaves Lansdown and AJ Bell in a run of
+   pre-Christmas incidents.
+   Why it matters: Brokerage records identify wealthy retail
+   investors by name and holding, the exact input targeted fraud
+   needs during a thin holiday staffing week.
+   - Zoom in: Cegid, the Lyon maker of accounting and payroll
+     software with 750,000 customers in 130 countries, said it
+     is investigating a security problem in two services.
+   - What to watch: Hackers have begun testing bank accounts
+     tied to the Cegid incident.
+   - The Record: https://therecord.media/fidelity-uk-investment-platform-data-breach
+   - The Record: https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm
+
+8. DNSSEC FLAW LETS RESOLVERS AUTHENTICATE FORGED ANSWERS
+   Vulnerabilities and Exploits · [vulnerability, patch, dns]
+   Researchers disclosed a DNSSEC validation flaw that made
+   BIND, Knot Resolver, and PowerDNS Recursor return forged
+   addresses for nonexistent names and mark them authenticated.
+   Why it matters: An attacker needed only a signed domain of
+   their own to poison lookups that validating resolvers then
+   certify as genuine.
+   - What to do: Update BIND, Knot Resolver, and PowerDNS
+     Recursor to the fixed releases. Operators of recursive
+     resolvers should treat this as a cache poisoning risk.
+   - Zoom in: Unit 42 found the cache flaws by analyzing the
+     DNSSEC specifications together, work presented at ACM CCS
+     2026, DNS-OARC 47, and IETF 127.
+   - The Hacker News: https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html
+   - Unit 42 (Palo Alto): https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/
+
+9. REDIS CONFIRMS ABUSE OF STOLEN CREDENTIALS
+   Supply Chain Security · [supply-chain, breach]
+   Redis said credentials exposed in last week's breach of its
+   development systems have been used to gain unauthorized
+   access, which the company has now restricted.
+   Why it matters: Attackers keep trying the exposed secrets, so
+   every project and customer that shared credentials with Redis
+   release infrastructure remains a target.
+   - What to do: Rotate any secret shared with Redis development
+     or release systems, then confirm the old values fail at the
+     issuing service.
+   - Yes, but: Redis has not said which systems the credentials
+     unlocked or when the access started.
+   - Zoom in: NebuSec said the Scylla Cloud intruder returned
+     Saturday using credentials ScyllaDB had already deleted
+     from its Jenkins server.
+   - The Hacker News: https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html
+   - The Hacker News: https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html
+
+10. TRELLIX PATCHES EXPLOITED HX APPLIANCE FLAWS
+   Vulnerabilities and Exploits · [zero-day, patch]
+   Trellix patched three critical vulnerabilities in its HX
+   endpoint security appliances and tied the flaws to zero-day
+   attacks.
+   Why it matters: HX appliances police endpoints across
+   enterprise fleets, so an exploited flaw hands attackers the
+   product built to catch them.
+   - Yes, but: Trellix has not said how many of the three flaws
+     attackers exploited before the fixes arrived.
+   - What to do: Update HX appliances immediately and review
+     appliance logs for unexplained administrative activity.
+   - SecurityWeek: https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Russia Strikes Ukraine Before Christmas Truce
+  Russia launched an hourslong missile and drone barrage across
+  Ukraine on Wednesday, hours before the two-day Christmas Eve
+  ceasefire that President Trump brokered takes effect.
+  Why it matters: The truce is the first real test of Trump's
+  peace track, and the strikes closed a damaged bridge in Kyiv,
+  showing how fragile the pause may be.
+  - What to watch: European defense stocks have regained
+    momentum as Russian threats escalate, the Wall Street
+    Journal reported, after cooling off from a long rally.
+  - FT Home: https://www.ft.com/content/e9095e5c-0624-4aa4-88cc-e4b207265b6f?syn-25a6b1a6=1
+  - WSJ World News: https://www.wsj.com/finance/european-defense-stocks-regain-momentum-as-russia-threats-escalate-38b76019?mod=rss_worldnews
+* Hot PCE Reading Lifts Rate-Hike Bets
+  November's personal consumption expenditures price index, the
+  Federal Reserve's preferred inflation gauge, landed above
+  forecasts Wednesday, pushing the dollar higher and knocking
+  gold lower.
+  Why it matters: Traders moved toward pricing further Fed rate
+  increases, which raises funding costs and reshapes bond and
+  currency positions into year-end.
+  - By the numbers: Commerce Department data released the same
+    morning showed November durable goods orders fell more than
+    expected.
+  - WSJ Markets: https://www.wsj.com/finance/currencies/asian-currencies-consolidate-ahead-of-major-u-s-data-bb279c9a?mod=rss_markets_main
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/gold-ticks-higher-as-key-u-s-data-loom-bcade0ae?mod=rss_markets_main
+  - WSJ US Business: https://www.wsj.com/economy/u-s-durable-goods-orders-fall-more-than-expected-in-november-233c664e?mod=pls_whats_news_us_business_f
+* Trump Rules Out Immediate Iran Strikes
+  President Trump said after meeting Israel's new prime
+  minister, Gadi Eisenkot, that he has no immediate plan for new
+  military action against Iran and will end annual United States
+  aid.
+  Why it matters: Oil prices fell, reversing Tuesday's gains and
+  easing the risk premium on Persian Gulf energy and shipping.
+  - The big picture: The International Energy Agency warned the
+    Iran war's energy supply shock will cast a 'dark and long
+    shadow,' with countries paying a premium for secure
+    supplies.
+  - Yes, but: A looming supply surplus will likely cap oil's
+    gains in 2027, the Wall Street Journal reported.
+  - FT World: https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1
+  - WSJ US Business: https://www.wsj.com/business/energy-oil/oil-prices-fall-as-trump-plays-down-prospect-of-imminent-military-action-against-iran-09508b52?mod=pls_whats_news_us_business_f
+  - FT World: https://www.ft.com/content/26a14a5e-391c-460f-9630-49f12b07bd8d?syn-25a6b1a6=1
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-supply-surplus-likely-to-limit-gains-in-2027-d4f9f77a?mod=rss_markets_main
+* PJM Auction Falls 16.3 Gigawatts Short
+  PJM Interconnection, the largest United States grid operator,
+  missed its reliability target in the latest capacity auction,
+  falling 16.3 gigawatts short and pointing to price caps as one
+  cause.
+  Why it matters: PJM runs the grid from Illinois to North
+  Carolina, including all of Pennsylvania, so the shortfall
+  raises outage risk and power costs as data centers add load.
+  - Flashback: PJM warned Monday, December 21 that new
+    generation and transmission have not kept pace with soaring
+    electricity demand.
+  - FT World: https://www.ft.com/content/46bab41b-189d-4cfc-ad69-8959df37141f?syn-25a6b1a6=1
+* Commerce Balked at Blacklisting Chip Suppliers
+  The Commerce Department last year declined to blacklist dozens
+  of companies, including Megaspeed, that an interagency panel
+  recommended for export-control violations, the Wall Street
+  Journal reported.
+  Why it matters: The delay let suspected chip-smuggling
+  channels keep buying, and it opened rifts between the agencies
+  that enforce United States export controls.
+  - What to watch: Stock futures stayed muted Wednesday after
+    Trump cast uncertainty over the chip export bill Congress
+    passed unanimously this week.
+  - WSJ World News: https://www.wsj.com/politics/national-security/commerce-balked-on-blacklisting-dozens-of-firms-including-megaspeed-611acc43?mod=rss_worldnews
+  - WSJ Markets: https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  This Afternoon: Light Rain, high 62F.
+  Tonight: Light Rain, low 55F.
+  Thursday: Light Rain, high 57F.
+
+Business:
+* Respironics Pays $335 Million Settlement
+  Respironics agreed to pay more than $335 million to resolve
+  federal investigations into how it sold sleep and respiratory
+  care devices, officials announced this week.
+  Why it matters: The agreement closes a long-running government
+  inquiry into the device maker's breathing machines and lifts a
+  major legal overhang.
+  - TribLive: https://triblive.com/local/regional/respironics-inc-agrees-to-pay-over-335m-to-resolve-investigations-into-sleep-respiratory-devices/
+* Howard Hanna Buys New York Brokerage
+  Howard Hanna is acquiring City Connections Realty, a boutique
+  New York City brokerage, in the Pittsburgh real estate firm's
+  second acquisition in the city.
+  Why it matters: The deal pushes Howard Hanna deeper into the
+  country's most expensive housing market as it expands beyond
+  its regional base.
+  - By the numbers: City Connections Realty brings roughly 60
+    agents and a portfolio of 150 New York City rental buildings
+    under Howard Hanna's umbrella.
+  - WPXI: https://www.wpxi.com/news/local/howard-hanna-further-expands-with-second-new-york-city-acquisition/B66VIPHKVNDMFC3PPG4VL3UTGE/
+* Pennsylvania AI Ad Disclosure Law Arrives
+  PublicSource reported Wednesday that Pennsylvania's law
+  requiring businesses to disclose artificial intelligence use
+  in advertising is now in force.
+  Why it matters: Companies and marketing agencies that skip the
+  disclosure can be sued by the attorney general or a district
+  attorney to halt the practice.
+  - By the numbers: Violators face fines of up to $3,000 plus
+    court costs and attorney fees.
+  - PublicSource: https://www.publicsource.org/pennsylvania-business-ai-advertising-law/
+* Beaver Valley Plan Would Add Gigawatt
+  WTAE reported Wednesday that the small modular reactors under
+  consideration at the Beaver Valley Nuclear Power Station in
+  Shippingport would add nearly a gigawatt of generating
+  capacity.
+  Why it matters: That is roughly half the output of the Hoover
+  Dam, landing in Beaver County as PJM Interconnection warns of
+  power supply shortfalls.
+  - Flashback: Vistra said Monday, December 21 that it is
+    exploring 12 X-Energy XE-100 reactors at the Shippingport
+    site in partnership with Amazon.
+  - WTAE: https://www.wtae.com/article/shippingport-beaver-valley-nuclear-reactors/74781270
+* Pittsburgh Uber Drivers Say Pay Shrank
+  Pittsburgh Uber drivers told the Post-Gazette their share of
+  each fare has fallen since 2014, when driver TJ Wesling says
+  he pocketed about 80% of every ride.
+  Why it matters: Drivers absorb the widening gap between what
+  riders pay and what reaches them, which shapes how many keep
+  working Pittsburgh's streets.
+  - What they're saying: Drivers describe the current economics
+    as a 'zero sum game.'
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/business/pittsburgh-uber-drivers-lower-pay-7ZBFVMMOVZFUXGV3DFY6OR3BCE/
+* Pittsburgh Wellness Scene Drops the Booze
+  The Post-Gazette reported Wednesday that dozens filled
+  Happenstance Cafe in Lawrenceville on a recent Sunday morning,
+  part of a growing alcohol-free wellness scene across
+  Pittsburgh.
+  Why it matters: Bars and breweries now compete with fitness
+  classes and nonalcoholic drinks for the same weekend spending.
+  - The big picture: Smaller gyms are opening across Allegheny
+    County that pitch a calmer, less competitive alternative to
+    big-box fitness centers, the Post-Gazette reported.
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/health/pittsburgh-wellness-trend-alcohol-pilates-SWUPKZFH2BDV7H2HP5EMU3BMNM/
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/health/inclusive-gyms-pittsburgh-3UKOBNETOFF4TAS6QF5AYRUQCQ/
+
+Around town:
+* Duquesne Offers Promise Scholars Free Tuition
+  Duquesne University will cover full standard undergraduate
+  tuition for eligible Pittsburgh Promise Scholars whose
+  families earn $100,000 or less a year, the university
+  announced.
+  Why it matters: Qualifying Pittsburgh Public Schools graduates
+  can now attend a private university in the city without a
+  tuition bill.
+  - WPXI: https://www.wpxi.com/news/local/duquesne-university-offer-free-tuition-eligible-pittsburgh-promise-students/ET2B6QOHP5F6FBENYHUZ6IOHL4/
+* Turnpike Tolls Rise January 3
+  The Pennsylvania Turnpike Commission reminded customers that
+  toll rates increase January 3, the same day Open Road Tolling
+  activates across the central and western regions of the state.
+  Why it matters: Western Pennsylvania drivers pay more and
+  shift to all-electronic tolling in the same week.
+  - TribLive: https://triblive.com/local/regional/pa-turnpike-to-raise-toll-rates-in-january/
+* Pittsburgh Foundation Awards $9 Million
+  The Pittsburgh Foundation awarded $9 million in its fall
+  grantmaking cycle, spread across 123 grants to Pittsburgh-area
+  nonprofits and artists.
+  Why it matters: The money reaches dozens of regional
+  nonprofits and individual artists as they set 2027 budgets.
+  - WPXI: https://www.wpxi.com/news/local/pittsburgh-foundation-awards-9m-grants-dozens-organizations-during-fall-cycle/DVRIG2M7E5DVRFR5IYYM5CSEEE/
+* Rain and Wind Hit Travel Wednesday
+  Steady rain reached Western Pennsylvania by midday Wednesday
+  with most neighborhoods near 60 degrees, and WTAE forecasters
+  say gusts peak today east of Pittsburgh.
+  Why it matters: Drivers leaving Pittsburgh before Christmas
+  face a wet afternoon, and a second round of wind arrives on
+  Christmas Day.
+  - Zoom in: WPXI expects some breaks in the rain Wednesday
+    night.
+  - WTAE: https://www.wtae.com/article/impact-day-rain-today-windy-through-christmas-day/74779023
+  - WPXI: https://www.wpxi.com/news/local/rainy-windy-wednesday-with-seasonably-warm-temperatures/OYK5UJQIF5D2ZNXTGTHF7ZG5CA/
+* Mutual Aid Groups Fill Food Gaps
+  PublicSource reported Wednesday that volunteer mutual aid
+  networks in Wilkinsburg, Swissvale, and Braddock are meeting
+  rising demand for free meals as benefits arrive late.
+  Why it matters: Neighbor-to-neighbor food sharing now
+  backstops households that miss food bank hours or wait on
+  delayed SNAP and child support payments.
+  - What they're saying: "Our community is such that lots of
+    people give food," said Jennifer Gottschalk, who takes part
+    in the group.
+  - PublicSource: https://www.publicsource.org/pittsburgh-mutual-aid-free-meals/
+* Plum Students Raise $150,000 for Make-A-Wish
+  Plum High School students raised more than $150,000 in the
+  26th annual Make-A-Wish Telethon, TribLive reported Wednesday.
+  Why it matters: Dozens of students produced the broadcast
+  themselves, turning a school project into a six-figure gift to
+  the Make-A-Wish Foundation.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/plums-make-a-wish-telethon-raises-over-150000/
+* Armstrong Board Halts Elementary Closure Talks
+  The Armstrong School District board voted Tuesday night to end
+  discussion of closing Dayton and Elderton elementary schools
+  after parents packed a special meeting.
+  Why it matters: Both schools stay open, and the district must
+  now find other ways to cut costs.
+  - Flashback: Parents rallied Monday night against the
+    consolidation plan and questioned the savings the district
+    projected.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/armstrong-county-elementary-schools-closure-proposal/
+  - WTAE: https://www.wtae.com/article/armstrong-school-district-dismisses-school-consolidation-plan/74777081
+* West Deer Panel Rejects Manchester Heights Amendment
+  The West Deer Planning Commission voted Tuesday evening to
+  recommend that township supervisors deny the latest amendment
+  to the contested Manchester Heights housing development.
+  Why it matters: Supervisors cast the final vote, and the
+  recommendation hands neighbors who oppose the project fresh
+  leverage.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/west-deer-planning-commission-recommends-denial-of-latest-manchester-heights-development-amendment/
+* Highlands Families Got Absence Notices
+  TribLive's editorial board asked Wednesday why Highlands
+  School District parents received illegal-absence notices for
+  children the district itself told to stay home during a
+  cybersecurity threat.
+  Why it matters: Truancy notices carry fines and court
+  referrals in Pennsylvania, so families face penalties for
+  following district instructions.
+  - Flashback: Highlands students returned to classrooms
+    December 16 after nearly two weeks of remote learning
+    triggered by cybersecurity incidents.
+  - TribLive: https://triblive.com/opinion/editorial-how-are-there-illegal-absences-from-highlands-cybersecurity-threat/
+
+Events:
+* Grist House Hosts Merry Little Night Market
+  Grist House Craft Brewery in Millvale hosts a Merry Little
+  Night Market on Wednesday with 15 local vendors, a DJ, and
+  Christmas movies.
+  Why it matters: Last-minute shoppers get a final in-person
+  market the night before Christmas Eve.
+  - When: Wednesday, December 23, 2026, from 6 to 10 p.m.
+  - Where: The Grist House taproom and patio, 10 E. Sherman St.,
+    Millvale.
+  - Pittsburgh Magazine: https://www.pittsburghmagazine.com/pittsburgh-beer-news-2026/
+* Weekend Guide Lists 14 Holiday Outings
+  NEXTpittsburgh published its Christmas weekend guide Wednesday
+  with more than 14 things to do, from holiday productions and
+  Winter Tide to Chinese food with The Muppets.
+  Why it matters: Readers hosting visiting relatives get one
+  list of movies, music, and outings while most of the city
+  shuts down for the holiday.
+  - When: Thursday, December 24 through Sunday, December 27,
+    2026.
+  - Where: Venues across Pittsburgh; the guide names the
+    location for each listing.
+  - NEXTpittsburgh Events: https://nextpittsburgh.com/events/14-things-to-do-this-weekend-in-pittsburgh-dec-24-27-2026/
+* City Paper Maps Pittsburgh New Year's Eve
+  Pittsburgh City Paper published its New Year's Eve guide
+  Wednesday, listing kid-friendly parties, a midnight spaghetti
+  dinner, divorced dad rock, and all-night Afrobeats.
+  Why it matters: Readers without plans get one list of options
+  eight days out, while many parties sell out in the final week.
+  - When: New Year's Eve falls on Thursday, December 31, 2026.
+  - Where: Venues across Pittsburgh; the guide names the
+    location for each party.
+  - Pittsburgh City Paper: https://www.pghcitypaper.com/arts-entertainment-2/the-big-pittsburgh-nye-event-guide-2027/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-5-1)
+  Up Next · Panthers @ Steelers · Sun Dec 27, 1:00 PM
+    https://plaintextsports.com/nfl/2026/week16/car-pit
+
+Penguins (15-19)
+  Tue Dec 22 · Sabres 4 · Penguins 3 · Final
+    Benson scores winner in third period, lifts Sabres to 4-3
+    win against Penguins
+    https://plaintextsports.com/nhl/2026-12-22/buf-pit
+  Up Next · Penguins @ Hurricanes · Sat Dec 26, 7:00 PM
+    https://plaintextsports.com/nhl/2026-12-26/pit-car
+
+Around the Teams:
+* Post-Gazette Maps Simpler Plan for Howard
+  A Post-Gazette film study argues head coach Mike McCarthy
+  should strip down the Steelers' struggling passing game for
+  Will Howard, who starts Sunday against the Carolina Panthers.
+  Why it matters: Howard is the first quarterback to take his
+  first NFL snaps in a Steelers uniform since Kenny Pickett in
+  2022, with a playoff berth on the line.
+  - When: Carolina visits Pittsburgh on Sunday, December 27 at 1
+    p.m. Eastern on FOX.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/steelers/steelers-film-study-will-howard-DPNRCGHYBRDVDMYFFRXJNPJ57A/
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/o8-UlUINgQ8
+* Penguins Sit Last in Metropolitan Division
+  The Post-Gazette wrote Wednesday that the Penguins hold last
+  place in the Metropolitan Division with their toughest stretch
+  of the schedule ahead.
+  Why it matters: The paper argues the standings are beside the
+  point, and that the development of Rutger McGroarty and Bill
+  Zonnon is the season's real measure.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/penguins/penguins-playoff-odds-mcgroarty-zonnon-7O6Q65KJ7RHG5B32GWN5G6I4C4/
+* Heyward Breaks Down Howard's First Start
+  Cam Heyward and Hayden Walsh opened Wednesday's Not Just
+  Football with the Steelers' tie against the Baltimore Ravens
+  and quarterback Will Howard's first career start.
+  Why it matters: Heyward's read comes from inside the locker
+  room as Pittsburgh enters Sunday's home game against the
+  Carolina Panthers in a four-team race for the AFC's last
+  playoff spots.
+  - Zoom in: Guest David Corenswet described playing running
+    back John Tuggle in the film Mr. Irrelevant and bulking to
+    240 pounds for the role.
+  - Not Just Football with Cam Heyward: https://www.youtube.com/watch?v=1fbCB_i2320
+* Penguins Power Play Fails Them Again
+  The Post-Gazette reported that the Penguins racked up chances
+  and won the expected-goals battle against the Buffalo Sabres
+  on Tuesday, and their power play again delivered nothing.
+  Why it matters: A cold man advantage keeps turning solid
+  even-strength nights into lost standings points for
+  Pittsburgh.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/penguins/sabres-score-penguins-power-play-7KWBAWFV5JEFTD4YQRLVGVSF7M/
+
+Team USA:
+* Reign Pursue Record Deal for Cooper
+  Seattle Reign is negotiating with the Kansas City Current for
+  United States forward Michelle Cooper in what could become a
+  record National Women's Soccer League intra-league transfer,
+  sources told ESPN.
+  Why it matters: A move would reshape two NWSL contenders and
+  Cooper's playing time six months before the 2027 Women's World
+  Cup.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50867540/seattle-reign-talks-sign-uswnt-michelle-cooper-current
+* ESPN Ranks Top 50 USWNT Americans
+  ESPN published a ranking Wednesday of the 50 best Americans in
+  the United States women's national team player pool, six
+  months before the 2027 Women's World Cup.
+  Why it matters: The list sets a public baseline for the
+  competition to make coach Emma Hayes's World Cup roster.
+  - Zoom in: ESPN also ranked the 50 best women's players in the
+    world for 2026, using a voting panel of coaches, sporting
+    directors, and analysts.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50819818/uswnt-ranked-top-50-americans-2027-womens-world-cup
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50650340/rank-best-50-women-soccer-players-world-cup-2026
+* Monaco Clears Balogun Exit to United
+  Monaco will allow United States striker Folarin Balogun to
+  leave in January, clearing the way for Manchester United to
+  sign him, ESPN's Transfer Talk reported Wednesday.
+  Why it matters: Regular Premier League minutes would shape
+  Balogun's standing under new United States men's coach Roberto
+  Martinez.
+  - Yes, but: Manchester United sit bottom of the Premier League
+    at Christmas, and supporters are planning another protest
+    before Sunday's match against Nottingham Forest.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50865436/transfer-rumors-news-manchester-united-balogun
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50859804/manchester-united-fans-plan-protest-nottingham-forest
+
+READING
+----------------------------------------------------------------
+
+* Ed Zitron -- The 2026 Hater's Guide To The AI Bubble
+  Zitron's year-end case that the artificial-intelligence boom
+  rests on circular financing and unsustainable spending, and
+  that 2026 marked the bubble beginning to deflate.
+  https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/
+
+* Stratechery -- An Interview With Amazon CEO Andy Jassy About
+  AI Investment and Agentic Commerce
+  Amazon chief executive Andy Jassy tells Ben Thompson why AI is
+  the biggest opportunity Amazon has ever seen and what agentic
+  commerce means in practice.
+  https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/
+
+* Cal Newport -- The Internet is Dying. Maybe That's Okay?
+  Responding to a viral video on the internet's decline, Newport
+  argues a shrinking open web may free attention for better
+  uses.
+  https://calnewport.com/the-internet-is-dying-maybe-thats-okay/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,142.93  ▲ +0.3%
+Dow        48,795.64  ▼ -1.7%
+Nasdaq     24,176.11  ▲ +2.2%
+WTI crude      81.48  ▲ +3.2%
+EUR/USD       1.0710  ▼ -0.9%
+GBP/USD       1.2791  ▼ -1.2%
+USD/JPY       161.76  ▲ +0.3%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 24 of 24 feeds loaded, 54 items in the 24-hour window.
+  No recent items: Krebs on Security, CISA Advisories, Ars
+  Technica Security, Google Online Security Blog, Cisco Talos,
+  Google Project Zero, The DFIR Report, Kim Zetter (Zero Day),
+  Frank on Fraud.
+Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 3 of 3 feeds loaded, 5 items in the 120-hour window.
+Sports media: 5 of 5 feeds loaded, 27 items in the 96-hour
+  window.
+Team USA: 3 of 3 feeds loaded, 33 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (401s of
+  model time; $2.07 at API list price).
+
+================================================================
+Generated 2026-12-23 13:36 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================

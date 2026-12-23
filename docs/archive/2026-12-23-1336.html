@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infosecfollow — 2026-12-23 1:36 PM EST</title>
+<meta name="description" content="Microsoft says the Ivanti intruders minted their own tenant secrets, while ServiceNow and Trellix patch zero-days exploited in the wild.">
+<meta property="og:title" content="infosecfollow — 2026-12-23 1:36 PM EST">
+<meta property="og:description" content="Microsoft says the Ivanti intruders minted their own tenant secrets, while ServiceNow and Trellix patch zero-days exploited in the wild.">
+<meta property="og:type" content="article">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 1.25rem 1rem 3rem; max-width: 44rem;
+         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+         font-size: 15px; line-height: 1.6; overflow-wrap: break-word;
+         background: #fdfdfa; color: #1c1c1a; }
+  @media (prefers-color-scheme: dark) { body { background: #161614; color: #d8d8d2; } }
+  a.skip { position: absolute; left: -999px; top: 0; }
+  a.skip:focus { position: static; display: inline-block; padding: 0.25rem 0.5rem; }
+  header h1 { font-size: 1.3rem; margin: 0; letter-spacing: 0.04em; }
+  header p, footer { font-size: 0.85rem; opacity: 0.8; }
+  hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 1.5rem 0; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em;
+       margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  h3 { font-size: 1rem; margin: 1.75rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  h4 { font-size: 1rem; margin: 1.5rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+  li { margin: 0.4rem 0; }
+  p { margin: 0.5rem 0; }
+  a { color: inherit; }
+  .updated { font-style: italic; }
+  /* Smart Brevity story body: lede, bolded "Why it matters", labeled details */
+  .lede { margin: 0.35rem 0; }
+  .why { margin: 0.35rem 0; }
+  ul.axioms { margin: 0.35rem 0; }
+  ul.axioms li { margin: 0.25rem 0; }
+  details.more summary { cursor: pointer; opacity: 0.8; font-size: 0.85rem; }
+  details.more[open] summary { margin-bottom: 0.25rem; }
+  /* Sections folded away by default (reading, markets, feed health). The h2
+     stays a real heading for the outline and for screen readers; the summary
+     row is the click target and carries the section's scroll anchor. */
+  details.fold { margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  details.fold > summary { cursor: pointer; }
+  details.fold > summary > h2 { display: inline; margin: 0; }
+  details.fold[open] > summary { margin-bottom: 0.75rem; }
+  details.fold > summary:hover > h2 { text-decoration: underline;
+                                      text-underline-offset: 3px; }
+  .tags { font-size: 0.85rem; opacity: 0.8; }
+  .sources { font-size: 0.85rem; margin-top: 0.4rem; }
+  .sources a { overflow-wrap: anywhere; }
+  .headline { font-size: 1.05rem; font-weight: bold; margin-top: 1rem; }
+  .note { font-size: 0.85rem; font-style: italic; opacity: 0.85; }
+  nav { font-size: 0.85rem; margin-top: 0.25rem; }
+  nav.jump { margin: 0.75rem 0 0; }
+  nav.jump a { margin-right: 0.25rem; }
+  pre { margin: 0.5rem 0; overflow-x: auto; line-height: 1.5;
+        font-family: inherit; font-size: inherit; }
+  .team { font-weight: bold; margin: 1rem 0 0.1rem; }
+  .gameline { margin: 0.35rem 0 0; }
+  .lbl { opacity: 0.75; }
+  .sub { opacity: 0.8; margin: 0.1rem 0 0 1.4em; }
+  a.game { color: #7a5700; font-weight: bold; text-underline-offset: 2px;
+           overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) { a.game { color: #ffd24a; } }
+  .up { color: #157f3b; } .down { color: #c0392b; } .flat { opacity: 0.8; }
+  @media (prefers-color-scheme: dark) {
+    .up { color: #5dd48f; } .down { color: #ff8a80; }
+  }
+  .health { font-size: 0.85rem; }
+  /* per-story "back to top" */
+  a.totop { font-size: 0.85rem; opacity: 0.75; text-decoration: none; white-space: nowrap; }
+  /* combined trends + key-updates list: clearly underline the inline jump links */
+  h2#glance + ul a { text-decoration: underline; text-underline-offset: 2px; }
+  li.glance { margin: 0.5rem 0; }
+  .glabel { display: inline-block; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.06em; font-weight: bold;
+            padding: 0 0.35rem; margin-right: 0.4rem; border-radius: 3px; }
+  li.trend .glabel { color: #157f3b; background: rgba(21,127,59,.14); }
+  li.update .glabel { color: #7a5700; background: rgba(122,87,0,.14); }
+  @media (prefers-color-scheme: dark) {
+    li.trend .glabel { color: #5dd48f; background: rgba(93,212,143,.16); }
+    li.update .glabel { color: #ffd24a; background: rgba(255,210,74,.16); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<h1><a href="../index.html" style="text-decoration:none">infosecfollow</a></h1>
+<p>daily plain-text briefing: security, markets, business, and pittsburgh</p>
+<nav>Wednesday, December 23, 2026 &middot; 1:36 PM EST &middot; <a href="index.html">archive</a> &middot; <a href="2026-12-23-1336.txt">plain text</a></nav>
+<nav class="jump" aria-label="Sections">Jump to: <a href="#glance">Emerging Trends and Key Updates</a> &middot; <a href="#security">Security</a> &middot; <a href="#business">Business and Politics</a> &middot; <a href="#pittsburgh">Pittsburgh</a> &middot; <a href="#sports">Sports</a> &middot; <a href="#reading">Reading</a> &middot; <a href="#markets">Markets</a> &middot; <a href="#health">Feed Health</a></nav>
+</header>
+<main id="main">
+<p id="top" class="headline">Microsoft says the Ivanti intruders minted their own tenant secrets, while ServiceNow and Trellix patch zero-days exploited in the wild.</p>
+<hr>
+<h2 id="glance">Emerging Trends and Key Updates</h2>
+<ul>
+<li class="glance trend"><span class="glabel">Trend</span> <a href="#i-e893e1ee60">Fidelity International</a>&#x27;s UK arm, Hargreaves Lansdown and <a href="#i-00e330a8dc">Voya</a> joined a pre-Christmas breach run as skimmers hit <a href="#i-eddce57f8f">DigiCert</a> and Barnes &amp; Noble checkouts.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Stolen secrets keep working after cleanup: <a href="#i-f8548b41fb">Redis</a> confirmed abuse of leaked credentials while <a href="#i-9a35b8d8d0">Storm-3429</a> minted its own client secrets inside Entra ID tenants.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> SecurityWeek pegs the AI-assisted aerospace and defense campaign at more than <a href="#i-3d71f1d338">130 organizations</a> across the United States and Europe.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> <a href="#i-280c9be813">MongoDB</a> patched a pre-auth Ops Manager password reset flaw and Grafana a critical SQL expressions bug, as CISA pressed <a href="#i-d4b7e7c996">ServiceNow</a> zero-day patching.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> <a href="#i-0169465638">Duquesne</a> will cover tuition for Pittsburgh Promise Scholars under $100,000, the <a href="#i-4b48d2bee5">Pittsburgh Foundation</a> spread $9 million across 123 grants, and <a href="#i-2cfd21ad6e">Turnpike tolls</a> rise January 3.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> <a href="#i-dd517e4e1a">Will Howard</a> starts Sunday against Carolina as the Post-Gazette urges a simpler passing game, while the Penguins sit last in the <a href="#i-b78de8be5d">Metropolitan Division</a>.</li>
+</ul>
+<h2 id="security">Security</h2>
+<h3 id="i-00e330a8dc">1. Voya, Nestle, Dicker Data Disclose Breaches</h3>
+<p class="tags">Data Breaches &middot; [breach, cloud]</p>
+<p class="lede">Voya Financial said hackers accessed two of its online portals in October and stole the personal data of thousands of financial advisors, including Social Security numbers.</p>
+<p class="why"><strong>Why it matters:</strong> Advisor identity records fuel account takeover and tax fraud, and the week&#x27;s other disclosures hit the partners and directories enterprises trust.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Dicker Data, one of Australia&#x27;s largest technology distributors, confirmed hackers breached its Microsoft Cloud Solution Provider management environments and reached several customer tenancies.</li><li><strong>Between the lines:</strong> A leaked copy of Nestle&#x27;s Entra ID directory exposed about 1 million employee and guest email addresses and names.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/">SecurityWeek</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/">BleepingComputer</a> &middot; <a href="https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/">SecurityWeek</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-280c9be813">2. MongoDB and Grafana Patch Critical Flaws</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [vulnerability, patch]</p>
+<p class="lede">MongoDB disclosed CVE-2026-155101, which lets an attacker without a login reset the Ops Manager Global Owner password, and Grafana fixed a critical SQL expressions flaw.</p>
+<p class="why"><strong>Why it matters:</strong> Both tools sit above entire database and monitoring estates, so one unauthenticated request can hand an attacker fleet-wide administrative control.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Patch Ops Manager and turn off user self-registration, which MongoDB calls the default. Grafana&#x27;s flaw is reachable by Viewer-role users and anonymous visitors.</li><li><strong>By the numbers:</strong> The Linux kernel project published 548 CVEs in one day, led by a 14-year-old TUN driver flaw that leaks kernel memory to local users.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html">The Hacker News</a> &middot; <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/">Microsoft Security Blog</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-9a35b8d8d0">3. Storm-3429 Mints Own Secrets in Tenants</h3>
+<p class="tags">Data Breaches &middot; [breach, apt, ai]</p>
+<p class="lede">Microsoft said Storm-3429 created its own client secrets for applications inside victim Entra ID tenants, and Ivanti shut down every commercial cloud ITSM environment.</p>
+<p class="why"><strong>Why it matters:</strong> Rotating the credentials Ivanti lost will not evict the attackers, who hold a separate route back into mailboxes and Microsoft Graph.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Audit Entra ID service principals for client secrets you did not issue. Match key IDs in successful sign-in logs against your own records.</li><li><strong>By the numbers:</strong> Hundreds of Ivanti customers reported attempts to use the stolen integration credentials against their environments.</li></ul>
+<p class="sources">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/">Microsoft Security Blog</a> &middot; <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html">The Hacker News</a> &middot; <a href="https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/">Help Net Security</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-3d71f1d338">4. AI-Assisted Campaign Targets 130 Defense Firms</h3>
+<p class="tags">AI Security &middot; [ai, apt]</p>
+<p class="lede">SecurityWeek put the AI-assisted campaign against aerospace and defense at more than 130 organizations in the United States and Europe.</p>
+<p class="why"><strong>Why it matters:</strong> Component suppliers, weapons manufacturers, and policy institutions now face attackers that pick targets and exploit flaws with little human direction.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> Eclypsium&#x27;s December InfraTrust report tracks AI agents exploiting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks.</li><li><strong>Zoom in:</strong> A Russian-speaking operator used an AI penetration testing tool to hijack Vimm&#x27;s Lair, MyRealGames, Ziperto, and two other download sites, swapping files for remote-access malware.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/">SecurityWeek</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/">BleepingComputer</a> &middot; <a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-d4b7e7c996">5. CISA Urges Patching of ServiceNow Zero-Day</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [zero-day, patch]</p>
+<p class="lede">CISA called for urgent patching after ServiceNow warned customers that attackers exploited a critical AI Platform sandbox escape in the wild as a zero-day.</p>
+<p class="why"><strong>Why it matters:</strong> Remote, unauthenticated attackers can run arbitrary code on instances that hold workflow, asset, and employee records for large enterprises.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Apply the ServiceNow AI Platform fix now. Review instance logs for script execution outside the sandbox.</li><li><strong>Flashback:</strong> ServiceNow shipped fixes for three AI Platform flaws last week, including a script sandbox escape rated 9.3 on the CVSS scale.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/">BleepingComputer</a> &middot; <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/">SecurityWeek</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-eddce57f8f">6. Card Skimmers Hit DigiCert and Barnes &amp; Noble</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [skimming, supply-chain, payment]</p>
+<p class="lede">Hackers poisoned third-party scripts used by DigiCert and Barnes &amp; Noble, stealing payment card data entered on DigiCert&#x27;s checkout page.</p>
+<p class="why"><strong>Why it matters:</strong> One compromised script steals cards from every site that loads it, including a certificate authority enterprises trust with their encryption.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Guitar Center told four states that its November 27 e-commerce attack took payment card data on 4.3 million people, most cards already expired.</li><li><strong>What to do:</strong> Inventory every third-party script on payment pages and pin them with subresource integrity.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">BleepingComputer</a> &middot; <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach">The Record</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-e893e1ee60">7. UK Investment Platforms Disclose Breach Wave</h3>
+<p class="tags">Data Breaches &middot; [breach, finance]</p>
+<p class="lede">The British arm of Fidelity International reported a data breach, joining Hargreaves Lansdown and AJ Bell in a run of pre-Christmas incidents.</p>
+<p class="why"><strong>Why it matters:</strong> Brokerage records identify wealthy retail investors by name and holding, the exact input targeted fraud needs during a thin holiday staffing week.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Cegid, the Lyon maker of accounting and payroll software with 750,000 customers in 130 countries, said it is investigating a security problem in two services.</li><li><strong>What to watch:</strong> Hackers have begun testing bank accounts tied to the Cegid incident.</li></ul>
+<p class="sources">Sources: <a href="https://therecord.media/fidelity-uk-investment-platform-data-breach">The Record</a> &middot; <a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm">The Record</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-09d44830e4">8. DNSSEC Flaw Lets Resolvers Authenticate Forged Answers</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [vulnerability, patch, dns]</p>
+<p class="lede">Researchers disclosed a DNSSEC validation flaw that made BIND, Knot Resolver, and PowerDNS Recursor return forged addresses for nonexistent names and mark them authenticated.</p>
+<p class="why"><strong>Why it matters:</strong> An attacker needed only a signed domain of their own to poison lookups that validating resolvers then certify as genuine.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Update BIND, Knot Resolver, and PowerDNS Recursor to the fixed releases. Operators of recursive resolvers should treat this as a cache poisoning risk.</li><li><strong>Zoom in:</strong> Unit 42 found the cache flaws by analyzing the DNSSEC specifications together, work presented at ACM CCS 2026, DNS-OARC 47, and IETF 127.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html">The Hacker News</a> &middot; <a href="https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/">Unit 42 (Palo Alto)</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-f8548b41fb">9. Redis Confirms Abuse of Stolen Credentials</h3>
+<p class="tags">Supply Chain Security &middot; [supply-chain, breach]</p>
+<p class="lede">Redis said credentials exposed in last week&#x27;s breach of its development systems have been used to gain unauthorized access, which the company has now restricted.</p>
+<p class="why"><strong>Why it matters:</strong> Attackers keep trying the exposed secrets, so every project and customer that shared credentials with Redis release infrastructure remains a target.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Rotate any secret shared with Redis development or release systems, then confirm the old values fail at the issuing service.</li><li><strong>Yes, but:</strong> Redis has not said which systems the credentials unlocked or when the access started.</li><li><strong>Zoom in:</strong> NebuSec said the Scylla Cloud intruder returned Saturday using credentials ScyllaDB had already deleted from its Jenkins server.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-8e0376cbfe">10. Trellix Patches Exploited HX Appliance Flaws</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [zero-day, patch]</p>
+<p class="lede">Trellix patched three critical vulnerabilities in its HX endpoint security appliances and tied the flaws to zero-day attacks.</p>
+<p class="why"><strong>Why it matters:</strong> HX appliances police endpoints across enterprise fleets, so an exploited flaw hands attackers the product built to catch them.</p>
+<ul class="axioms"><li><strong>Yes, but:</strong> Trellix has not said how many of the three flaws attackers exploited before the fixes arrived.</li><li><strong>What to do:</strong> Update HX appliances immediately and review appliance logs for unexplained administrative activity.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/">SecurityWeek</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="business">Business and Politics</h2>
+<h3 id="i-163dae3c0c">Russia Strikes Ukraine Before Christmas Truce</h3>
+<p class="lede">Russia launched an hourslong missile and drone barrage across Ukraine on Wednesday, hours before the two-day Christmas Eve ceasefire that President Trump brokered takes effect.</p>
+<p class="why"><strong>Why it matters:</strong> The truce is the first real test of Trump&#x27;s peace track, and the strikes closed a damaged bridge in Kyiv, showing how fragile the pause may be.</p>
+<ul class="axioms"><li><strong>What to watch:</strong> European defense stocks have regained momentum as Russian threats escalate, the Wall Street Journal reported, after cooling off from a long rally.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/e9095e5c-0624-4aa4-88cc-e4b207265b6f?syn-25a6b1a6=1">FT Home</a> &middot; <a href="https://www.wsj.com/finance/european-defense-stocks-regain-momentum-as-russia-threats-escalate-38b76019?mod=rss_worldnews">WSJ World News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-7ed001cf0f">Hot PCE Reading Lifts Rate-Hike Bets</h3>
+<p class="lede">November&#x27;s personal consumption expenditures price index, the Federal Reserve&#x27;s preferred inflation gauge, landed above forecasts Wednesday, pushing the dollar higher and knocking gold lower.</p>
+<p class="why"><strong>Why it matters:</strong> Traders moved toward pricing further Fed rate increases, which raises funding costs and reshapes bond and currency positions into year-end.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Commerce Department data released the same morning showed November durable goods orders fell more than expected.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/currencies/asian-currencies-consolidate-ahead-of-major-u-s-data-bb279c9a?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/finance/commodities-futures/gold-ticks-higher-as-key-u-s-data-loom-bcade0ae?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/economy/u-s-durable-goods-orders-fall-more-than-expected-in-november-233c664e?mod=pls_whats_news_us_business_f">WSJ US Business</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-e0767640b5">Trump Rules Out Immediate Iran Strikes</h3>
+<p class="lede">President Trump said after meeting Israel&#x27;s new prime minister, Gadi Eisenkot, that he has no immediate plan for new military action against Iran and will end annual United States aid.</p>
+<p class="why"><strong>Why it matters:</strong> Oil prices fell, reversing Tuesday&#x27;s gains and easing the risk premium on Persian Gulf energy and shipping.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The International Energy Agency warned the Iran war&#x27;s energy supply shock will cast a &#x27;dark and long shadow,&#x27; with countries paying a premium for secure supplies.</li><li><strong>Yes, but:</strong> A looming supply surplus will likely cap oil&#x27;s gains in 2027, the Wall Street Journal reported.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1">FT World</a> &middot; <a href="https://www.wsj.com/business/energy-oil/oil-prices-fall-as-trump-plays-down-prospect-of-imminent-military-action-against-iran-09508b52?mod=pls_whats_news_us_business_f">WSJ US Business</a> &middot; <a href="https://www.ft.com/content/26a14a5e-391c-460f-9630-49f12b07bd8d?syn-25a6b1a6=1">FT World</a> &middot; <a href="https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-supply-surplus-likely-to-limit-gains-in-2027-d4f9f77a?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-bddf8d0069">PJM Auction Falls 16.3 Gigawatts Short</h3>
+<p class="lede">PJM Interconnection, the largest United States grid operator, missed its reliability target in the latest capacity auction, falling 16.3 gigawatts short and pointing to price caps as one cause.</p>
+<p class="why"><strong>Why it matters:</strong> PJM runs the grid from Illinois to North Carolina, including all of Pennsylvania, so the shortfall raises outage risk and power costs as data centers add load.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> PJM warned Monday, December 21 that new generation and transmission have not kept pace with soaring electricity demand.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/46bab41b-189d-4cfc-ad69-8959df37141f?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-88cb6f3628">Commerce Balked at Blacklisting Chip Suppliers</h3>
+<p class="lede">The Commerce Department last year declined to blacklist dozens of companies, including Megaspeed, that an interagency panel recommended for export-control violations, the Wall Street Journal reported.</p>
+<p class="why"><strong>Why it matters:</strong> The delay let suspected chip-smuggling channels keep buying, and it opened rifts between the agencies that enforce United States export controls.</p>
+<ul class="axioms"><li><strong>What to watch:</strong> Stock futures stayed muted Wednesday after Trump cast uncertainty over the chip export bill Congress passed unanimously this week.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/politics/national-security/commerce-balked-on-blacklisting-dozens-of-firms-including-megaspeed-611acc43?mod=rss_worldnews">WSJ World News</a> &middot; <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="pittsburgh">Pittsburgh</h2>
+<h3>Weather</h3>
+<p>This Afternoon: Light Rain, high 62F.</p>
+<p>Tonight: Light Rain, low 55F.</p>
+<p>Thursday: Light Rain, high 57F.</p>
+<h3>Business</h3>
+<h4 id="i-cd65440ff5">Respironics Pays $335 Million Settlement</h4>
+<p class="lede">Respironics agreed to pay more than $335 million to resolve federal investigations into how it sold sleep and respiratory care devices, officials announced this week.</p>
+<p class="why"><strong>Why it matters:</strong> The agreement closes a long-running government inquiry into the device maker&#x27;s breathing machines and lifts a major legal overhang.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/regional/respironics-inc-agrees-to-pay-over-335m-to-resolve-investigations-into-sleep-respiratory-devices/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-fa84fc431f">Howard Hanna Buys New York Brokerage</h4>
+<p class="lede">Howard Hanna is acquiring City Connections Realty, a boutique New York City brokerage, in the Pittsburgh real estate firm&#x27;s second acquisition in the city.</p>
+<p class="why"><strong>Why it matters:</strong> The deal pushes Howard Hanna deeper into the country&#x27;s most expensive housing market as it expands beyond its regional base.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> City Connections Realty brings roughly 60 agents and a portfolio of 150 New York City rental buildings under Howard Hanna&#x27;s umbrella.</li></ul>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/howard-hanna-further-expands-with-second-new-york-city-acquisition/B66VIPHKVNDMFC3PPG4VL3UTGE/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-db22eac7c3">Pennsylvania AI Ad Disclosure Law Arrives</h4>
+<p class="lede">PublicSource reported Wednesday that Pennsylvania&#x27;s law requiring businesses to disclose artificial intelligence use in advertising is now in force.</p>
+<p class="why"><strong>Why it matters:</strong> Companies and marketing agencies that skip the disclosure can be sued by the attorney general or a district attorney to halt the practice.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Violators face fines of up to $3,000 plus court costs and attorney fees.</li></ul>
+<p class="sources">Sources: <a href="https://www.publicsource.org/pennsylvania-business-ai-advertising-law/">PublicSource</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-1568585a57">Beaver Valley Plan Would Add Gigawatt</h4>
+<p class="lede">WTAE reported Wednesday that the small modular reactors under consideration at the Beaver Valley Nuclear Power Station in Shippingport would add nearly a gigawatt of generating capacity.</p>
+<p class="why"><strong>Why it matters:</strong> That is roughly half the output of the Hoover Dam, landing in Beaver County as PJM Interconnection warns of power supply shortfalls.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> Vistra said Monday, December 21 that it is exploring 12 X-Energy XE-100 reactors at the Shippingport site in partnership with Amazon.</li></ul>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/shippingport-beaver-valley-nuclear-reactors/74781270">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-e07778708b">Pittsburgh Uber Drivers Say Pay Shrank</h4>
+<p class="lede">Pittsburgh Uber drivers told the Post-Gazette their share of each fare has fallen since 2014, when driver TJ Wesling says he pocketed about 80% of every ride.</p>
+<p class="why"><strong>Why it matters:</strong> Drivers absorb the widening gap between what riders pay and what reaches them, which shapes how many keep working Pittsburgh&#x27;s streets.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> Drivers describe the current economics as a &#x27;zero sum game.&#x27;</li></ul>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/business/pittsburgh-uber-drivers-lower-pay-7ZBFVMMOVZFUXGV3DFY6OR3BCE/">Pittsburgh Post-Gazette</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-936d0a5e38">Pittsburgh Wellness Scene Drops the Booze</h4>
+<p class="lede">The Post-Gazette reported Wednesday that dozens filled Happenstance Cafe in Lawrenceville on a recent Sunday morning, part of a growing alcohol-free wellness scene across Pittsburgh.</p>
+<p class="why"><strong>Why it matters:</strong> Bars and breweries now compete with fitness classes and nonalcoholic drinks for the same weekend spending.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> Smaller gyms are opening across Allegheny County that pitch a calmer, less competitive alternative to big-box fitness centers, the Post-Gazette reported.</li></ul>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/health/pittsburgh-wellness-trend-alcohol-pilates-SWUPKZFH2BDV7H2HP5EMU3BMNM/">Pittsburgh Post-Gazette</a> &middot; <a href="https://www.post-gazette.com/health/inclusive-gyms-pittsburgh-3UKOBNETOFF4TAS6QF5AYRUQCQ/">Pittsburgh Post-Gazette</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Around Town</h3>
+<h4 id="i-0169465638">Duquesne Offers Promise Scholars Free Tuition</h4>
+<p class="lede">Duquesne University will cover full standard undergraduate tuition for eligible Pittsburgh Promise Scholars whose families earn $100,000 or less a year, the university announced.</p>
+<p class="why"><strong>Why it matters:</strong> Qualifying Pittsburgh Public Schools graduates can now attend a private university in the city without a tuition bill.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/duquesne-university-offer-free-tuition-eligible-pittsburgh-promise-students/ET2B6QOHP5F6FBENYHUZ6IOHL4/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-2cfd21ad6e">Turnpike Tolls Rise January 3</h4>
+<p class="lede">The Pennsylvania Turnpike Commission reminded customers that toll rates increase January 3, the same day Open Road Tolling activates across the central and western regions of the state.</p>
+<p class="why"><strong>Why it matters:</strong> Western Pennsylvania drivers pay more and shift to all-electronic tolling in the same week.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/regional/pa-turnpike-to-raise-toll-rates-in-january/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-4b48d2bee5">Pittsburgh Foundation Awards $9 Million</h4>
+<p class="lede">The Pittsburgh Foundation awarded $9 million in its fall grantmaking cycle, spread across 123 grants to Pittsburgh-area nonprofits and artists.</p>
+<p class="why"><strong>Why it matters:</strong> The money reaches dozens of regional nonprofits and individual artists as they set 2027 budgets.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/pittsburgh-foundation-awards-9m-grants-dozens-organizations-during-fall-cycle/DVRIG2M7E5DVRFR5IYYM5CSEEE/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-cd8737e138">Rain and Wind Hit Travel Wednesday</h4>
+<p class="lede">Steady rain reached Western Pennsylvania by midday Wednesday with most neighborhoods near 60 degrees, and WTAE forecasters say gusts peak today east of Pittsburgh.</p>
+<p class="why"><strong>Why it matters:</strong> Drivers leaving Pittsburgh before Christmas face a wet afternoon, and a second round of wind arrives on Christmas Day.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> WPXI expects some breaks in the rain Wednesday night.</li></ul>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/impact-day-rain-today-windy-through-christmas-day/74779023">WTAE</a> &middot; <a href="https://www.wpxi.com/news/local/rainy-windy-wednesday-with-seasonably-warm-temperatures/OYK5UJQIF5D2ZNXTGTHF7ZG5CA/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-ff0d25689e">Mutual Aid Groups Fill Food Gaps</h4>
+<p class="lede">PublicSource reported Wednesday that volunteer mutual aid networks in Wilkinsburg, Swissvale, and Braddock are meeting rising demand for free meals as benefits arrive late.</p>
+<p class="why"><strong>Why it matters:</strong> Neighbor-to-neighbor food sharing now backstops households that miss food bank hours or wait on delayed SNAP and child support payments.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> &quot;Our community is such that lots of people give food,&quot; said Jennifer Gottschalk, who takes part in the group.</li></ul>
+<p class="sources">Sources: <a href="https://www.publicsource.org/pittsburgh-mutual-aid-free-meals/">PublicSource</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-54248354e6">Plum Students Raise $150,000 for Make-A-Wish</h4>
+<p class="lede">Plum High School students raised more than $150,000 in the 26th annual Make-A-Wish Telethon, TribLive reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> Dozens of students produced the broadcast themselves, turning a school project into a six-figure gift to the Make-A-Wish Foundation.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/valley-news-dispatch/plums-make-a-wish-telethon-raises-over-150000/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-c513754d6f">Armstrong Board Halts Elementary Closure Talks</h4>
+<p class="lede">The Armstrong School District board voted Tuesday night to end discussion of closing Dayton and Elderton elementary schools after parents packed a special meeting.</p>
+<p class="why"><strong>Why it matters:</strong> Both schools stay open, and the district must now find other ways to cut costs.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> Parents rallied Monday night against the consolidation plan and questioned the savings the district projected.</li></ul>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/news/armstrong-county-elementary-schools-closure-proposal/">KDKA</a> &middot; <a href="https://www.wtae.com/article/armstrong-school-district-dismisses-school-consolidation-plan/74777081">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-a47eabcd5e">West Deer Panel Rejects Manchester Heights Amendment</h4>
+<p class="lede">The West Deer Planning Commission voted Tuesday evening to recommend that township supervisors deny the latest amendment to the contested Manchester Heights housing development.</p>
+<p class="why"><strong>Why it matters:</strong> Supervisors cast the final vote, and the recommendation hands neighbors who oppose the project fresh leverage.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/valley-news-dispatch/west-deer-planning-commission-recommends-denial-of-latest-manchester-heights-development-amendment/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-597ee7991f">Highlands Families Got Absence Notices</h4>
+<p class="lede">TribLive&#x27;s editorial board asked Wednesday why Highlands School District parents received illegal-absence notices for children the district itself told to stay home during a cybersecurity threat.</p>
+<p class="why"><strong>Why it matters:</strong> Truancy notices carry fines and court referrals in Pennsylvania, so families face penalties for following district instructions.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> Highlands students returned to classrooms December 16 after nearly two weeks of remote learning triggered by cybersecurity incidents.</li></ul>
+<p class="sources">Sources: <a href="https://triblive.com/opinion/editorial-how-are-there-illegal-absences-from-highlands-cybersecurity-threat/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Events</h3>
+<h4 id="i-4b4adfa133">Grist House Hosts Merry Little Night Market</h4>
+<p class="lede">Grist House Craft Brewery in Millvale hosts a Merry Little Night Market on Wednesday with 15 local vendors, a DJ, and Christmas movies.</p>
+<p class="why"><strong>Why it matters:</strong> Last-minute shoppers get a final in-person market the night before Christmas Eve.</p>
+<ul class="axioms"><li><strong>When:</strong> Wednesday, December 23, 2026, from 6 to 10 p.m.</li><li><strong>Where:</strong> The Grist House taproom and patio, 10 E. Sherman St., Millvale.</li></ul>
+<p class="sources">Sources: <a href="https://www.pittsburghmagazine.com/pittsburgh-beer-news-2026/">Pittsburgh Magazine</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-92715ed26e">Weekend Guide Lists 14 Holiday Outings</h4>
+<p class="lede">NEXTpittsburgh published its Christmas weekend guide Wednesday with more than 14 things to do, from holiday productions and Winter Tide to Chinese food with The Muppets.</p>
+<p class="why"><strong>Why it matters:</strong> Readers hosting visiting relatives get one list of movies, music, and outings while most of the city shuts down for the holiday.</p>
+<ul class="axioms"><li><strong>When:</strong> Thursday, December 24 through Sunday, December 27, 2026.</li><li><strong>Where:</strong> Venues across Pittsburgh; the guide names the location for each listing.</li></ul>
+<p class="sources">Sources: <a href="https://nextpittsburgh.com/events/14-things-to-do-this-weekend-in-pittsburgh-dec-24-27-2026/">NEXTpittsburgh Events</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-2b778625dc">City Paper Maps Pittsburgh New Year&#x27;s Eve</h4>
+<p class="lede">Pittsburgh City Paper published its New Year&#x27;s Eve guide Wednesday, listing kid-friendly parties, a midnight spaghetti dinner, divorced dad rock, and all-night Afrobeats.</p>
+<p class="why"><strong>Why it matters:</strong> Readers without plans get one list of options eight days out, while many parties sell out in the final week.</p>
+<ul class="axioms"><li><strong>When:</strong> New Year&#x27;s Eve falls on Thursday, December 31, 2026.</li><li><strong>Where:</strong> Venues across Pittsburgh; the guide names the location for each party.</li></ul>
+<p class="sources">Sources: <a href="https://www.pghcitypaper.com/arts-entertainment-2/the-big-pittsburgh-nye-event-guide-2027/">Pittsburgh City Paper</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="sports">Sports</h2>
+<p class="team">Steelers (8-5-1)</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nfl/2026/week16/car-pit">Panthers @ Steelers</a> <span class="lbl">&middot; Sun Dec 27, 1:00 PM</span></p>
+<p class="team">Penguins (15-19)</p>
+<p class="gameline"><span class="lbl">Tue Dec 22 &middot;</span> <a class="game" href="https://plaintextsports.com/nhl/2026-12-22/buf-pit">Sabres 4 · Penguins 3 · Final</a></p>
+<p class="sub">Benson scores winner in third period, lifts Sabres to 4-3 win against Penguins</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nhl/2026-12-26/pit-car">Penguins @ Hurricanes</a> <span class="lbl">&middot; Sat Dec 26, 7:00 PM</span></p>
+<h3>Around the Teams</h3>
+<h4 id="i-dd517e4e1a">Post-Gazette Maps Simpler Plan for Howard</h4>
+<p class="lede">A Post-Gazette film study argues head coach Mike McCarthy should strip down the Steelers&#x27; struggling passing game for Will Howard, who starts Sunday against the Carolina Panthers.</p>
+<p class="why"><strong>Why it matters:</strong> Howard is the first quarterback to take his first NFL snaps in a Steelers uniform since Kenny Pickett in 2022, with a playoff berth on the line.</p>
+<ul class="axioms"><li><strong>When:</strong> Carolina visits Pittsburgh on Sunday, December 27 at 1 p.m. Eastern on FOX.</li></ul>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/steelers/steelers-film-study-will-howard-DPNRCGHYBRDVDMYFFRXJNPJ57A/">Post-Gazette Sports</a> &middot; <a href="https://www.youtube.com/shorts/o8-UlUINgQ8">Pittsburgh Steelers (YouTube)</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b78de8be5d">Penguins Sit Last in Metropolitan Division</h4>
+<p class="lede">The Post-Gazette wrote Wednesday that the Penguins hold last place in the Metropolitan Division with their toughest stretch of the schedule ahead.</p>
+<p class="why"><strong>Why it matters:</strong> The paper argues the standings are beside the point, and that the development of Rutger McGroarty and Bill Zonnon is the season&#x27;s real measure.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/penguins/penguins-playoff-odds-mcgroarty-zonnon-7O6Q65KJ7RHG5B32GWN5G6I4C4/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-afa529872d">Heyward Breaks Down Howard&#x27;s First Start</h4>
+<p class="lede">Cam Heyward and Hayden Walsh opened Wednesday&#x27;s Not Just Football with the Steelers&#x27; tie against the Baltimore Ravens and quarterback Will Howard&#x27;s first career start.</p>
+<p class="why"><strong>Why it matters:</strong> Heyward&#x27;s read comes from inside the locker room as Pittsburgh enters Sunday&#x27;s home game against the Carolina Panthers in a four-team race for the AFC&#x27;s last playoff spots.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Guest David Corenswet described playing running back John Tuggle in the film Mr. Irrelevant and bulking to 240 pounds for the role.</li></ul>
+<p class="sources">Sources: <a href="https://www.youtube.com/watch?v=1fbCB_i2320">Not Just Football with Cam Heyward</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b97435d8f5">Penguins Power Play Fails Them Again</h4>
+<p class="lede">The Post-Gazette reported that the Penguins racked up chances and won the expected-goals battle against the Buffalo Sabres on Tuesday, and their power play again delivered nothing.</p>
+<p class="why"><strong>Why it matters:</strong> A cold man advantage keeps turning solid even-strength nights into lost standings points for Pittsburgh.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/penguins/sabres-score-penguins-power-play-7KWBAWFV5JEFTD4YQRLVGVSF7M/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Team USA</h3>
+<h4 id="i-7bf5e1bf11">Reign Pursue Record Deal for Cooper</h4>
+<p class="lede">Seattle Reign is negotiating with the Kansas City Current for United States forward Michelle Cooper in what could become a record National Women&#x27;s Soccer League intra-league transfer, sources told ESPN.</p>
+<p class="why"><strong>Why it matters:</strong> A move would reshape two NWSL contenders and Cooper&#x27;s playing time six months before the 2027 Women&#x27;s World Cup.</p>
+<p class="sources">Sources: <a href="https://www.espn.com/soccer/story/_/id/50867540/seattle-reign-talks-sign-uswnt-michelle-cooper-current">ESPN Soccer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-452091b9e7">ESPN Ranks Top 50 USWNT Americans</h4>
+<p class="lede">ESPN published a ranking Wednesday of the 50 best Americans in the United States women&#x27;s national team player pool, six months before the 2027 Women&#x27;s World Cup.</p>
+<p class="why"><strong>Why it matters:</strong> The list sets a public baseline for the competition to make coach Emma Hayes&#x27;s World Cup roster.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> ESPN also ranked the 50 best women&#x27;s players in the world for 2026, using a voting panel of coaches, sporting directors, and analysts.</li></ul>
+<p class="sources">Sources: <a href="https://www.espn.com/soccer/story/_/id/50819818/uswnt-ranked-top-50-americans-2027-womens-world-cup">ESPN Soccer</a> &middot; <a href="https://www.espn.com/soccer/story/_/id/50650340/rank-best-50-women-soccer-players-world-cup-2026">ESPN Soccer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-3b27581117">Monaco Clears Balogun Exit to United</h4>
+<p class="lede">Monaco will allow United States striker Folarin Balogun to leave in January, clearing the way for Manchester United to sign him, ESPN&#x27;s Transfer Talk reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> Regular Premier League minutes would shape Balogun&#x27;s standing under new United States men&#x27;s coach Roberto Martinez.</p>
+<ul class="axioms"><li><strong>Yes, but:</strong> Manchester United sit bottom of the Premier League at Christmas, and supporters are planning another protest before Sunday&#x27;s match against Nottingham Forest.</li></ul>
+<p class="sources">Sources: <a href="https://www.espn.com/soccer/story/_/id/50865436/transfer-rumors-news-manchester-united-balogun">ESPN Soccer</a> &middot; <a href="https://www.espn.com/soccer/story/_/id/50859804/manchester-united-fans-plan-protest-nottingham-forest">ESPN Soccer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<details class="fold" id="reading">
+<summary><h2>Reading</h2></summary>
+<ul>
+<li id="i-31ea0a9d4a"><strong>Ed Zitron</strong> &mdash; <a href="https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/">The 2026 Hater&#x27;s Guide To The AI Bubble</a>. Zitron&#x27;s year-end case that the artificial-intelligence boom rests on circular financing and unsustainable spending, and that 2026 marked the bubble beginning to deflate.</li>
+<li id="i-615023cd9b"><strong>Stratechery</strong> &mdash; <a href="https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/">An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic Commerce</a>. Amazon chief executive Andy Jassy tells Ben Thompson why AI is the biggest opportunity Amazon has ever seen and what agentic commerce means in practice.</li>
+<li id="i-9efca0190e"><strong>Cal Newport</strong> &mdash; <a href="https://calnewport.com/the-internet-is-dying-maybe-thats-okay/">The Internet is Dying. Maybe That&#x27;s Okay?</a>. Responding to a viral video on the internet&#x27;s decline, Newport argues a shrinking open web may free attention for better uses.</li>
+</ul>
+</details>
+<details class="fold" id="markets">
+<summary><h2>Markets</h2></summary>
+<p class="tags">weekly average, change vs prior week</p>
+<pre class="markets">S&amp;P 500     7,142.93  <span class="up">▲ +0.3%</span>
+Dow        48,795.64  <span class="down">▼ -1.7%</span>
+Nasdaq     24,176.11  <span class="up">▲ +2.2%</span>
+WTI crude      81.48  <span class="up">▲ +3.2%</span>
+EUR/USD       1.0710  <span class="down">▼ -0.9%</span>
+GBP/USD       1.2791  <span class="down">▼ -1.2%</span>
+USD/JPY       161.76  <span class="up">▲ +0.3%</span></pre>
+</details>
+<details class="fold" id="health">
+<summary><h2>Feed Health</h2></summary>
+<p class="health">Security: 24 of 24 feeds loaded, 54 items in the 24-hour window. No recent items: Krebs on Security, CISA Advisories, Ars Technica Security, Google Online Security Blog, Cisco Talos, Google Project Zero, The DFIR Report, Kim Zetter (Zero Day), Frank on Fraud.</p>
+<p class="health">Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.</p>
+<p class="health">Business and Politics: 8 of 8 feeds loaded, 60 items in the 36-hour window.</p>
+<p class="health">Events: 3 of 3 feeds loaded, 5 items in the 120-hour window.</p>
+<p class="health">Sports media: 5 of 5 feeds loaded, 27 items in the 96-hour window.</p>
+<p class="health">Team USA: 3 of 3 feeds loaded, 33 items in the 72-hour window.</p>
+<p class="health">Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.</p>
+<p class="health">Markets (Yahoo Finance): 7 of 7 rows</p>
+<p class="health">Weather (NWS): 3 forecast periods</p>
+<p class="health">Scores (ESPN, plaintextsports): 2 teams via ESPN</p>
+<p class="health">Summaries: 3 model call(s) served by claude-opus-5 (401s of model time; $2.07 at API list price).</p>
+</details>
+</main>
+<hr>
+<footer>
+<p>Generated 2026-12-23 13:36 EST. Updated weekdays at about 7:05 AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about 8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ Markets, WSJ US Business, WSJ Politics, The Economist, FT Home, FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport. Market data from Yahoo Finance (weekly averages), weather from the National Weather Service, scores from ESPN or plaintextsports.com.</p>
+<p>Summaries are AI-generated from the linked reporting; verify details at the sources.</p>
+</footer>
+<script>
+function openTarget() {
+  var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+  var el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+  el.scrollIntoView();
+}
+addEventListener("hashchange", openTarget);
+openTarget();
+</script>
+</body></html>
