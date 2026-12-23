@@ -1,0 +1,402 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Wednesday, December 23, 2026 - 7:06 AM EST
+================================================================
+
+Attackers abuse stolen provider credentials to burrow into
+Microsoft tenants as ServiceNow and Trellix rush fixes for
+exploited zero-days.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Storm-3429 minted its own client secrets inside Entra
+  tenants, Scylla's intruder returned on deleted Jenkins
+  credentials, and the Demon Cookies kit beat Microsoft 365 MFA.
+  see: Storm-3429 Mints Own Secrets in Tenants; Attacker
+  Reenters Scylla Cloud With Deleted Credentials; Demon Cookies
+  Kit Defeats Microsoft 365 MFA
+* [TREND] CISA urged urgent patching of a ServiceNow AI Platform
+  sandbox escape as Trellix fixed three critical HX appliance
+  flaws, both already exploited as zero-days.
+  see: CISA Urges Patching of ServiceNow Zero-Day; Trellix
+  Patches Exploited HX Appliance Flaws
+* [UPDATE (new)] A hacker breached W3C through its public HTML
+  validator and copied hashed passwords, while Voya said thieves
+  took advisors' Social Security numbers.
+  see: Hacker Breaches W3C Through HTML Validator; Voya, Nestle,
+  Dicker Data Disclose Breaches
+* [UPDATE (new)] Commerce spared Megaspeed and dozens more from
+  export blacklisting, PJM's capacity auction fell 16.3
+  gigawatts short, and Trump ruled out immediate Iran strikes.
+  see: Commerce Balked at Blacklisting Chip Suppliers; PJM
+  Auction Falls 16.3 Gigawatts Short; Trump Rules Out Immediate
+  Iran Strikes
+* [UPDATE (new)] Highlands sent illegal-absence notices for a
+  closure it ordered, Armstrong's board dropped school-closing
+  talks, and West Deer's panel rejected the Manchester Heights
+  amendment.
+  see: Highlands Families Got Absence Notices; Armstrong Board
+  Halts Elementary Closure Talks; West Deer Panel Rejects
+  Manchester Heights Amendment
+
+SECURITY
+----------------------------------------------------------------
+
+1. STORM-3429 MINTS OWN SECRETS IN TENANTS
+   Data Breaches · [breach, apt, ai]
+   Microsoft said Storm-3429 created its own client secrets for
+   applications inside victim Entra ID tenants, and Ivanti shut
+   down every commercial cloud ITSM environment.
+   Why it matters: Rotating the credentials Ivanti lost will not
+   evict the attackers, who hold a separate route back into
+   mailboxes and Microsoft Graph.
+   - What to do: Audit Entra ID service principals for client
+     secrets you did not issue. Match key IDs in successful
+     sign-in logs against your own records.
+   - By the numbers: Hundreds of Ivanti customers reported
+     attempts to use the stolen integration credentials against
+     their environments.
+   - Microsoft Security Blog: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+   - The Hacker News: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
+   - Help Net Security: https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/
+
+2. VOYA, NESTLE, DICKER DATA DISCLOSE BREACHES
+   Data Breaches · [breach, cloud]
+   Voya Financial said hackers accessed two of its online
+   portals in October and stole the personal data of thousands
+   of financial advisors, including Social Security numbers.
+   Why it matters: Advisor identity records fuel account
+   takeover and tax fraud, and the week's other disclosures hit
+   the partners and directories enterprises trust.
+   - Zoom in: Dicker Data, one of Australia's largest technology
+     distributors, confirmed hackers breached its Microsoft
+     Cloud Solution Provider management environments and reached
+     several customer tenancies.
+   - Between the lines: A leaked copy of Nestle's Entra ID
+     directory exposed about 1 million employee and guest email
+     addresses and names.
+   - SecurityWeek: https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/
+   - SecurityWeek: https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/
+
+3. CISA URGES PATCHING OF SERVICENOW ZERO-DAY
+   Vulnerabilities and Exploits · [zero-day, patch]
+   CISA called for urgent patching after ServiceNow warned
+   customers that attackers exploited a critical AI Platform
+   sandbox escape in the wild as a zero-day.
+   Why it matters: Remote, unauthenticated attackers can run
+   arbitrary code on instances that hold workflow, asset, and
+   employee records for large enterprises.
+   - What to do: Apply the ServiceNow AI Platform fix now.
+     Review instance logs for script execution outside the
+     sandbox.
+   - Flashback: ServiceNow shipped fixes for three AI Platform
+     flaws last week, including a script sandbox escape rated
+     9.3 on the CVSS scale.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/
+   - SecurityWeek: https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/
+
+4. ATTACKER REENTERS SCYLLA CLOUD WITH DELETED CREDENTIALS
+   Data Breaches · [breach, cloud]
+   Incident response firm NebuSec said the Scylla Cloud intruder
+   got back in on Saturday using credentials ScyllaDB had
+   already deleted from its Jenkins build server.
+   Why it matters: The services that issued those credentials
+   still accepted them, so cleanup at the build server left the
+   door open.
+   - What to do: Revoke tokens and keys at the issuing provider,
+     then test that they fail. Deleting a secret from a build
+     server does not retire it upstream.
+   - The Hacker News: https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html
+
+5. TRELLIX PATCHES EXPLOITED HX APPLIANCE FLAWS
+   Vulnerabilities and Exploits · [zero-day, patch]
+   Trellix patched three critical vulnerabilities in its HX
+   endpoint security appliances and tied the flaws to zero-day
+   attacks.
+   Why it matters: HX appliances police endpoints across
+   enterprise fleets, so an exploited flaw hands attackers the
+   product built to catch them.
+   - Yes, but: Trellix has not said how many of the three flaws
+     attackers exploited before the fixes arrived.
+   - What to do: Update HX appliances immediately and review
+     appliance logs for unexplained administrative activity.
+   - SecurityWeek: https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/
+
+6. HACKER BREACHES W3C THROUGH HTML VALIDATOR
+   Data Breaches · [breach, vulnerability]
+   The World Wide Web Consortium reset every account password
+   after an attacker broke in through its public HTML validator
+   and copied its store of hashed passwords.
+   Why it matters: W3C accounts belong to standards engineers at
+   major browser and platform vendors, which makes the hashes a
+   credential reuse problem far beyond the organization.
+   - By the numbers: The attacker entered late last week and
+     moved through internal systems for 32 hours before W3C cut
+     off the access.
+   - What to do: Rotate any password reused from a W3C account
+     and watch for credential stuffing against related developer
+     services.
+   - The Hacker News: https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html
+
+7. DEMON COOKIES KIT DEFEATS MICROSOFT 365 MFA
+   Ransomware and Cybercrime · [phishing, identity]
+   Researchers at ZeroBEC disclosed Demon Cookies, an
+   adversary-in-the-middle phishing kit that steals Microsoft
+   365 account access even when multi-factor authentication is
+   on.
+   Why it matters: Stolen session cookies sidestep MFA, letting
+   attackers read mail and pivot through a tenant without ever
+   knowing a password.
+   - Zoom in: ZeroBEC traced the kit to a campaign it found on
+     December 11, 2026 that disguised its lure as an Adobe Sign
+     request.
+   - What to do: Move to phishing-resistant authentication and
+     alert on session tokens replayed from unfamiliar devices or
+     networks.
+   - The Hacker News: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Trump Rules Out Immediate Iran Strikes
+  President Trump said after meeting Israel's new prime
+  minister, Gadi Eisenkot, that he has no immediate plan for new
+  military action against Iran and will end annual United States
+  aid.
+  Why it matters: Oil prices fell, reversing Tuesday's gains and
+  easing the risk premium on Persian Gulf energy and shipping.
+  - The big picture: The International Energy Agency warned the
+    Iran war's energy supply shock will cast a 'dark and long
+    shadow,' with countries paying a premium for secure
+    supplies.
+  - Yes, but: A looming supply surplus will likely cap oil's
+    gains in 2027, the Wall Street Journal reported.
+  - FT World: https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1
+  - WSJ US Business: https://www.wsj.com/business/energy-oil/oil-prices-fall-as-trump-plays-down-prospect-of-imminent-military-action-against-iran-09508b52?mod=pls_whats_news_us_business_f
+  - FT World: https://www.ft.com/content/26a14a5e-391c-460f-9630-49f12b07bd8d?syn-25a6b1a6=1
+  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-supply-surplus-likely-to-limit-gains-in-2027-d4f9f77a?mod=rss_markets_main
+* PJM Auction Falls 16.3 Gigawatts Short
+  PJM Interconnection, the largest United States grid operator,
+  missed its reliability target in the latest capacity auction,
+  falling 16.3 gigawatts short and pointing to price caps as one
+  cause.
+  Why it matters: PJM runs the grid from Illinois to North
+  Carolina, including all of Pennsylvania, so the shortfall
+  raises outage risk and power costs as data centers add load.
+  - Flashback: PJM warned Monday, December 21 that new
+    generation and transmission have not kept pace with soaring
+    electricity demand.
+  - FT World: https://www.ft.com/content/46bab41b-189d-4cfc-ad69-8959df37141f?syn-25a6b1a6=1
+* Commerce Balked at Blacklisting Chip Suppliers
+  The Commerce Department last year declined to blacklist dozens
+  of companies, including Megaspeed, that an interagency panel
+  recommended for export-control violations, the Wall Street
+  Journal reported.
+  Why it matters: The delay let suspected chip-smuggling
+  channels keep buying, and it opened rifts between the agencies
+  that enforce United States export controls.
+  - What to watch: Stock futures stayed muted Wednesday after
+    Trump cast uncertainty over the chip export bill Congress
+    passed unanimously this week.
+  - WSJ World News: https://www.wsj.com/politics/national-security/commerce-balked-on-blacklisting-dozens-of-firms-including-megaspeed-611acc43?mod=rss_worldnews
+  - WSJ Markets: https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  Today: Rain Showers, high 63F.
+  Tonight: Rain Showers, low 49F.
+  Thursday: Rain Showers Likely then Cloudy, high 58F.
+
+Business:
+* Pittsburgh Uber Drivers Say Pay Shrank
+  Pittsburgh Uber drivers told the Post-Gazette their share of
+  each fare has fallen since 2014, when driver TJ Wesling says
+  he pocketed about 80% of every ride.
+  Why it matters: Drivers absorb the widening gap between what
+  riders pay and what reaches them, which shapes how many keep
+  working Pittsburgh's streets.
+  - What they're saying: Drivers describe the current economics
+    as a 'zero sum game.'
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/business/pittsburgh-uber-drivers-lower-pay-7ZBFVMMOVZFUXGV3DFY6OR3BCE/
+* Pittsburgh Wellness Scene Drops the Booze
+  The Post-Gazette reported Wednesday that dozens filled
+  Happenstance Cafe in Lawrenceville on a recent Sunday morning,
+  part of a growing alcohol-free wellness scene across
+  Pittsburgh.
+  Why it matters: Bars and breweries now compete with fitness
+  classes and nonalcoholic drinks for the same weekend spending.
+  - The big picture: Smaller gyms are opening across Allegheny
+    County that pitch a calmer, less competitive alternative to
+    big-box fitness centers, the Post-Gazette reported.
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/health/pittsburgh-wellness-trend-alcohol-pilates-SWUPKZFH2BDV7H2HP5EMU3BMNM/
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/health/inclusive-gyms-pittsburgh-3UKOBNETOFF4TAS6QF5AYRUQCQ/
+
+Around town:
+* Armstrong Board Halts Elementary Closure Talks
+  The Armstrong School District board voted Tuesday night to end
+  discussion of closing Dayton and Elderton elementary schools
+  after parents packed a special meeting.
+  Why it matters: Both schools stay open, and the district must
+  now find other ways to cut costs.
+  - Flashback: Parents rallied Monday night against the
+    consolidation plan and questioned the savings the district
+    projected.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/armstrong-county-elementary-schools-closure-proposal/
+  - WTAE: https://www.wtae.com/article/armstrong-school-district-dismisses-school-consolidation-plan/74777081
+* West Deer Panel Rejects Manchester Heights Amendment
+  The West Deer Planning Commission voted Tuesday evening to
+  recommend that township supervisors deny the latest amendment
+  to the contested Manchester Heights housing development.
+  Why it matters: Supervisors cast the final vote, and the
+  recommendation hands neighbors who oppose the project fresh
+  leverage.
+  - TribLive: https://triblive.com/local/valley-news-dispatch/west-deer-planning-commission-recommends-denial-of-latest-manchester-heights-development-amendment/
+* Highlands Families Got Absence Notices
+  TribLive's editorial board asked Wednesday why Highlands
+  School District parents received illegal-absence notices for
+  children the district itself told to stay home during a
+  cybersecurity threat.
+  Why it matters: Truancy notices carry fines and court
+  referrals in Pennsylvania, so families face penalties for
+  following district instructions.
+  - Flashback: Highlands students returned to classrooms
+    December 16 after nearly two weeks of remote learning
+    triggered by cybersecurity incidents.
+  - TribLive: https://triblive.com/opinion/editorial-how-are-there-illegal-absences-from-highlands-cybersecurity-threat/
+
+Events:
+* City Paper Maps Pittsburgh New Year's Eve
+  Pittsburgh City Paper published its New Year's Eve guide
+  Wednesday, listing kid-friendly parties, a midnight spaghetti
+  dinner, divorced dad rock, and all-night Afrobeats.
+  Why it matters: Readers without plans get one list of options
+  eight days out, while many parties sell out in the final week.
+  - When: New Year's Eve falls on Thursday, December 31, 2026.
+  - Where: Venues across Pittsburgh; the guide names the
+    location for each party.
+  - Pittsburgh City Paper: https://www.pghcitypaper.com/arts-entertainment-2/the-big-pittsburgh-nye-event-guide-2027/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-5-1)
+  Up Next · Panthers @ Steelers · Sun Dec 27, 1:00 PM
+    https://plaintextsports.com/nfl/2026/week16/car-pit
+
+Penguins (15-19)
+  Tue Dec 22 · Sabres 4 · Penguins 3 · Final
+    Benson scores winner in third period, lifts Sabres to 4-3
+    win against Penguins
+    https://plaintextsports.com/nhl/2026-12-22/buf-pit
+  Up Next · Penguins @ Hurricanes · Sat Dec 26, 7:00 PM
+    https://plaintextsports.com/nhl/2026-12-26/pit-car
+
+Around the Teams:
+* Heyward Breaks Down Howard's First Start
+  Cam Heyward and Hayden Walsh opened Wednesday's Not Just
+  Football with the Steelers' tie against the Baltimore Ravens
+  and quarterback Will Howard's first career start.
+  Why it matters: Heyward's read comes from inside the locker
+  room as Pittsburgh enters Sunday's home game against the
+  Carolina Panthers in a four-team race for the AFC's last
+  playoff spots.
+  - Zoom in: Guest David Corenswet described playing running
+    back John Tuggle in the film Mr. Irrelevant and bulking to
+    240 pounds for the role.
+  - Not Just Football with Cam Heyward: https://www.youtube.com/watch?v=1fbCB_i2320
+* Penguins Power Play Fails Them Again
+  The Post-Gazette reported that the Penguins racked up chances
+  and won the expected-goals battle against the Buffalo Sabres
+  on Tuesday, and their power play again delivered nothing.
+  Why it matters: A cold man advantage keeps turning solid
+  even-strength nights into lost standings points for
+  Pittsburgh.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/penguins/sabres-score-penguins-power-play-7KWBAWFV5JEFTD4YQRLVGVSF7M/
+
+Team USA:
+* Monaco Clears Balogun Exit to United
+  Monaco will allow United States striker Folarin Balogun to
+  leave in January, clearing the way for Manchester United to
+  sign him, ESPN's Transfer Talk reported Wednesday.
+  Why it matters: Regular Premier League minutes would shape
+  Balogun's standing under new United States men's coach Roberto
+  Martinez.
+  - Yes, but: Manchester United sit bottom of the Premier League
+    at Christmas, and supporters are planning another protest
+    before Sunday's match against Nottingham Forest.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50865436/transfer-rumors-news-manchester-united-balogun
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50859804/manchester-united-fans-plan-protest-nottingham-forest
+
+READING
+----------------------------------------------------------------
+
+* Ed Zitron -- Premium: The Hater's Guide to Supermicro
+  Zitron argues AI server maker Supermicro, one of Nvidia's
+  largest GPU customers, rests on accounting scandals and
+  circular financing that twice pushed it toward delisting.
+  https://www.wheresyoured.at/premium-the-haters-guide-to-supermicro/
+
+* Stratechery -- An Interview With Amazon CEO Andy Jassy About
+  AI Investment and Agentic Commerce
+  Amazon chief executive Andy Jassy tells Ben Thompson why AI is
+  the biggest opportunity Amazon has ever seen and what agentic
+  commerce means in practice.
+  https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/
+
+* Cal Newport -- The Internet is Dying. Maybe That's Okay?
+  Responding to a viral video on the internet's decline, Newport
+  argues a shrinking open web may free attention for better
+  uses.
+  https://calnewport.com/the-internet-is-dying-maybe-thats-okay/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,142.93  ▲ +0.3%
+Dow        48,795.64  ▼ -1.7%
+Nasdaq     24,176.11  ▲ +2.2%
+WTI crude      81.48  ▲ +3.2%
+EUR/USD       1.0710  ▼ -0.9%
+GBP/USD       1.2791  ▼ -1.2%
+USD/JPY       161.76  ▲ +0.3%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 24 of 24 feeds loaded, 54 items in the 24-hour window.
+  No recent items: Krebs on Security, CISA Advisories, Ars
+  Technica Security, Sophos News, Google Online Security Blog,
+  Cisco Talos, Graham Cluley, Google Project Zero, The DFIR
+  Report, Kim Zetter (Zero Day), Frank on Fraud.
+Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 3 of 3 feeds loaded, 4 items in the 120-hour window. No
+  recent items: NEXTpittsburgh Events, NEXTpittsburgh Arts &
+  Entertainment.
+Sports media: 5 of 5 feeds loaded, 27 items in the 96-hour
+  window.
+Team USA: 3 of 3 feeds loaded, 32 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (352s of
+  model time; $1.71 at API list price).
+
+================================================================
+Generated 2026-12-23 07:06 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================
