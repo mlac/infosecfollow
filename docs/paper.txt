@@ -1,11 +1,11 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Google found a root backdoor hiding in Debian's anacron for a year, as a leaked Adoptium key rewrote a Temurin download link.
+Google found a year-old root backdoor in Debian's anacron as a leaked Adoptium key signed an altered Temurin download link.
 
-*Edition:* Friday, December 25, 2026, 7:06 AM EST
+*Edition:* Friday, December 25, 2026, 10:06 AM EST
 
-*Inside:* 6 security, 8 business and local, 3 sports, 2 reading.
+*Inside:* 10 security, 12 business and local, 5 sports, 2 reading.
 
 *1 big thing:* Google Uncovers Root Backdoor in Anacron
 
@@ -14,15 +14,15 @@ Tap right for the next story, left to go back.
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Attackers hit open-source plumbing: a root backdoor in anacron, a leaked Adoptium key that repointed Temurin downloads, and a zero-day breach at ScyllaDB.
+*Trend:* Attackers keep hitting build pipelines: a root backdoor in Debian's anacron, a leaked Adoptium key repointing Temurin downloads, and a zero-day inside ScyllaDB's CI.
 
-*Trend:* Offense goes commercial and automated as the Pentagon buys private hacking help, banks absorb AI-assisted attacks, and Zitron calls the AI boom a bubble.
+*Trend:* A Russian-language operator used AI pen-testing tools to poison five download sites, while bankers say AI-assisted hacking has been democratized as breaches soar.
 
-*New:* Apple patched CVE-2026-114015, which let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.
+*New:* Casio said a Yotpo breach exposed 1.35 million customer records, and MoneyGram paid New York $5 million over its 2024 attack.
 
-*New:* Lazarus rebuilt its BLINDINGCAN backdoor with X25519 key agreement and ChaCha20, found on a machine in Japan in November 2026.
+*Trend:* Certificate trust keeps failing: Abhinav Agarwal bypassed wolfSSL client cert checks three ways, and Apple patched an AirDrop impersonation flaw, CVE-2026-114015.
 
-*New:* Christmas Day brings morning snow and 40 mph gusts to Western Pennsylvania, while Big Guys Pizza and other shops hand out free pizzas.
+*New:* Pennsylvania AG Dave Sunday joined the FTC suit against Roblox over child safety, as 40 mph gusts whipped Western Pennsylvania on Christmas.
 
 SECURITY | SUPPLY CHAIN SECURITY
 Google Uncovers Root Backdoor in Anacron
@@ -34,6 +34,19 @@ Google security researcher Charlie Schaezlein disclosed a backdoor inserted into
 *Zoom in:* Affected releases run 2.3-46 through 2.3-53. Anacron schedules jobs on machines that do not run continuously, so it reaches desktops and laptops widely.
 
 *What to do:* Check the installed anacron version against that range and update once distributions publish clean packages.
+
+Sources: The Hacker News
+
+SECURITY | SUPPLY CHAIN SECURITY
+Leaked Adoptium Key Signs Altered Temurin Listing
+
+A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.
+
+*Why it matters:* The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.
+
+*When:* The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked.
+
+*What to do:* Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums.
 
 Sources: The Hacker News
 
@@ -50,16 +63,16 @@ Security firm Calif reported that CVE-2026-114015 let a nearby attacker pose as 
 
 Sources: The Hacker News
 
-SECURITY | SUPPLY CHAIN SECURITY
-Leaked Adoptium Key Signs Altered Temurin Listing
+SECURITY | VULNERABILITIES AND EXPLOITS
+Researcher Bypasses wolfSSL Client Certificate Checks
 
-A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.
+Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.
 
-*Why it matters:* The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.
+*Why it matters:* Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.
 
-*When:* The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked.
+*Zoom in:* An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted.
 
-*What to do:* Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums.
+*What to do:* Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds.
 
 Sources: The Hacker News
 
@@ -98,6 +111,39 @@ The Record reported Thursday that the Pentagon is turning to private companies t
 
 Sources: The Record
 
+SECURITY | SUPPLY CHAIN SECURITY
+Attacker Hijacks Five Download Sites With AI
+
+A Russian-language operator used an AI-powered penetration testing tool to compromise five gaming and software download sites and replace legitimate downloads with remote access malware.
+
+*Why it matters:* Visitors to Vimm's Lair, MyRealGames, and Ziperto installed files that hand the attacker control of their Windows computers.
+
+*What to do:* Scan any Windows host that pulled software from those sites and hunt for remote access traffic.
+
+Sources: The Hacker News
+
+SECURITY | POLICY AND REGULATION
+MoneyGram Pays $5 Million Over Breach
+
+MoneyGram agreed to a $5 million settlement with New York's Department of Financial Services, which said the payment company violated several cybersecurity regulations before its 2024 attack.
+
+*Why it matters:* State financial regulators keep charging companies for control gaps that predate an intrusion, so compliance evidence now carries the same weight as incident response.
+
+*What they're saying:* MoneyGram said it is pleased to have resolved the lawsuit.
+
+Sources: The Record
+
+SECURITY | DATA BREACHES
+Casio Says Yotpo Breach Exposed 1.35 Million
+
+Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to 1.35 million of its customers.
+
+*Why it matters:* One supplier breach reaches every brand plugged into it, and Casio carries the notification duty for records it never held.
+
+*What to do:* Inventory which marketing and analytics vendors hold customer records, and write breach notification terms into those contracts.
+
+Sources: BleepingComputer
+
 BUSINESS AND POLITICS
 Cuba Drills for Possible U.S. Strike
 
@@ -121,6 +167,28 @@ The Financial Times reported Friday that banks are under especially intense fire
 Sources: FT World, WSJ World News
 
 PITTSBURGH BUSINESS
+Health Report Details Molly O's Violations
+
+WPXI reported Friday on an Allegheny County Health Department report cataloging the violations inspectors found at Molly O's Bar and Grill when police served a search warrant this week.
+
+*Why it matters:* The report documents what regulators found inside a business that drew crowds for years, and it supports the county's case to keep the doors closed.
+
+*Flashback:* Pennsylvania State Police shut the bar Monday after executing a warrant for illegal alcohol sales and gambling. The county said it had run without a valid health permit since 2012.
+
+Sources: WPXI
+
+PITTSBURGH BUSINESS
+Pittsburgh Magazine Lists 10 Job Openings
+
+Pittsburgh Magazine published its weekly job board Friday, led by an opening for the magazine's own editor at its Washington's Landing office.
+
+*Why it matters:* Job seekers across the region get a fresh list of 10 openings during the slowest hiring week of the year.
+
+*Zoom in:* The editor post is full-time management work. Pittsburgh Magazine wants a journalism degree and 10 years of publication editing and management experience.
+
+Sources: Pittsburgh Magazine
+
+PITTSBURGH BUSINESS
 Joe's Rusty Nail Closes in Bellevue
 
 Bellevue Borough handed owner Joe Elbicki a surprise proclamation Thursday on the final day of business at Joe's Rusty Nail, WPXI reported.
@@ -141,9 +209,27 @@ The Post-Gazette reported Friday that Pittsburgh-area high school seniors are ap
 Sources: Pittsburgh Post-Gazette
 
 AROUND TOWN
+Pennsylvania Attorney General Sues Roblox
+
+Pennsylvania Attorney General Dave Sunday joined the Federal Trade Commission and the Utah Office of the Attorney General in a lawsuit alleging Roblox failed to protect children on its platform.
+
+*Why it matters:* Pennsylvania families with children on Roblox now have the state's top law enforcement officer pressing the gaming company to change how it polices accounts.
+
+Sources: WPXI
+
+AROUND TOWN
+Spotlight PA Charts Legislature's Top Pay
+
+Spotlight PA traced Friday how Pennsylvania's General Assembly became one of the best-paid state legislatures in the nation.
+
+*Why it matters:* Pennsylvania taxpayers fund those salaries, and the pay scale shapes who can afford to serve in Harrisburg.
+
+Sources: Pittsburgh Post-Gazette
+
+AROUND TOWN
 Snow and Wind Hit Christmas Day
 
-WTAE forecasters say morning snow showers and peak wind gusts of 35 to 40 mph will run across Western Pennsylvania through Friday afternoon.
+WTAE forecasters say snow showers have ended and peak wind gusts of 35 to 40 mph will continue across Western Pennsylvania through Friday afternoon.
 
 *Why it matters:* Gusts and slick spots complicate Christmas travel in a region already caught in a national storm that canceled more than 700 flights Thursday.
 
@@ -197,6 +283,26 @@ Scoreboard
 *Steelers (8-5-1):* Next: Panthers @ Steelers, Sun Dec 27, 1:00 PM.
 
 *Penguins (15-19):* Next: Penguins @ Hurricanes, Sat Dec 26, 7:00 PM.
+
+AROUND THE TEAMS
+Molinari Keeps Covering Penguins Through Cancer
+
+Hall of Fame hockey writer Dave Molinari told the Post-Gazette he keeps covering the Penguins while being treated for lung cancer, which he first noticed as wheezing in late May.
+
+*Why it matters:* Molinari is one of the longest-serving voices on the Penguins beat, and he remains in the press box through treatment.
+
+Sources: Post-Gazette Sports
+
+AROUND THE TEAMS
+Payton Wilson Nears Steelers History
+
+The Post-Gazette reported Friday that Steelers linebacker Payton Wilson is closing in on a place in franchise history after growing into a leader on defense.
+
+*Why it matters:* Wilson carries a bigger share of the defense as Pittsburgh prepares to host the Carolina Panthers on Sunday.
+
+*Flashback:* Wilson said he first believed he could reach the NFL after his first start at Orange High School in Hillsborough, North Carolina, in the 2014 state playoffs.
+
+Sources: Post-Gazette Sports
 
 AROUND THE TEAMS
 Hoge Breaks Down Panthers Offense

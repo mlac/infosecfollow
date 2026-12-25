@@ -1,0 +1,457 @@
+================================================================
+INFOSECFOLLOW -- security, markets, business, pittsburgh
+Friday, December 25, 2026 - 10:06 AM EST
+================================================================
+
+Google found a year-old root backdoor in Debian's anacron as a
+leaked Adoptium key signed an altered Temurin download link.
+
+Quiet day: only 56 security items in the last 48 hours.
+
+CONTENTS: Emerging Trends and Key Updates | Security | Business
+and Politics | Pittsburgh | Sports | Reading | Markets | Feed
+Health
+
+EMERGING TRENDS AND KEY UPDATES
+----------------------------------------------------------------
+* [TREND] Attackers keep hitting build pipelines: a root
+  backdoor in Debian's anacron, a leaked Adoptium key repointing
+  Temurin downloads, and a zero-day inside ScyllaDB's CI.
+  see: Google Uncovers Root Backdoor in Anacron; Leaked Adoptium
+  Key Signs Altered Temurin Listing; ScyllaDB Breach Exposes
+  Source Code, Customer Data
+* [TREND] A Russian-language operator used AI pen-testing tools
+  to poison five download sites, while bankers say AI-assisted
+  hacking has been democratized as breaches soar.
+  see: Attacker Hijacks Five Download Sites With AI; Banks
+  Absorb AI-Assisted Hacking Onslaught
+* [UPDATE (new)] Casio said a Yotpo breach exposed 1.35 million
+  customer records, and MoneyGram paid New York $5 million over
+  its 2024 attack.
+  see: Casio Says Yotpo Breach Exposed 1.35 Million; MoneyGram
+  Pays $5 Million Over Breach
+* [TREND] Certificate trust keeps failing: Abhinav Agarwal
+  bypassed wolfSSL client cert checks three ways, and Apple
+  patched an AirDrop impersonation flaw, CVE-2026-114015.
+  see: Researcher Bypasses wolfSSL Client Certificate Checks;
+  Apple Patches iOS AirDrop Certificate Flaw
+* [UPDATE (new)] Pennsylvania AG Dave Sunday joined the FTC suit
+  against Roblox over child safety, as 40 mph gusts whipped
+  Western Pennsylvania on Christmas.
+  see: Pennsylvania Attorney General Sues Roblox; Snow and Wind
+  Hit Christmas Day
+* [UPDATE (new)] Payton Wilson nears Steelers franchise history,
+  while Hall of Fame writer Dave Molinari keeps covering the
+  Penguins through lung cancer treatment.
+  see: Payton Wilson Nears Steelers History; Molinari Keeps
+  Covering Penguins Through Cancer
+
+SECURITY
+----------------------------------------------------------------
+
+1. GOOGLE UNCOVERS ROOT BACKDOOR IN ANACRON
+   Supply Chain Security · [supply-chain, backdoor, linux]
+   Google security researcher Charlie Schaezlein disclosed a
+   backdoor inserted into Debian's anacron in December 2025 that
+   runs a small preselected payload with root privileges.
+   Why it matters: The change sat undetected in builds shipped
+   with Ubuntu and Debian for a year, handing attackers root on
+   every host that installed it.
+   - Zoom in: Affected releases run 2.3-46 through 2.3-53.
+     Anacron schedules jobs on machines that do not run
+     continuously, so it reaches desktops and laptops widely.
+   - What to do: Check the installed anacron version against
+     that range and update once distributions publish clean
+     packages.
+   - The Hacker News: https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html
+
+2. LEAKED ADOPTIUM KEY SIGNS ALTERED TEMURIN LISTING
+   Supply Chain Security · [supply-chain, code-signing]
+   A bot account belonging to Eclipse Adoptium repointed the
+   marketplace download link for a Linux build of Eclipse
+   Temurin 17 to an outside web host for four minutes.
+   Why it matters: The altered listing carried fresh signatures
+   that verify against the project's marketplace signing key, so
+   routine verification would pass a swapped Java development
+   kit.
+   - When: The swap happened December 24, 2026, hours after the
+     signing key and other continuous integration secrets
+     leaked.
+   - What to do: Audit any Temurin 17 Linux build pulled from
+     the marketplace on December 24, 2026 against project
+     checksums.
+   - The Hacker News: https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html
+
+3. APPLE PATCHES IOS AIRDROP CERTIFICATE FLAW
+   Vulnerabilities and Exploits · [zero-day, patch, mobile]
+   Security firm Calif reported that CVE-2026-114015 let a
+   nearby attacker pose as an iPhone's owner over AirDrop and
+   push a file that opened without a tap.
+   Why it matters: Phones configured to receive files only from
+   contacts still accepted the transfer, so that setting offered
+   users no protection.
+   - What to do: Install iOS 27.3.1, which Apple shipped Monday,
+     on every managed iPhone and iPad.
+   - Between the lines: Apple's advisory for the fix described
+     only a risk of traffic interception, understating the file
+     delivery path Calif demonstrated.
+   - The Hacker News: https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html
+
+4. RESEARCHER BYPASSES WOLFSSL CLIENT CERTIFICATE CHECKS
+   Vulnerabilities and Exploits · [patch, tls]
+   Security researcher Abhinav Agarwal disclosed three ways to
+   defeat client certificate authentication in wolfSSL, the TLS
+   library used by servers and embedded devices, all now
+   patched.
+   Why it matters: Client certificates gate access to many
+   embedded and machine-to-machine systems, so a bypass hands an
+   attacker the identity those systems trust.
+   - Zoom in: An nginx server that rejected a client's
+     certificate accepted that client's next request, because
+     the failed first attempt changed which certificate
+     authorities the server trusted.
+   - What to do: Move wolfSSL deployments to the patched
+     release. No CVE identifiers exist to track these fixes in
+     vulnerability feeds.
+   - The Hacker News: https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html
+
+5. LAZARUS REWRITES BLINDINGCAN BACKDOOR FOR JAPAN ATTACK
+   Nation-State Activity · [apt, malware, north-korea]
+   Researchers found a rebuilt BLINDINGCAN backdoor from North
+   Korea's Lazarus Group on a machine in Japan in November 2026,
+   now using X25519 key agreement and ChaCha20 encryption.
+   Why it matters: The operators rewrote the code from scratch
+   while keeping old command and response formats, so detections
+   tuned to earlier builds miss the new generation.
+   - Zoom in: The build ships tooling that decrypts saved Chrome
+     and Edge passwords, and it uses LZMA compression.
+   - What to do: Rotate browser-stored credentials on any
+     suspect host and retune BLINDINGCAN signatures to behavior
+     rather than code.
+   - The Hacker News: https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html
+
+6. SCYLLADB BREACH EXPOSES SOURCE CODE, CUSTOMER DATA
+   Data Breaches · [breach, zero-day, supply-chain]
+   ScyllaDB said a threat actor exploited a zero-day
+   vulnerability to reach its development, continuous
+   integration, and production environments, exposing customer
+   data and source code.
+   Why it matters: A build pipeline compromise at a database
+   vendor puts every downstream ScyllaDB Cloud customer at risk
+   of tampered releases.
+   - What to watch: ScyllaDB has not named the flaw the attacker
+     exploited or said whether it sat in third-party software.
+   - SecurityWeek: https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/
+
+7. PENTAGON HIRES PRIVATE SECTOR FOR OFFENSIVE CYBER
+   Policy and Regulation · [policy, offensive-security]
+   The Record reported Thursday that the Pentagon is turning to
+   private companies to bolster its offensive cyber capabilities
+   under the Trump administration.
+   Why it matters: A bigger commercial market for offensive
+   talent raises the odds that enterprises face state-grade
+   tooling built by contractors.
+   - Flashback: Previous administrations held back on offensive
+     operations for fear of geopolitical blowback and escalation
+     between nation-states.
+   - The Record: https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking
+
+8. ATTACKER HIJACKS FIVE DOWNLOAD SITES WITH AI
+   Supply Chain Security · [ai, malware, supply-chain]
+   A Russian-language operator used an AI-powered penetration
+   testing tool to compromise five gaming and software download
+   sites and replace legitimate downloads with remote access
+   malware.
+   Why it matters: Visitors to Vimm's Lair, MyRealGames, and
+   Ziperto installed files that hand the attacker control of
+   their Windows computers.
+   - What to do: Scan any Windows host that pulled software from
+     those sites and hunt for remote access traffic.
+   - The Hacker News: https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html
+
+9. MONEYGRAM PAYS $5 MILLION OVER BREACH
+   Policy and Regulation · [policy, breach]
+   MoneyGram agreed to a $5 million settlement with New York's
+   Department of Financial Services, which said the payment
+   company violated several cybersecurity regulations before its
+   2024 attack.
+   Why it matters: State financial regulators keep charging
+   companies for control gaps that predate an intrusion, so
+   compliance evidence now carries the same weight as incident
+   response.
+   - What they're saying: MoneyGram said it is pleased to have
+     resolved the lawsuit.
+   - The Record: https://therecord.media/moneygram-new-york-state-5-million-settlement
+
+10. CASIO SAYS YOTPO BREACH EXPOSED 1.35 MILLION
+   Data Breaches · [breach, third-party]
+   Casio confirmed that a data breach at its third-party service
+   provider Yotpo exposed information belonging to 1.35 million
+   of its customers.
+   Why it matters: One supplier breach reaches every brand
+   plugged into it, and Casio carries the notification duty for
+   records it never held.
+   - What to do: Inventory which marketing and analytics vendors
+     hold customer records, and write breach notification terms
+     into those contracts.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/
+
+BUSINESS AND POLITICS
+----------------------------------------------------------------
+* Cuba Drills for Possible U.S. Strike
+  Cuba sounded air-raid sirens and ran school drills this week
+  as congressional Democrats said Thursday they will oppose any
+  United States military action against the island.
+  Why it matters: A strike would open a second front for
+  Washington while President Trump brokers a Ukraine truce, and
+  it would split Congress along party lines.
+  - The big picture: Cubans face blackouts and food shortages
+    under a United States energy blockade. Some on the island
+    told the Wall Street Journal they are optimistic about
+    intervention.
+  - WSJ World News: https://www.wsj.com/world/americas/cuba-is-bracing-for-possible-u-s-strike-with-air-raid-sirens-and-school-drills-9e4cc346?mod=rss_worldnews
+  - FT World: https://www.ft.com/content/dac1d333-9042-486a-9dfe-6a31e3aacdf1?syn-25a6b1a6=1
+  - WSJ Politics: https://www.wsj.com/politics/policy/is-trump-going-to-invade-cuba-ce157fa1?mod=rss_socialpoliticsfeed
+* Banks Absorb AI-Assisted Hacking Onslaught
+  The Financial Times reported Friday that banks are under
+  especially intense fire from artificial-intelligence-assisted
+  attacks, with practitioners saying hacking has been
+  democratized as corporate breaches soar.
+  Why it matters: Financial institutions draw the heaviest fire
+  because they hold the money, lifting fraud losses, insurance
+  costs, and operational risk heading into 2027.
+  - What to watch: NATO and the European Union are racing to
+    shield the bloc's energy grid from cyberattack and sabotage
+    after Russia's strikes on Ukraine.
+  - FT World: https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b?syn-25a6b1a6=1
+  - WSJ World News: https://www.wsj.com/world/europe/europe-races-to-guard-its-energy-grid-from-attack-a090d2c3?mod=rss_worldnews
+
+PITTSBURGH
+----------------------------------------------------------------
+
+Weather:
+  Christmas Day: Chance Snow Showers, high 32F.
+  Tonight: Mostly Clear, low 29F.
+  Saturday: Partly Sunny, high 45F.
+
+Business:
+* Health Report Details Molly O's Violations
+  WPXI reported Friday on an Allegheny County Health Department
+  report cataloging the violations inspectors found at Molly O's
+  Bar and Grill when police served a search warrant this week.
+  Why it matters: The report documents what regulators found
+  inside a business that drew crowds for years, and it supports
+  the county's case to keep the doors closed.
+  - Flashback: Pennsylvania State Police shut the bar Monday
+    after executing a warrant for illegal alcohol sales and
+    gambling. The county said it had run without a valid health
+    permit since 2012.
+  - WPXI: https://www.wpxi.com/news/local/health-department-report-details-violations-found-pittsburgh-bar-shut-down-after-search-warrant/CEQXE63SFRHLBGHBMSWRZLGH7Q/
+* Pittsburgh Magazine Lists 10 Job Openings
+  Pittsburgh Magazine published its weekly job board Friday, led
+  by an opening for the magazine's own editor at its
+  Washington's Landing office.
+  Why it matters: Job seekers across the region get a fresh list
+  of 10 openings during the slowest hiring week of the year.
+  - Zoom in: The editor post is full-time management work.
+    Pittsburgh Magazine wants a journalism degree and 10 years
+    of publication editing and management experience.
+  - Pittsburgh Magazine: https://www.pittsburghmagazine.com/looking-for-work-10-new-job-openings-in-pittsburgh-this-week/
+* Joe's Rusty Nail Closes in Bellevue
+  Bellevue Borough handed owner Joe Elbicki a surprise
+  proclamation Thursday on the final day of business at Joe's
+  Rusty Nail, WPXI reported.
+  Why it matters: The closing takes a longtime restaurant off
+  Bellevue's business district and ends a gathering spot for its
+  regulars.
+  - WPXI: https://www.wpxi.com/news/local/bellevue-borough-recognizes-long-time-restaurant-owner-his-closing-day/Q3FSOHAK35AOLGMVAZY5JGEU64/
+* Colleges Chase Cost-Wary Pittsburgh Seniors
+  The Post-Gazette reported Friday that Pittsburgh-area high
+  school seniors are applying to more colleges and paying more
+  in application fees as the enrollment cliff arrives.
+  Why it matters: A shrinking pool of 18-year-olds pushes
+  regional colleges to discount tuition and recruit harder,
+  while families carry higher costs just to apply.
+  - Between the lines: Today's applicants weigh price more
+    heavily than their parents or even their older siblings did,
+    the Post-Gazette found.
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/education/higher-ed/enrollment-cliff-college-applications-pittsburgh-CJOKJAXFZBGW5KRU3GTB36BW5Y/
+
+Around town:
+* Pennsylvania Attorney General Sues Roblox
+  Pennsylvania Attorney General Dave Sunday joined the Federal
+  Trade Commission and the Utah Office of the Attorney General
+  in a lawsuit alleging Roblox failed to protect children on its
+  platform.
+  Why it matters: Pennsylvania families with children on Roblox
+  now have the state's top law enforcement officer pressing the
+  gaming company to change how it polices accounts.
+  - WPXI: https://www.wpxi.com/news/local/pennsylvania-ag-joins-lawsuit-alleging-roblox-has-failed-protect-kids-predators/IJYYAIL3CFHC3JPKTQHJETTI4E/
+* Spotlight PA Charts Legislature's Top Pay
+  Spotlight PA traced Friday how Pennsylvania's General Assembly
+  became one of the best-paid state legislatures in the nation.
+  Why it matters: Pennsylvania taxpayers fund those salaries,
+  and the pay scale shapes who can afford to serve in
+  Harrisburg.
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/politics/pennsylvania/pennsylvaina-legislature-salary-XMD6UU56C5HYDBPYQQXBWMMCNM/
+* Snow and Wind Hit Christmas Day
+  WTAE forecasters say snow showers have ended and peak wind
+  gusts of 35 to 40 mph will continue across Western
+  Pennsylvania through Friday afternoon.
+  Why it matters: Gusts and slick spots complicate Christmas
+  travel in a region already caught in a national storm that
+  canceled more than 700 flights Thursday.
+  - By the numbers: Localized snow accumulations could reach an
+    inch in spots, WPXI reported.
+  - WTAE: https://www.wtae.com/article/christmas-impact-day-morning-snow-windy-all-day/74793330
+  - WPXI: https://www.wpxi.com/weather/christmas-morning-will-start-with-gusty-winds-scattered-snow-showers/UK4GN5LK3RHU7M2C3YGRF62Z6M/
+  - WTAE: https://www.wtae.com/article/winter-storm-flooding-outages-northeast-disrupt-flights-nationwide/74792864
+* Butler Schools' Top Officer Draws Minions
+  James Green, the top police officer for the Butler Area School
+  District, works at an easel in Broad Street Elementary's
+  foyer, drawing Minions and Goofy to engage students.
+  Why it matters: The approach gives Butler Area a model for
+  school policing built on trust with elementary students.
+  - Zoom in: Second grader Harmony Scott peered over Green's
+    shoulder in November as he finished a smiling Minion
+    drawing, the Post-Gazette reported.
+  - Pittsburgh Post-Gazette: https://www.post-gazette.com/western-pennsylvania/james-green-art-butler-area-broad-street-elementary-YDECGPSQIZCO5CSZFDQ6LNCPYI/
+
+Events:
+* Pizzerias Give Away Free Christmas Pizzas
+  Several pizza shops across western Pennsylvania, including Big
+  Guys Pizza, are handing out free pizzas Friday to anyone
+  hungry or looking for company.
+  Why it matters: Anyone without a holiday meal or a table can
+  get a hot one today at no cost.
+  - When: Christmas Day, Friday, December 25.
+  - WTAE: https://www.wtae.com/article/big-guy-pizza-free-pizza-christmas/74792295
+  - WPXI: https://www.wpxi.com/news/local/big-guys-pizza-giving-away-free-pizzas-christmas-day/RPQW7CR7WBCAJDXI2XPC5MOOBQ/
+* Antonio Brown Returns as Stand-Up Comic
+  Former Steelers receiver Antonio Brown plans a return to
+  Pittsburgh as a stand-up comedian, TribLive reported Thursday.
+  Why it matters: Fans get a chance to see one of the
+  franchise's most polarizing stars back in the city, this time
+  on a comedy stage.
+  - TribLive: https://triblive.com/sports/steelers-legend-antonio-brown-plans-return-to-pittsburgh-as-a-stand-up-comedian/
+
+SPORTS
+----------------------------------------------------------------
+
+Steelers (8-5-1)
+  Up Next · Panthers @ Steelers · Sun Dec 27, 1:00 PM
+    https://plaintextsports.com/nfl/2026/week16/car-pit
+
+Penguins (15-19)
+  Up Next · Penguins @ Hurricanes · Sat Dec 26, 7:00 PM
+    https://plaintextsports.com/nhl/2026-12-26/pit-car
+
+Around the Teams:
+* Molinari Keeps Covering Penguins Through Cancer
+  Hall of Fame hockey writer Dave Molinari told the Post-Gazette
+  he keeps covering the Penguins while being treated for lung
+  cancer, which he first noticed as wheezing in late May.
+  Why it matters: Molinari is one of the longest-serving voices
+  on the Penguins beat, and he remains in the press box through
+  treatment.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/penguins/dave-molinari-cancer-penguins-nhl-ZP4IGSLW6BBXLALBVWKDF2KHVA/
+* Payton Wilson Nears Steelers History
+  The Post-Gazette reported Friday that Steelers linebacker
+  Payton Wilson is closing in on a place in franchise history
+  after growing into a leader on defense.
+  Why it matters: Wilson carries a bigger share of the defense
+  as Pittsburgh prepares to host the Carolina Panthers on
+  Sunday.
+  - Flashback: Wilson said he first believed he could reach the
+    NFL after his first start at Orange High School in
+    Hillsborough, North Carolina, in the 2014 state playoffs.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/steelers/steelers-payton-wilson-OK7DWIG5VFGQPCFSTMMHJYLHKI/
+* Hoge Breaks Down Panthers Offense
+  Merril Hoge dissected the Carolina Panthers offense on the
+  Steelers' Playbook show Thursday, laying out the challenge it
+  creates for Pittsburgh's defense.
+  Why it matters: The breakdown previews the unit Pittsburgh
+  must stop Sunday while its own offense breaks in a new
+  starting quarterback.
+  - When: Carolina at Pittsburgh kicks off Sunday, December 27,
+    at 1 p.m. ET on FOX.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=MRfI-xHe_8w
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/shorts/ecmMIjjbCfM
+* Bruener Is Steelers' Man of the Year Nominee
+  The Steelers released a Forging Steel episode Friday on Carson
+  Bruener, the team's Walter Payton NFL Man of the Year nominee,
+  and his My Cause My Cleats initiative.
+  Why it matters: Each club nominates one player for the
+  league's top community service honor, and Bruener carries
+  Pittsburgh's case.
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=Ltvvt7GY0r4
+
+Team USA:
+* ESPN Calls Martinez Hire a Risk
+  ESPN argued Friday that United States Soccer gambled in hiring
+  Roberto Martinez, saying he must do three things as men's
+  national team coach he has never done before.
+  Why it matters: Martinez took the job after Mauricio
+  Pochettino left for Manchester United, and he holds the full
+  2030 World Cup cycle to prove the choice.
+  - ESPN Soccer: https://www.espn.com/soccer/story/_/id/50869812/usmnt-coach-roberto-martnez-risky-analysis-portugal
+
+READING
+----------------------------------------------------------------
+
+* Ed Zitron -- The 2026 Hater's Guide To The AI Bubble
+  Zitron's year-end guide argues the artificial intelligence
+  boom is a bubble, cataloging the financial engineering and
+  weak underlying economics he says will bring it down.
+  https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/
+
+* Stratechery -- An Interview With Amazon CEO Andy Jassy About
+  AI Investment and Agentic Commerce
+  Ben Thompson interviews Amazon chief executive Andy Jassy on
+  building AWS, why artificial intelligence is Amazon's biggest
+  opportunity ever, and what agentic commerce actually means.
+  https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/
+
+MARKETS (weekly average, change vs prior week)
+----------------------------------------------------------------
+S&P 500     7,355.59  ▲ +4.7%
+Dow        49,960.26  ▲ +3.2%
+Nasdaq     24,973.51  ▲ +5.9%
+WTI crude      81.95  ▲ +4.9%
+EUR/USD       1.0699  ▼ -0.4%
+GBP/USD       1.2780  ▼ -0.6%
+USD/JPY       161.66  = -0.0%
+
+FEED HEALTH
+----------------------------------------------------------------
+Security: 24 of 24 feeds loaded, 56 items in the 48-hour window.
+  No recent items: Krebs on Security, CISA Advisories, Ars
+  Technica Security, Sophos News, Google Online Security Blog,
+  Cisco Talos, Google Project Zero, The DFIR Report, Kim Zetter
+  (Zero Day), Frank on Fraud, Wired Security.
+Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.
+Business and Politics: 8 of 8 feeds loaded, 60 items in the
+  36-hour window.
+Events: 3 of 3 feeds loaded, 2 items in the 120-hour window.
+Sports media: 5 of 5 feeds loaded, 30 items in the 96-hour
+  window.
+Team USA: 3 of 3 feeds loaded, 28 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 12 items in the 336-hour window.
+Markets (Yahoo Finance): 7 of 7 rows
+Weather (NWS): 3 forecast periods
+Scores (ESPN, plaintextsports): 2 teams via ESPN
+Summaries: 3 model call(s) served by claude-opus-5 (343s of
+  model time; $1.81 at API list price).
+
+================================================================
+Generated 2026-12-25 10:06 EST. Updated weekdays at about 7:05
+AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
+8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
+feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports
+beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ
+Markets, WSJ US Business, WSJ Politics, The Economist, FT Home,
+FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport.
+Markets from Yahoo Finance, weather from the NWS, scores from
+ESPN or plaintextsports.com. Summaries are AI-generated from the
+linked reporting; verify at the sources.
+================================================================

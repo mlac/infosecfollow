@@ -1,23 +1,23 @@
 {
   "date": "2026-12-25",
-  "headline": "Google found a root backdoor hiding in Debian's anacron for a year, as a leaked Adoptium key rewrote a Temurin download link.",
+  "headline": "Google found a year-old root backdoor in Debian's anacron as a leaked Adoptium key signed an altered Temurin download link.",
   "emerging_trends": [
     {
-      "text": "Attackers keep hitting the trusted plumbing of open source, from a root backdoor in anacron to a leaked Eclipse Adoptium signing key.",
+      "text": "Attackers keep aiming at build systems and signing keys, from the anacron backdoor to ScyllaDB's continuous integration environment, turning trusted distribution channels into malware delivery.",
       "topic_title": "Google Uncovers Root Backdoor in Anacron",
-      "link_phrase": "anacron",
+      "link_phrase": "anacron backdoor",
       "_anchor": "trend-1"
     },
     {
-      "text": "Certificate checks are failing in the field, as three wolfSSL client authentication bypasses and an iOS AirDrop flaw let attackers impersonate trusted parties.",
-      "topic_title": "Apple Patches iOS AirDrop Certificate Flaw",
-      "link_phrase": "AirDrop",
+      "text": "Operators now lean on AI penetration testing tools to break into legitimate download sites like Vimm's Lair, putting state-grade capability within reach of lone criminals.",
+      "topic_title": "Attacker Hijacks Five Download Sites With AI",
+      "link_phrase": "Vimm's Lair",
       "_anchor": "trend-2"
     },
     {
-      "text": "Offensive capability is going commercial and automated, as the Pentagon buys private hacking help and AI-found flaws leave insurers arguing over breach risk.",
-      "topic_title": "Pentagon Hires Private Sector for Offensive Cyber",
-      "link_phrase": "Pentagon",
+      "text": "Third-party vendors keep spilling their clients' data, and Casio confirmed that a breach at Yotpo exposed 1.35 million of its customer records.",
+      "topic_title": "Casio Says Yotpo Breach Exposed 1.35 Million",
+      "link_phrase": "Yotpo",
       "_anchor": "trend-3"
     }
   ],
@@ -52,6 +52,34 @@
       "_anchor": "i-ed64ef5091"
     },
     {
+      "title": "Leaked Adoptium Key Signs Altered Temurin Listing",
+      "area": "Supply Chain Security",
+      "latest_developments": "A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.",
+      "why_it_matters": "The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.",
+      "details": [
+        {
+          "label": "When",
+          "text": "The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked."
+        },
+        {
+          "label": "What to do",
+          "text": "Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums."
+        }
+      ],
+      "tags": [
+        "supply-chain",
+        "code-signing"
+      ],
+      "sources": [
+        {
+          "source": "The Hacker News",
+          "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+        }
+      ],
+      "_anchor": "i-352d4106f9"
+    },
+    {
       "title": "Apple Patches iOS AirDrop Certificate Flaw",
       "area": "Vulnerabilities and Exploits",
       "latest_developments": "Security firm Calif reported that CVE-2026-114015 let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.",
@@ -81,32 +109,32 @@
       "_anchor": "i-7c88228240"
     },
     {
-      "title": "Leaked Adoptium Key Signs Altered Temurin Listing",
-      "area": "Supply Chain Security",
-      "latest_developments": "A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.",
-      "why_it_matters": "The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.",
+      "title": "Researcher Bypasses wolfSSL Client Certificate Checks",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.",
+      "why_it_matters": "Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.",
       "details": [
         {
-          "label": "When",
-          "text": "The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked."
+          "label": "Zoom in",
+          "text": "An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted."
         },
         {
           "label": "What to do",
-          "text": "Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums."
+          "text": "Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds."
         }
       ],
       "tags": [
-        "supply-chain",
-        "code-signing"
+        "patch",
+        "tls"
       ],
       "sources": [
         {
           "source": "The Hacker News",
-          "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+          "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+          "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
         }
       ],
-      "_anchor": "i-352d4106f9"
+      "_anchor": "i-97f72a1908"
     },
     {
       "title": "Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack",
@@ -185,6 +213,79 @@
         }
       ],
       "_anchor": "i-ebb75d44fa"
+    },
+    {
+      "title": "Attacker Hijacks Five Download Sites With AI",
+      "area": "Supply Chain Security",
+      "latest_developments": "A Russian-language operator used an AI-powered penetration testing tool to compromise five gaming and software download sites and replace legitimate downloads with remote access malware.",
+      "why_it_matters": "Visitors to Vimm's Lair, MyRealGames, and Ziperto installed files that hand the attacker control of their Windows computers.",
+      "details": [
+        {
+          "label": "What to do",
+          "text": "Scan any Windows host that pulled software from those sites and hunt for remote access traffic."
+        }
+      ],
+      "tags": [
+        "ai",
+        "malware",
+        "supply-chain"
+      ],
+      "sources": [
+        {
+          "source": "The Hacker News",
+          "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+          "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+        }
+      ],
+      "_anchor": "i-f53af1ab99"
+    },
+    {
+      "title": "MoneyGram Pays $5 Million Over Breach",
+      "area": "Policy and Regulation",
+      "latest_developments": "MoneyGram agreed to a $5 million settlement with New York's Department of Financial Services, which said the payment company violated several cybersecurity regulations before its 2024 attack.",
+      "why_it_matters": "State financial regulators keep charging companies for control gaps that predate an intrusion, so compliance evidence now carries the same weight as incident response.",
+      "details": [
+        {
+          "label": "What they're saying",
+          "text": "MoneyGram said it is pleased to have resolved the lawsuit."
+        }
+      ],
+      "tags": [
+        "policy",
+        "breach"
+      ],
+      "sources": [
+        {
+          "source": "The Record",
+          "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
+          "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement"
+        }
+      ],
+      "_anchor": "i-bbafc4e6bd"
+    },
+    {
+      "title": "Casio Says Yotpo Breach Exposed 1.35 Million",
+      "area": "Data Breaches",
+      "latest_developments": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to 1.35 million of its customers.",
+      "why_it_matters": "One supplier breach reaches every brand plugged into it, and Casio carries the notification duty for records it never held.",
+      "details": [
+        {
+          "label": "What to do",
+          "text": "Inventory which marketing and analytics vendors hold customer records, and write breach notification terms into those contracts."
+        }
+      ],
+      "tags": [
+        "breach",
+        "third-party"
+      ],
+      "sources": [
+        {
+          "source": "BleepingComputer",
+          "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+          "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
+        }
+      ],
+      "_anchor": "i-213f4ab6d7"
     }
   ],
   "markets": [
@@ -318,6 +419,44 @@
     ],
     "business": [
       {
+        "title": "Health Report Details Molly O's Violations",
+        "latest_developments": "WPXI reported Friday on an Allegheny County Health Department report cataloging the violations inspectors found at Molly O's Bar and Grill when police served a search warrant this week.",
+        "why_it_matters": "The report documents what regulators found inside a business that drew crowds for years, and it supports the county's case to keep the doors closed.",
+        "details": [
+          {
+            "label": "Flashback",
+            "text": "Pennsylvania State Police shut the bar Monday after executing a warrant for illegal alcohol sales and gambling. The county said it had run without a valid health permit since 2012."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Health department report details violations found at Pittsburgh bar shut down after search warrant",
+            "url": "https://www.wpxi.com/news/local/health-department-report-details-violations-found-pittsburgh-bar-shut-down-after-search-warrant/CEQXE63SFRHLBGHBMSWRZLGH7Q/"
+          }
+        ],
+        "_anchor": "i-593ebebc7a"
+      },
+      {
+        "title": "Pittsburgh Magazine Lists 10 Job Openings",
+        "latest_developments": "Pittsburgh Magazine published its weekly job board Friday, led by an opening for the magazine's own editor at its Washington's Landing office.",
+        "why_it_matters": "Job seekers across the region get a fresh list of 10 openings during the slowest hiring week of the year.",
+        "details": [
+          {
+            "label": "Zoom in",
+            "text": "The editor post is full-time management work. Pittsburgh Magazine wants a journalism degree and 10 years of publication editing and management experience."
+          }
+        ],
+        "sources": [
+          {
+            "source": "Pittsburgh Magazine",
+            "title": "Looking For Work? 10 New Job Openings in Pittsburgh This Week",
+            "url": "https://www.pittsburghmagazine.com/looking-for-work-10-new-job-openings-in-pittsburgh-this-week/"
+          }
+        ],
+        "_anchor": "i-584bd712bb"
+      },
+      {
         "title": "Joe's Rusty Nail Closes in Bellevue",
         "latest_developments": "Bellevue Borough handed owner Joe Elbicki a surprise proclamation Thursday on the final day of business at Joe's Rusty Nail, WPXI reported.",
         "why_it_matters": "The closing takes a longtime restaurant off Bellevue's business district and ends a gathering spot for its regulars.",
@@ -353,8 +492,36 @@
     ],
     "around_town": [
       {
+        "title": "Pennsylvania Attorney General Sues Roblox",
+        "latest_developments": "Pennsylvania Attorney General Dave Sunday joined the Federal Trade Commission and the Utah Office of the Attorney General in a lawsuit alleging Roblox failed to protect children on its platform.",
+        "why_it_matters": "Pennsylvania families with children on Roblox now have the state's top law enforcement officer pressing the gaming company to change how it polices accounts.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Pennsylvania AG joins lawsuit alleging Roblox has failed to protect kids from predators",
+            "url": "https://www.wpxi.com/news/local/pennsylvania-ag-joins-lawsuit-alleging-roblox-has-failed-protect-kids-predators/IJYYAIL3CFHC3JPKTQHJETTI4E/"
+          }
+        ],
+        "_anchor": "i-8280f01e2d"
+      },
+      {
+        "title": "Spotlight PA Charts Legislature's Top Pay",
+        "latest_developments": "Spotlight PA traced Friday how Pennsylvania's General Assembly became one of the best-paid state legislatures in the nation.",
+        "why_it_matters": "Pennsylvania taxpayers fund those salaries, and the pay scale shapes who can afford to serve in Harrisburg.",
+        "details": [],
+        "sources": [
+          {
+            "source": "Pittsburgh Post-Gazette",
+            "title": "How Pennsylvania's Legislature became one of the best-paid in the nation",
+            "url": "https://www.post-gazette.com/politics/pennsylvania/pennsylvaina-legislature-salary-XMD6UU56C5HYDBPYQQXBWMMCNM/"
+          }
+        ],
+        "_anchor": "i-a2e519ff4d"
+      },
+      {
         "title": "Snow and Wind Hit Christmas Day",
-        "latest_developments": "WTAE forecasters say morning snow showers and peak wind gusts of 35 to 40 mph will run across Western Pennsylvania through Friday afternoon.",
+        "latest_developments": "WTAE forecasters say snow showers have ended and peak wind gusts of 35 to 40 mph will continue across Western Pennsylvania through Friday afternoon.",
         "why_it_matters": "Gusts and slick spots complicate Christmas travel in a region already caught in a national storm that canceled more than 700 flights Thursday.",
         "details": [
           {
@@ -365,7 +532,7 @@
         "sources": [
           {
             "source": "WTAE",
-            "title": "Christmas Impact Day: Morning snow, windy all day",
+            "title": "Christmas Impact Day: Snow ends, windy all day",
             "url": "https://www.wtae.com/article/christmas-impact-day-morning-snow-windy-all-day/74793330"
           },
           {
@@ -443,6 +610,39 @@
     ],
     "around_teams": [
       {
+        "title": "Molinari Keeps Covering Penguins Through Cancer",
+        "latest_developments": "Hall of Fame hockey writer Dave Molinari told the Post-Gazette he keeps covering the Penguins while being treated for lung cancer, which he first noticed as wheezing in late May.",
+        "why_it_matters": "Molinari is one of the longest-serving voices on the Penguins beat, and he remains in the press box through treatment.",
+        "details": [],
+        "sources": [
+          {
+            "source": "Post-Gazette Sports",
+            "title": "Hall of Fame hockey scribe Dave Molinari continues to cover the Penguins while battling lung cancer",
+            "url": "https://www.post-gazette.com/sports/penguins/dave-molinari-cancer-penguins-nhl-ZP4IGSLW6BBXLALBVWKDF2KHVA/"
+          }
+        ],
+        "_anchor": "i-329abd920c"
+      },
+      {
+        "title": "Payton Wilson Nears Steelers History",
+        "latest_developments": "The Post-Gazette reported Friday that Steelers linebacker Payton Wilson is closing in on a place in franchise history after growing into a leader on defense.",
+        "why_it_matters": "Wilson carries a bigger share of the defense as Pittsburgh prepares to host the Carolina Panthers on Sunday.",
+        "details": [
+          {
+            "label": "Flashback",
+            "text": "Wilson said he first believed he could reach the NFL after his first start at Orange High School in Hillsborough, North Carolina, in the 2014 state playoffs."
+          }
+        ],
+        "sources": [
+          {
+            "source": "Post-Gazette Sports",
+            "title": "How two brotherhoods helped Payton Wilson find his voice and close in on Steelers history",
+            "url": "https://www.post-gazette.com/sports/steelers/steelers-payton-wilson-OK7DWIG5VFGQPCFSTMMHJYLHKI/"
+          }
+        ],
+        "_anchor": "i-272b1e3cf2"
+      },
+      {
         "title": "Hoge Breaks Down Panthers Offense",
         "latest_developments": "Merril Hoge dissected the Carolina Panthers offense on the Steelers' Playbook show Thursday, laying out the challenge it creates for Pittsburgh's defense.",
         "why_it_matters": "The breakdown previews the unit Pittsburgh must stop Sunday while its own offense breaks in a new starting quarterback.",
@@ -518,27 +718,27 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Attackers hit open-source plumbing: a root backdoor in anacron, a leaked Adoptium key that repointed Temurin downloads, and a zero-day breach at ScyllaDB.",
+      "text": "Attackers keep hitting build pipelines: a root backdoor in Debian's anacron, a leaked Adoptium key repointing Temurin downloads, and a zero-day inside ScyllaDB's CI.",
       "links": [
         {
           "anchor": "i-ed64ef5091",
           "phrase": "anacron",
-          "start": 55,
-          "end": 62,
+          "start": 68,
+          "end": 75,
           "title": "Google Uncovers Root Backdoor in Anacron"
         },
         {
           "anchor": "i-352d4106f9",
           "phrase": "Adoptium key",
-          "start": 73,
-          "end": 85,
+          "start": 86,
+          "end": 98,
           "title": "Leaked Adoptium Key Signs Altered Temurin Listing"
         },
         {
           "anchor": "i-4586c4d4f4",
-          "phrase": "ScyllaDB",
-          "start": 145,
-          "end": 153,
+          "phrase": "ScyllaDB's CI",
+          "start": 151,
+          "end": 164,
           "title": "ScyllaDB Breach Exposes Source Code, Customer Data"
         }
       ]
@@ -546,41 +746,62 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Offense goes commercial and automated as the Pentagon buys private hacking help, banks absorb AI-assisted attacks, and Zitron calls the AI boom a bubble.",
+      "text": "A Russian-language operator used AI pen-testing tools to poison five download sites, while bankers say AI-assisted hacking has been democratized as breaches soar.",
       "links": [
         {
-          "anchor": "i-ebb75d44fa",
-          "phrase": "Pentagon",
-          "start": 45,
-          "end": 53,
-          "title": "Pentagon Hires Private Sector for Offensive Cyber"
+          "anchor": "i-f53af1ab99",
+          "phrase": "download sites",
+          "start": 69,
+          "end": 83,
+          "title": "Attacker Hijacks Five Download Sites With AI"
         },
         {
           "anchor": "i-3c4e14ccbf",
-          "phrase": "AI-assisted attacks",
-          "start": 94,
-          "end": 113,
+          "phrase": "AI-assisted hacking",
+          "start": 103,
+          "end": 122,
           "title": "Banks Absorb AI-Assisted Hacking Onslaught"
-        },
-        {
-          "anchor": "i-31ea0a9d4a",
-          "phrase": "Zitron",
-          "start": 119,
-          "end": 125,
-          "title": "The 2026 Hater's Guide To The AI Bubble"
         }
       ]
     },
     {
       "kind": "Update",
       "status": "new",
-      "text": "Apple patched CVE-2026-114015, which let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.",
+      "text": "Casio said a Yotpo breach exposed 1.35 million customer records, and MoneyGram paid New York $5 million over its 2024 attack.",
       "links": [
+        {
+          "anchor": "i-213f4ab6d7",
+          "phrase": "Yotpo",
+          "start": 13,
+          "end": 18,
+          "title": "Casio Says Yotpo Breach Exposed 1.35 Million"
+        },
+        {
+          "anchor": "i-bbafc4e6bd",
+          "phrase": "MoneyGram",
+          "start": 69,
+          "end": 78,
+          "title": "MoneyGram Pays $5 Million Over Breach"
+        }
+      ]
+    },
+    {
+      "kind": "Trend",
+      "status": null,
+      "text": "Certificate trust keeps failing: Abhinav Agarwal bypassed wolfSSL client cert checks three ways, and Apple patched an AirDrop impersonation flaw, CVE-2026-114015.",
+      "links": [
+        {
+          "anchor": "i-97f72a1908",
+          "phrase": "wolfSSL",
+          "start": 58,
+          "end": 65,
+          "title": "Researcher Bypasses wolfSSL Client Certificate Checks"
+        },
         {
           "anchor": "i-7c88228240",
           "phrase": "CVE-2026-114015",
-          "start": 14,
-          "end": 29,
+          "start": 146,
+          "end": 161,
           "title": "Apple Patches iOS AirDrop Certificate Flaw"
         }
       ]
@@ -588,88 +809,66 @@
     {
       "kind": "Update",
       "status": "new",
-      "text": "Lazarus rebuilt its BLINDINGCAN backdoor with X25519 key agreement and ChaCha20, found on a machine in Japan in November 2026.",
+      "text": "Pennsylvania AG Dave Sunday joined the FTC suit against Roblox over child safety, as 40 mph gusts whipped Western Pennsylvania on Christmas.",
       "links": [
         {
-          "anchor": "i-ae09608f5f",
-          "phrase": "BLINDINGCAN",
-          "start": 20,
-          "end": 31,
-          "title": "Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack"
-        }
-      ]
-    },
-    {
-      "kind": "Update",
-      "status": "new",
-      "text": "Christmas Day brings morning snow and 40 mph gusts to Western Pennsylvania, while Big Guys Pizza and other shops hand out free pizzas.",
-      "links": [
+          "anchor": "i-8280f01e2d",
+          "phrase": "Roblox",
+          "start": 56,
+          "end": 62,
+          "title": "Pennsylvania Attorney General Sues Roblox"
+        },
         {
           "anchor": "i-e68bb00bd3",
-          "phrase": "morning snow",
-          "start": 21,
-          "end": 33,
+          "phrase": "40 mph gusts",
+          "start": 85,
+          "end": 97,
           "title": "Snow and Wind Hit Christmas Day"
-        },
-        {
-          "anchor": "i-8984c68a86",
-          "phrase": "Big Guys Pizza",
-          "start": 82,
-          "end": 96,
-          "title": "Pizzerias Give Away Free Christmas Pizzas"
         }
       ]
     },
     {
       "kind": "Update",
       "status": "new",
-      "text": "Steelers named Carson Bruener their Walter Payton Man of the Year nominee as Merril Hoge broke down the Panthers offense facing Pittsburgh's defense.",
+      "text": "Payton Wilson nears Steelers franchise history, while Hall of Fame writer Dave Molinari keeps covering the Penguins through lung cancer treatment.",
       "links": [
         {
-          "anchor": "i-2a6b49e42f",
-          "phrase": "Carson Bruener",
-          "start": 15,
-          "end": 29,
-          "title": "Bruener Is Steelers' Man of the Year Nominee"
+          "anchor": "i-272b1e3cf2",
+          "phrase": "Payton Wilson",
+          "start": 0,
+          "end": 13,
+          "title": "Payton Wilson Nears Steelers History"
         },
         {
-          "anchor": "i-4bca4f75e7",
-          "phrase": "Merril Hoge",
-          "start": 77,
-          "end": 88,
-          "title": "Hoge Breaks Down Panthers Offense"
+          "anchor": "i-329abd920c",
+          "phrase": "Dave Molinari",
+          "start": 74,
+          "end": 87,
+          "title": "Molinari Keeps Covering Penguins Through Cancer"
         }
       ]
     }
   ],
-  "notes": [],
+  "notes": [
+    "Quiet day: only 56 security items in the last 48 hours."
+  ],
   "feed_health": {
     "groups": [
       {
         "group": "security",
         "label": "Security",
         "feeds": 24,
-        "loaded": 23,
-        "window_hours": 24,
-        "in_window": 20,
-        "failed": [
-          {
-            "name": "SANS Internet Storm Center",
-            "error": "invalid XML: syntax error: line 1, column 0"
-          }
-        ],
+        "loaded": 24,
+        "window_hours": 48,
+        "in_window": 56,
+        "failed": [],
         "empty": [
           "Krebs on Security",
           "CISA Advisories",
           "Ars Technica Security",
-          "Help Net Security",
-          "Securelist (Kaspersky)",
           "Sophos News",
-          "Unit 42 (Palo Alto)",
           "Google Online Security Blog",
           "Cisco Talos",
-          "Graham Cluley",
-          "Microsoft Security Blog",
           "Google Project Zero",
           "The DFIR Report",
           "Kim Zetter (Zero Day)",
@@ -679,13 +878,13 @@
         "per_feed": {
           "The Hacker News": {
             "items": 50,
-            "in_window": 8,
-            "contributed": 8
+            "in_window": 17,
+            "contributed": 17
           },
           "BleepingComputer": {
             "items": 15,
-            "in_window": 3,
-            "contributed": 3
+            "in_window": 9,
+            "contributed": 9
           },
           "Krebs on Security": {
             "items": 10,
@@ -699,18 +898,18 @@
           },
           "Dark Reading": {
             "items": 50,
-            "in_window": 2,
-            "contributed": 2
+            "in_window": 6,
+            "contributed": 6
           },
           "SecurityWeek": {
             "items": 10,
-            "in_window": 3,
-            "contributed": 3
+            "in_window": 6,
+            "contributed": 6
           },
           "SANS Internet Storm Center": {
-            "items": 0,
-            "in_window": 0,
-            "contributed": 0
+            "items": 10,
+            "in_window": 1,
+            "contributed": 1
           },
           "CISA Advisories": {
             "items": 30,
@@ -719,8 +918,8 @@
           },
           "The Record": {
             "items": 5,
-            "in_window": 1,
-            "contributed": 1
+            "in_window": 5,
+            "contributed": 5
           },
           "Ars Technica Security": {
             "items": 20,
@@ -729,13 +928,13 @@
           },
           "Help Net Security": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 3,
+            "contributed": 3
           },
           "Securelist (Kaspersky)": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Sophos News": {
             "items": 9,
@@ -744,8 +943,8 @@
           },
           "Unit 42 (Palo Alto)": {
             "items": 15,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Google Online Security Blog": {
             "items": 25,
@@ -759,13 +958,13 @@
           },
           "Graham Cluley": {
             "items": 20,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 2,
+            "contributed": 2
           },
           "Microsoft Security Blog": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Google Project Zero": {
             "items": 7,
@@ -784,8 +983,8 @@
           },
           "404 Media": {
             "items": 15,
-            "in_window": 2,
-            "contributed": 2
+            "in_window": 3,
+            "contributed": 3
           },
           "Frank on Fraud": {
             "items": 10,
@@ -812,12 +1011,12 @@
           "TribLive": {
             "items": 25,
             "in_window": 25,
-            "contributed": 15
+            "contributed": 14
           },
           "Pittsburgh Post-Gazette": {
             "items": 13,
             "in_window": 13,
-            "contributed": 5
+            "contributed": 6
           },
           "PublicSource": {
             "items": 10,
@@ -836,8 +1035,8 @@
           },
           "Pittsburgh Magazine": {
             "items": 30,
-            "in_window": 4,
-            "contributed": 0
+            "in_window": 5,
+            "contributed": 1
           },
           "KDKA": {
             "items": 30,
@@ -852,7 +1051,7 @@
           "WTAE": {
             "items": 20,
             "in_window": 20,
-            "contributed": 20
+            "contributed": 19
           }
         }
       },
@@ -868,22 +1067,22 @@
         "per_feed": {
           "WSJ World News": {
             "items": 73,
-            "in_window": 18,
+            "in_window": 16,
             "contributed": 10
           },
           "WSJ Markets": {
             "items": 60,
             "in_window": 17,
-            "contributed": 11
+            "contributed": 10
           },
           "WSJ US Business": {
             "items": 85,
-            "in_window": 27,
+            "in_window": 20,
             "contributed": 11
           },
           "WSJ Politics": {
             "items": 21,
-            "in_window": 6,
+            "in_window": 5,
             "contributed": 3
           },
           "The Economist": {
@@ -899,11 +1098,11 @@
           "FT World": {
             "items": 25,
             "in_window": 25,
-            "contributed": 11
+            "contributed": 12
           },
           "FT Markets": {
             "items": 25,
-            "in_window": 12,
+            "in_window": 13,
             "contributed": 2
           }
         }
@@ -941,7 +1140,7 @@
         "feeds": 5,
         "loaded": 5,
         "window_hours": 96,
-        "in_window": 29,
+        "in_window": 30,
         "failed": [],
         "empty": [],
         "per_feed": {
@@ -966,9 +1165,9 @@
             "contributed": 1
           },
           "Post-Gazette Sports": {
-            "items": 4,
-            "in_window": 4,
-            "contributed": 4
+            "items": 5,
+            "in_window": 5,
+            "contributed": 5
           }
         }
       },
@@ -978,19 +1177,19 @@
         "feeds": 3,
         "loaded": 3,
         "window_hours": 72,
-        "in_window": 31,
+        "in_window": 28,
         "failed": [],
         "empty": [],
         "per_feed": {
           "ESPN Soccer": {
-            "items": 26,
-            "in_window": 25,
-            "contributed": 25
+            "items": 23,
+            "in_window": 23,
+            "contributed": 23
           },
           "ESPN Olympics": {
             "items": 25,
-            "in_window": 5,
-            "contributed": 5
+            "in_window": 4,
+            "contributed": 4
           },
           "Guardian Olympics": {
             "items": 20,
@@ -1051,25 +1250,25 @@
       "usage": {
         "claude-opus-5": {
           "inputTokens": 6,
-          "outputTokens": 24260,
+          "outputTokens": 29286,
           "cacheReadInputTokens": 0,
-          "cacheCreationInputTokens": 90092,
+          "cacheCreationInputTokens": 107322,
           "webSearchRequests": 0,
-          "costUSD": 1.5074500000000004,
+          "costUSD": 1.8054000000000001,
           "contextWindow": 3000000,
           "maxOutputTokens": 192000,
-          "thinkingTokens": 15804
+          "thinkingTokens": 16950
         }
       },
-      "cost_usd": 1.5074500000000004,
-      "duration_ms": 299232,
+      "cost_usd": 1.8054000000000001,
+      "duration_ms": 342863,
       "calls": 3
     }
   },
   "meta": {
-    "generated_at": "2026-12-25 07:06 EST",
-    "items_considered": 20,
-    "window_hours": 24,
+    "generated_at": "2026-12-25 10:06 EST",
+    "items_considered": 56,
+    "window_hours": 48,
     "model": "opus",
     "fallback_model": "sonnet",
     "feeds": {
@@ -1147,11 +1346,9 @@
       "claude-opus-5"
     ],
     "model_calls": 3,
-    "model_cost_usd": 1.5075,
-    "model_duration_ms": 299232,
+    "model_cost_usd": 1.8054,
+    "model_duration_ms": 342863,
     "local_from": null,
-    "feed_failures": [
-      "SANS Internet Storm Center"
-    ]
+    "feed_failures": []
   }
 }
