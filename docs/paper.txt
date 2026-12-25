@@ -1,11 +1,11 @@
 INFOSECFOLLOW
 Today's Briefing
 
-Google found a year-old root backdoor in Debian's anacron as a leaked Adoptium key signed an altered Temurin download link.
+A year-old root backdoor in Linux anacron packages and a hijacked Temurin download link expose how deeply attackers have burrowed into software supply chains.
 
-*Edition:* Friday, December 25, 2026, 10:06 AM EST
+*Edition:* Friday, December 25, 2026, 1:35 PM EST
 
-*Inside:* 10 security, 12 business and local, 5 sports, 2 reading.
+*Inside:* 10 security, 16 business and local, 7 sports, 2 reading.
 
 *1 big thing:* Google Uncovers Root Backdoor in Anacron
 
@@ -14,26 +14,39 @@ Tap right for the next story, left to go back.
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Attackers keep hitting build pipelines: a root backdoor in Debian's anacron, a leaked Adoptium key repointing Temurin downloads, and a zero-day inside ScyllaDB's CI.
+*Trend:* Attackers hit software distribution plumbing: a root backdoor in anacron, a signed Temurin listing repointed offsite, and five download sites hijacked with AI tooling.
 
-*Trend:* A Russian-language operator used AI pen-testing tools to poison five download sites, while bankers say AI-assisted hacking has been democratized as breaches soar.
+*Trend:* Certificate trust failed at both ends, with Apple patching an AirDrop impersonation bug and three wolfSSL client auth bypasses shipping without CVE identifiers.
 
-*New:* Casio said a Yotpo breach exposed 1.35 million customer records, and MoneyGram paid New York $5 million over its 2024 attack.
+*Trend:* Banks say AI-assisted attacks have democratized hacking, while Zitron's year-end guide argues the same AI boom rests on bubble economics.
 
-*Trend:* Certificate trust keeps failing: Abhinav Agarwal bypassed wolfSSL client cert checks three ways, and Apple patched an AirDrop impersonation flaw, CVE-2026-114015.
+*New:* Adminer shipped 6.3.4 to close a 9.8-severity pre-auth code execution flaw, and Coinbase lost corporate crypto to a deposit processing bug.
 
-*New:* Pennsylvania AG Dave Sunday joined the FTC suit against Roblox over child safety, as 40 mph gusts whipped Western Pennsylvania on Christmas.
+*New:* Finland shot down a Russian missile over NATO airspace, and Beijing warned Trump's chip export curbs will shock global supply chains.
 
 SECURITY | SUPPLY CHAIN SECURITY
 Google Uncovers Root Backdoor in Anacron
 
-Google security researcher Charlie Schaezlein disclosed a backdoor inserted into Debian's anacron in December 2025 that runs a small preselected payload with root privileges.
+Google researchers said Friday the year-old anacron backdoor also ships in Kali Linux and lets an attacker with limited access escalate to root.
 
-*Why it matters:* The change sat undetected in builds shipped with Ubuntu and Debian for a year, handing attackers root on every host that installed it.
+*Why it matters:* The modification sat undetected for a year across three widely deployed distributions, and it runs a preselected payload chosen by whoever planted it.
 
 *Zoom in:* Affected releases run 2.3-46 through 2.3-53. Anacron schedules jobs on machines that do not run continuously, so it reaches desktops and laptops widely.
 
 *What to do:* Check the installed anacron version against that range and update once distributions publish clean packages.
+
+Sources: The Hacker News, BleepingComputer
+
+SECURITY | VULNERABILITIES AND EXPLOITS
+Adminer Patches Critical Pre-Auth Code Execution
+
+Adminer shipped version 6.3.4 on Friday to close a 9.8-severity flaw that let a visitor without an account run code on the web server.
+
+*Why it matters:* The official Docker image still ships the vulnerable build, so teams that update the usual way remain exposed.
+
+*Zoom in:* The attack runs through the database management tool's PostgreSQL connection code and starts at the login page.
+
+*What to do:* Move to 6.3.4 and verify the Adminer version inside every container built from the official image.
 
 Sources: The Hacker News
 
@@ -76,6 +89,17 @@ Security researcher Abhinav Agarwal disclosed three ways to defeat client certif
 
 Sources: The Hacker News
 
+SECURITY | DATA BREACHES
+ScyllaDB Breach Exposes Source Code, Customer Data
+
+ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its development, continuous integration, and production environments, exposing customer data and source code.
+
+*Why it matters:* A build pipeline compromise at a database vendor puts every downstream ScyllaDB Cloud customer at risk of tampered releases.
+
+*What to watch:* ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software.
+
+Sources: SecurityWeek
+
 SECURITY | NATION-STATE ACTIVITY
 Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack
 
@@ -89,28 +113,6 @@ Researchers found a rebuilt BLINDINGCAN backdoor from North Korea's Lazarus Grou
 
 Sources: The Hacker News
 
-SECURITY | DATA BREACHES
-ScyllaDB Breach Exposes Source Code, Customer Data
-
-ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its development, continuous integration, and production environments, exposing customer data and source code.
-
-*Why it matters:* A build pipeline compromise at a database vendor puts every downstream ScyllaDB Cloud customer at risk of tampered releases.
-
-*What to watch:* ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software.
-
-Sources: SecurityWeek
-
-SECURITY | POLICY AND REGULATION
-Pentagon Hires Private Sector for Offensive Cyber
-
-The Record reported Thursday that the Pentagon is turning to private companies to bolster its offensive cyber capabilities under the Trump administration.
-
-*Why it matters:* A bigger commercial market for offensive talent raises the odds that enterprises face state-grade tooling built by contractors.
-
-*Flashback:* Previous administrations held back on offensive operations for fear of geopolitical blowback and escalation between nation-states.
-
-Sources: The Record
-
 SECURITY | SUPPLY CHAIN SECURITY
 Attacker Hijacks Five Download Sites With AI
 
@@ -122,16 +124,16 @@ A Russian-language operator used an AI-powered penetration testing tool to compr
 
 Sources: The Hacker News
 
-SECURITY | POLICY AND REGULATION
-MoneyGram Pays $5 Million Over Breach
+SECURITY | RANSOMWARE AND CYBERCRIME
+Hackers Exploit Coinbase Deposit Processing Bug
 
-MoneyGram agreed to a $5 million settlement with New York's Department of Financial Services, which said the payment company violated several cybersecurity regulations before its 2024 attack.
+Coinbase said attackers exploited a deposit processing bug Friday morning and stole a small amount of the exchange's own corporate cryptocurrency.
 
-*Why it matters:* State financial regulators keep charging companies for control gaps that predate an intrusion, so compliance evidence now carries the same weight as incident response.
+*Why it matters:* Logic flaws in deposit handling drain money without any intrusion, so exchanges must monitor accounting paths as closely as logins.
 
-*What they're saying:* MoneyGram said it is pleased to have resolved the lawsuit.
+*Zoom in:* Coinbase patched the bug and said attackers reached no systems or accounts. Customer funds were not affected.
 
-Sources: The Record
+Sources: The Hacker News
 
 SECURITY | DATA BREACHES
 Casio Says Yotpo Breach Exposed 1.35 Million
@@ -143,6 +145,28 @@ Casio confirmed that a data breach at its third-party service provider Yotpo exp
 *What to do:* Inventory which marketing and analytics vendors hold customer records, and write breach notification terms into those contracts.
 
 Sources: BleepingComputer
+
+BUSINESS AND POLITICS
+Finland Downs Russian Missile in NATO Airspace
+
+Finland said Friday it shot down a Russian missile that violated NATO airspace, and European leaders warned that even accidental incursions risk unintended escalation of the Ukraine war.
+
+*Why it matters:* A NATO member firing on Russian ordnance raises the odds of direct alliance-Russia conflict, a tail risk markets have largely discounted.
+
+*Between the lines:* Russia and Ukraine opened a two-day Christmas truce brokered by President Trump on Thursday. Both sides have since accused each other of violations.
+
+Sources: WSJ World News, FT World
+
+BUSINESS AND POLITICS
+Beijing Warns on U.S. Chip Export Curbs
+
+China's commerce ministry warned Friday that the semiconductor export controls President Trump agreed to sign would cause massive shocks to global supply chains.
+
+*Why it matters:* Chipmakers, electronics manufacturers, and their lenders face retaliation risk days after Washington and Beijing extended the Busan trade truce to July 10, 2027.
+
+*What they're saying:* China's chip industry body urged a forceful response to the bill, the Wall Street Journal reported. Trump said at Mar-a-Lago he will sign despite his misgivings.
+
+Sources: FT World, WSJ Politics, WSJ World News
 
 BUSINESS AND POLITICS
 Cuba Drills for Possible U.S. Strike
@@ -209,6 +233,26 @@ The Post-Gazette reported Friday that Pittsburgh-area high school seniors are ap
 Sources: Pittsburgh Post-Gazette
 
 AROUND TOWN
+Fox Chapel Students Raise $88,000 in Telethon
+
+Fox Chapel Area School District students and staff raised more than $88,000 for local and regional charities in the district's annual telethon, WPXI reported Friday.
+
+*Why it matters:* Western Pennsylvania nonprofits pick up year-end funding from a student-run fundraiser now in its fourth decade.
+
+*By the numbers:* The telethon has brought in more than $1,467,878 over the last 37 years.
+
+Sources: WPXI
+
+AROUND TOWN
+USDA Flags Trader Joe's Frozen Burritos
+
+The United States Department of Agriculture issued a public health alert Thursday for a frozen burrito sold at Trader Joe's stores that may contain an undeclared allergen.
+
+*Why it matters:* Shoppers with food allergies should check freezers before eating the product, which carries no recall order.
+
+Sources: TribLive
+
+AROUND TOWN
 Pennsylvania Attorney General Sues Roblox
 
 Pennsylvania Attorney General Dave Sunday joined the Federal Trade Commission and the Utah Office of the Attorney General in a lawsuit alleging Roblox failed to protect children on its platform.
@@ -271,7 +315,7 @@ Sources: TribLive
 PITTSBURGH
 Weather
 
-Christmas Day: Chance Snow Showers, high 32F.
+Christmas Day: Slight Chance Light Snow, high 32F.
 
 Tonight: Mostly Clear, low 29F.
 
@@ -283,6 +327,26 @@ Scoreboard
 *Steelers (8-5-1):* Next: Panthers @ Steelers, Sun Dec 27, 1:00 PM.
 
 *Penguins (15-19):* Next: Penguins @ Hurricanes, Sat Dec 26, 7:00 PM.
+
+AROUND THE TEAMS
+McCarthy Previews Panthers on Steelers Insider
+
+Head coach Mike McCarthy joined Bob Pompeani and the Steelers Insider panel Friday to preview Pittsburgh's Week 16 home game against the Carolina Panthers.
+
+*Why it matters:* McCarthy keeps both the play-calling duties and a rebuilt quarterback room as the Steelers try to finish the home schedule unbeaten.
+
+*Zoom in:* Will Howard takes the snaps after McCarthy named him the starter Wednesday, with rookie Drew Allar behind him.
+
+Sources: Pittsburgh Steelers (YouTube)
+
+AROUND THE TEAMS
+Terry Crews Closes 12 Days of NJF
+
+Terry Crews told Cam Heyward on Friday's Not Just Football how he left Flint, Michigan on a $500 art scholarship and walked on to the Western Michigan football team.
+
+*Why it matters:* The episode closes the show's 12 Days of NJF holiday run, which also featured Dick LeBeau, Michael Keaton, and Ryan Clark.
+
+Sources: Not Just Football with Cam Heyward
 
 AROUND THE TEAMS
 Molinari Keeps Covering Penguins Through Cancer
