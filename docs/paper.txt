@@ -1,479 +1,195 @@
 INFOSECFOLLOW
 Today's Briefing
 
-AI-assisted attackers exploit unpatched PaperCut print servers as Singapore's NHG Health reports a breach hitting 1.1 million people.
+Google found a root backdoor hiding in Debian's anacron for a year, as a leaked Adoptium key rewrote a Temurin download link.
 
-*Edition:* Thursday, December 24, 2026, 7:36 PM EST
+*Edition:* Friday, December 25, 2026, 7:06 AM EST
 
-*Inside:* 10 security, 30 business and local, 7 sports, 2 reading.
+*Inside:* 6 security, 8 business and local, 3 sports, 2 reading.
 
-*1 big thing:* Anthropic Scanner Yields 21,337 Open-Source Fixes
+*1 big thing:* Google Uncovers Root Backdoor in Anacron
 
 Tap right for the next story, left to go back.
 
 AT A GLANCE
 What's Moving Today
 
-*Trend:* PaperCut zero-days and the NHG Health breach of 1.1 million Singaporeans both point to attackers wielding AI-built, multi-step intrusion chains.
+*Trend:* Attackers hit open-source plumbing: a root backdoor in anacron, a leaked Adoptium key that repointed Temurin downloads, and a zero-day breach at ScyllaDB.
 
-*Trend:* Attackers keep hammering appliances, exploiting three critical Trellix HX flaws and Quantum CatDV zero-days while an unpatched Windows SMB signing bug sits open.
+*Trend:* Offense goes commercial and automated as the Pentagon buys private hacking help, banks absorb AI-assisted attacks, and Zitron calls the AI boom a bubble.
 
-*Trend:* Third-party infrastructure keeps leaking: KFC Japan lost 17.45 million records via a cloud analytics vendor, W3C reset every password, JFrog flagged 40 poisoned Hugging Face repos.
+*New:* Apple patched CVE-2026-114015, which let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.
 
-*New:* Trump dropped his veto threat and will sign AI chip export curbs, as Singapore files criminal charges against former Nvidia partner Megaspeed.
+*New:* Lazarus rebuilt its BLINDINGCAN backdoor with X25519 key agreement and ChaCha20, found on a machine in Japan in November 2026.
+
+*New:* Christmas Day brings morning snow and 40 mph gusts to Western Pennsylvania, while Big Guys Pizza and other shops hand out free pizzas.
 
-SECURITY | AI SECURITY
-Anthropic Scanner Yields 21,337 Open-Source Fixes
+SECURITY | SUPPLY CHAIN SECURITY
+Google Uncovers Root Backdoor in Anacron
 
-Anthropic released an updated OSS Scanner on Tuesday and said open-source maintainers have patched 21,337 of the 85,077 vulnerability reports the tool sent since October 2026.
+Google security researcher Charlie Schaezlein disclosed a backdoor inserted into Debian's anacron in December 2025 that runs a small preselected payload with root privileges.
 
-*Why it matters:* A flood of machine-found bugs now lands on volunteer maintainers, and insurers are arguing over whether more reported flaws means more breaches.
+*Why it matters:* The change sat undetected in builds shipped with Ubuntu and Debian for a year, handing attackers root on every host that installed it.
 
-*By the numbers:* The median time to fix ran 6.6 days across all patches.
+*Zoom in:* Affected releases run 2.3-46 through 2.3-53. Anacron schedules jobs on machines that do not run continuously, so it reaches desktops and laptops widely.
 
-*Yes, but:* Anthropic also posted 222 cryptography research papers to GitHub, and early reviewers said the theoretical claims break down against engineering reality.
+*What to do:* Check the installed anacron version against that range and update once distributions publish clean packages.
 
-Sources: SecurityWeek, The Hacker News, Schneier on Security, Dark Reading
-
-SECURITY | VULNERABILITIES AND EXPLOITS
-CISA Flags Exploited Quantum CatDV Zero-Days
-
-CISA added four exploited flaws in Quantum CatDV Server and Six Apart Movable Type to its Known Exploited Vulnerabilities catalog Wednesday, including CVE-2026-156441.
-
-*Why it matters:* Attackers used the CatDV zero-days to create administrator accounts and write files, giving them control of the media asset servers broadcasters and agencies run.
-
-*By the numbers:* CVE-2026-156441 carries a CVSS v3 score of 9.1 for missing authentication on a critical function.
-
-*What to do:* Update Quantum CatDV Server and Movable Type, then audit recently created accounts and newly written files on both.
-
-*Zoom in:* The three exploited Movable Type flaws let attackers run operating system commands and pull sensitive information.
-
-SECURITY | AI SECURITY
-JFrog Finds 40 Malicious Hugging Face Repositories
-
-JFrog disclosed a campaign running more than 40 systematically named Hugging Face repositories packed with malicious pickle payloads, crafted model files, and malformed SafeTensors objects.
-
-*Why it matters:* Teams that pull public models inherit the attacker's code, and these repositories map which loaders and parsers break before a real campaign lands.
-
-*Zoom in:* A Russian-language operator used an AI-powered penetration testing tool to swap downloads for remote-access malware on Vimm's Lair, MyRealGames, Ziperto, and two other sites.
-
-*By the numbers:* Zscaler blocked nearly 22 million Android malware transactions from September 2025 through August 2026 and found families such as PromptSpy using AI to distribute and control infections.
-
-SECURITY | DATA BREACHES
-W3C Resets Passwords After Systems Breach
-
-The World Wide Web Consortium reset every account password after a breach exposed credentials, internal databases, emails, confidential documents, and source code.
-
-*Why it matters:* W3C accounts touch the standards work behind the web, and any password a member reused elsewhere now opens other systems.
-
-*By the numbers:* Casio confirmed that a breach at its third-party provider Yotpo exposed 1.35 million customer records.
-
-*The big picture:* Indie game marketplace itch.io said hackers took data on accounts registered before April 2015 and website source code from an older server.
-
-*What to do:* Change any password reused from a W3C account and turn on multi-factor authentication.
-
-Sources: BleepingComputer
+Sources: The Hacker News
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-PaperCut Warns of AI-Assisted Zero-Day Attacks
+Apple Patches iOS AirDrop Certificate Flaw
 
-PaperCut said Thursday that attackers are exploiting multiple unpatched zero-days in internet-facing NG and MF print servers through AI-generated, multi-step attack chains.
+Security firm Calif reported that CVE-2026-114015 let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.
 
-*Why it matters:* Print servers hold job queues, documents, and credentials for entire organizations, and every exposed NG or MF deployment sits in range.
+*Why it matters:* Phones configured to receive files only from contacts still accepted the transfer, so that setting offered users no protection.
 
-*What to do:* Pull PaperCut NG and MF servers off the public internet and apply the vendor's updates.
+*What to do:* Install iOS 27.3.1, which Apple shipped Monday, on every managed iPhone and iPad.
 
-*Zoom in:* Anthropic's security research lab and security intelligence groups gave PaperCut confidential briefings on the attacks.
+*Between the lines:* Apple's advisory for the fix described only a risk of traffic interception, understating the file delivery path Calif demonstrated.
 
-Sources: BleepingComputer, The Hacker News
+Sources: The Hacker News
 
-SECURITY | VULNERABILITIES AND EXPLOITS
-Microsoft Warns of Unpatched Windows SMB Flaw
+SECURITY | SUPPLY CHAIN SECURITY
+Leaked Adoptium Key Signs Altered Temurin Listing
 
-Microsoft warned Wednesday that an unpatched SMB signing flaw lets an attacker who intercepts an AES-GMAC-signed session forge traffic and read, change, or delete files.
+A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.
 
-*Why it matters:* Windows 11 and Windows Server deployments that rely on SMB signing for tamper protection stay exposed until Microsoft ships a fix.
+*Why it matters:* The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.
 
-*What to do:* Apply the mitigations Microsoft published with its advisory. Keep Server Message Block file-sharing traffic off untrusted networks until a patch arrives.
+*When:* The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked.
 
-*Zoom in:* The attacker needs no account on the target server and inherits every file the signed-in user can reach.
+*What to do:* Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums.
 
-Sources: BleepingComputer, The Hacker News
+Sources: The Hacker News
 
-SECURITY | DATA BREACHES
-KFC Japan Breach Exposes 17.45 Million Customers
+SECURITY | NATION-STATE ACTIVITY
+Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack
 
-KFC Japan said hackers breached a third-party cloud-based data analytics service and exposed personal information belonging to as many as 17.45 million KFC app users.
+Researchers found a rebuilt BLINDINGCAN backdoor from North Korea's Lazarus Group on a machine in Japan in November 2026, now using X25519 key agreement and ChaCha20 encryption.
 
-*Why it matters:* The compromise sits inside a vendor KFC Japan does not operate, placing app users' data beyond the chain's own security controls.
+*Why it matters:* The operators rewrote the code from scratch while keeping old command and response formats, so detections tuned to earlier builds miss the new generation.
 
-*Zoom in:* ScyllaDB said an attacker exploited a zero-day to reach its development, CI/CD, and production environments, exposing customer data and source code.
+*Zoom in:* The build ships tooling that decrypts saved Chrome and Edge passwords, and it uses LZMA compression.
 
-*What to do:* Rotate every credential and token shared with ScyllaDB Cloud and review its environments for unfamiliar access.
-
-Sources: BleepingComputer, SecurityWeek
-
-SECURITY | RANSOMWARE AND CYBERCRIME
-Skimmers Hit 300 Government and Utility Payment Pages
-
-Guardio Labs tied the card stealer found last month on US newspaper checkout pages to a single operation spanning more than 300 payment pages in eight countries.
-
-*Why it matters:* Victims typed card numbers into portals for parking fines, utility bills, taxes, and social security, pages people trust by default.
-
-*The big picture:* Hackers also poisoned third-party scripts used by DigiCert and Barnes & Noble, stealing payment card data from DigiCert's checkout page.
-
-*What to do:* Alert on unexpected changes to payment page scripts and reissue cards used on affected portals.
-
-Sources: The Hacker News, BleepingComputer
-
-SECURITY | VULNERABILITIES AND EXPLOITS
-Attackers Exploit Three Critical Trellix HX Flaws
-
-European cybersecurity agencies warned that attackers are exploiting three critical Trellix HX appliance flaws, including a CVSS 10.0 command execution bug and authentication bypass CVE-2026-107101.
-
-*Why it matters:* Trellix HX runs endpoint detection for large enterprises, so a hijacked appliance hands attackers the tool security teams use to hunt intrusions.
-
-*Zoom in:* CVE-2026-107101 carries a CVSS score of 9.2 and bypasses authentication through host header injection to reach protected information.
-
-*What to do:* Patch Trellix HX appliances now and review them for administrator accounts and command execution the team cannot account for.
+*What to do:* Rotate browser-stored credentials on any suspect host and retune BLINDINGCAN signatures to behavior rather than code.
 
 Sources: The Hacker News
 
 SECURITY | DATA BREACHES
-NHG Health Breach Hits 1.1 Million People
+ScyllaDB Breach Exposes Source Code, Customer Data
 
-Singapore's NHG Health disclosed a data breach affecting roughly 1.1 million people, and the country's health minister said the attackers may have used AI tools.
+ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its development, continuous integration, and production environments, exposing customer data and source code.
 
-*Why it matters:* The stolen records cover a large share of Singapore's patient population, and a government minister now ties AI-assisted hacking to a national health system.
+*Why it matters:* A build pipeline compromise at a database vendor puts every downstream ScyllaDB Cloud customer at risk of tampered releases.
 
-*What to watch:* Singapore's investigation will test how far defenders can attribute an intrusion to AI tooling.
+*What to watch:* ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software.
 
-Sources: BleepingComputer
+Sources: SecurityWeek
+
+SECURITY | POLICY AND REGULATION
+Pentagon Hires Private Sector for Offensive Cyber
+
+The Record reported Thursday that the Pentagon is turning to private companies to bolster its offensive cyber capabilities under the Trump administration.
+
+*Why it matters:* A bigger commercial market for offensive talent raises the odds that enterprises face state-grade tooling built by contractors.
+
+*Flashback:* Previous administrations held back on offensive operations for fear of geopolitical blowback and escalation between nation-states.
+
+Sources: The Record
 
 BUSINESS AND POLITICS
-Trump Will Sign AI Chip Export Curbs
+Cuba Drills for Possible U.S. Strike
 
-President Trump said Thursday he will sign the legislation restricting advanced semiconductor exports to China, dropping his veto threat while warning the law will "cause lots of problems."
+Cuba sounded air-raid sirens and ran school drills this week as congressional Democrats said Thursday they will oppose any United States military action against the island.
 
-*Why it matters:* Washington hardens export controls on Nvidia-class chips days after extending its trade truce with Beijing to July 10, 2027.
+*Why it matters:* A strike would open a second front for Washington while President Trump brokers a Ukraine truce, and it would split Congress along party lines.
 
-*Between the lines:* Asian equities rose Thursday on hopes Trump would veto the bill. China's chip industry body urged a "forceful" response.
+*The big picture:* Cubans face blackouts and food shortages under a United States energy blockade. Some on the island told the Wall Street Journal they are optimistic about intervention.
 
-*Yes, but:* Trump has argued the curbs could hurt the United States chip industry and trigger a trade war with China.
-
-Sources: WSJ Politics, FT Home, WSJ World News
+Sources: WSJ World News, FT World, WSJ Politics
 
 BUSINESS AND POLITICS
-Brent Slips Below $90 as Fears Ease
+Banks Absorb AI-Assisted Hacking Onslaught
 
-Oil futures settled mixed Thursday after trading lower most of the session, as Middle East escalation worries eased and United States crude inventories rose unexpectedly.
+The Financial Times reported Friday that banks are under especially intense fire from artificial-intelligence-assisted attacks, with practitioners saying hacking has been democratized as corporate breaches soar.
 
-*Why it matters:* Cheaper crude eases pressure on energy costs and inflation expectations days after Iranian attacks on shipping pushed Brent above $90.
+*Why it matters:* Financial institutions draw the heaviest fire because they hold the money, lifting fraud losses, insurance costs, and operational risk heading into 2027.
 
-*By the numbers:* Comex gold settled 0.8% higher and silver rose 2.3%, each up two straight sessions. Crude ended the holiday-shortened week moderately higher.
-
-Sources: WSJ US Business, WSJ Markets
-
-BUSINESS AND POLITICS
-Russia and Ukraine Begin Fragile Truce
-
-Russia and Ukraine opened the two-day Christmas ceasefire brokered by President Trump on Thursday, and both sides immediately reported violations, the Financial Times said.
-
-*Why it matters:* A holding pause would be the war's first real break in fighting and the clearest test yet of Trump's broader peace push.
-
-*Flashback:* Russia bombarded Ukrainian cities for hours on Wednesday, right up to the moment the pause took effect.
-
-*What to watch:* The truce covers two days. Fighting slowed without stopping, leaving the next round of Trump's negotiations unresolved.
+*What to watch:* NATO and the European Union are racing to shield the bloc's energy grid from cyberattack and sabotage after Russia's strikes on Ukraine.
 
 Sources: FT World, WSJ World News
 
-BUSINESS AND POLITICS
-Trump Weighs Military Strikes in Cuba
-
-President Trump said in an interview he is seeking options to force political change in Cuba, including military force, as senior military and civilian advisers urge caution.
-
-*Why it matters:* Action against Havana would widen the administration's Caribbean campaign months after the Venezuela operation, with no clear exit for United States forces.
-
-*Between the lines:* Trump suggested a strike could resemble the Venezuelan operation, saying Cuba has "a beautiful coastline" but "no oil."
-
-*What's next:* Congressional Democrats said Thursday they will oppose any United States military action in Cuba, the Financial Times reported.
-
-Sources: WSJ World News, FT Home
-
-BUSINESS AND POLITICS
-Singapore Charges Nvidia Partner Megaspeed
-
-Singapore filed criminal charges against Megaspeed, the former Nvidia partner run by Alice Huang, which also faces a United States investigation, the Wall Street Journal reported Thursday.
-
-*Why it matters:* The charges raise legal exposure for cloud resellers and their lenders across Southeast Asia as Washington hardens chip export enforcement.
-
-*Flashback:* The Commerce Department last year declined to blacklist Megaspeed after an interagency panel recommended it for export-control violations.
-
-Sources: WSJ World News, WSJ Markets
-
 PITTSBURGH BUSINESS
-Christmas Eve Crowds Fill Strip, Malls
+Joe's Rusty Nail Closes in Bellevue
 
-Shoppers lined up outside Wholey's Fish Market in Pittsburgh's Strip District by 5:30 a.m. Thursday, then packed the Mall at Robinson and the Peoples Gas Holiday Market in Market Square.
+Bellevue Borough handed owner Joe Elbicki a surprise proclamation Thursday on the final day of business at Joe's Rusty Nail, WPXI reported.
 
-*Why it matters:* The final-day rush handed Pittsburgh grocers and retailers one more sales surge at the close of a holiday season squeezed by higher prices.
-
-*Zoom in:* Shoppers came for fresh seafood and holiday meal ingredients, a Strip District tradition that KDKA says spans generations of Pittsburghers.
-
-Sources: WPXI, KDKA, WTAE
-
-PITTSBURGH BUSINESS
-Vail Opens Seven Springs Slopes Saturday
-
-Vail Resorts announced Thursday that Seven Springs and Hidden Valley will open their slopes for the 2026-27 season on Saturday, December 26.
-
-*Why it matters:* The Laurel Highlands resorts finally start selling lift tickets after a warm December pushed opening day past Christmas.
-
-*Flashback:* Seven Springs said last week that forecast warm weather made an opening before Christmas unlikely.
-
-Sources: WPXI, TribLive
-
-PITTSBURGH BUSINESS
-Liquor Board Chased Super Lyte Profits
-
-TribLive reported Thursday that the Pennsylvania Liquor Control Board maneuvered to cash in on Super Lyte, the Philadelphia-distilled drink that became one of the country's fastest sellers last spring.
-
-*Why it matters:* The state-run liquor system is leaning on a single hit product after three years of falling sales and rising costs.
-
-*The big picture:* State reports show Pennsylvania could receive nearly $650 million less over five years from its liquor business than at last year's payment level.
-
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Penn Mac Opens Early for Christmas Rush
-
-Penn Mac, the Pennsylvania Macaroni Company in Pittsburgh's Strip District, opened Christmas Eve to a line that had already formed outside by 7 a.m., WTAE reported.
-
-*Why it matters:* The Strip District crush shows how much of Pittsburgh's holiday food buying still runs through one block of Penn Avenue.
-
-*By the numbers:* Over the weekend, the wait for cheese at Penn Mac ran more than three hours.
-
-Sources: WTAE
-
-PITTSBURGH BUSINESS
-Hazelwood Towing Firm Sues Pittsburgh
-
-A Hazelwood towing company sued the city of Pittsburgh and its police chief, challenging a new state law written to curb predatory towing, WPXI reported.
-
-*Why it matters:* The case will test how far Pittsburgh can enforce Pennsylvania's new towing limits, affecting drivers whose vehicles get hauled away.
+*Why it matters:* The closing takes a longtime restaurant off Bellevue's business district and ends a gathering spot for its regulars.
 
 Sources: WPXI
 
 PITTSBURGH BUSINESS
-Waymo Readies Driverless Rides in Pittsburgh
+Colleges Chase Cost-Wary Pittsburgh Seniors
 
-Waymo is preparing to run vehicles with nobody at the wheel on Pittsburgh streets, TribLive reported Thursday.
+The Post-Gazette reported Friday that Pittsburgh-area high school seniors are applying to more colleges and paying more in application fees as the enrollment cliff arrives.
 
-*Why it matters:* The Alphabet unit would put fully driverless cars into everyday traffic in a city that has tested autonomous vehicles with safety drivers for a decade.
+*Why it matters:* A shrinking pool of 18-year-olds pushes regional colleges to discount tuition and recruit harder, while families carry higher costs just to apply.
 
-Sources: TribLive
-
-PITTSBURGH BUSINESS
-Larrimor's Closes After Nearly 90 Years
+*Between the lines:* Today's applicants weigh price more heavily than their parents or even their older siblings did, the Post-Gazette found.
 
-Larrimor's, the downtown Pittsburgh clothier, is closing after nearly 90 years, and KDKA reported Wednesday that the shop's shoe shiner, downtown's last, found a new home.
-
-*Why it matters:* Downtown Pittsburgh loses one of its longest-running retailers and a fixture of the district's business-wear trade.
-
-Sources: KDKA
-
-PITTSBURGH BUSINESS
-MLB Tells Congress It Lost Money
-
-Major League Baseball told Congress on Wednesday it has lost money in seven consecutive seasons since the start of the coronavirus pandemic, defending its salary cap push.
-
-*Why it matters:* The labor fight could cost part of the 2027 season, and Commissioner Rob Manfred has cited the Pirates to argue small markets need a cap.
-
-Sources: WPXI
+Sources: Pittsburgh Post-Gazette
 
 AROUND TOWN
-Measles Exposures Upend Holiday Plans
+Snow and Wind Hit Christmas Day
 
-WPXI reported Thursday that fresh measles exposures across Pennsylvania are forcing families to scrap holiday gatherings, with more than 99% of this year's cases in unvaccinated people.
+WTAE forecasters say morning snow showers and peak wind gusts of 35 to 40 mph will run across Western Pennsylvania through Friday afternoon.
 
-*Why it matters:* Unvaccinated children now face quarantine over Christmas as the commonwealth's monthslong outbreak keeps spreading.
+*Why it matters:* Gusts and slick spots complicate Christmas travel in a region already caught in a national storm that canceled more than 700 flights Thursday.
 
-*By the numbers:* A third of Pennsylvania's cases this year have been in children and teenagers. More than 2,000 people have been infected.
+*By the numbers:* Localized snow accumulations could reach an inch in spots, WPXI reported.
 
-Sources: WPXI
+Sources: WTAE, WPXI
 
 AROUND TOWN
-Crisis Center North Wins $247,900 Grant
+Butler Schools' Top Officer Draws Minions
 
-Crisis Center North received a $247,900 grant to pilot personal safety technology for domestic violence survivors across Western Pennsylvania, WPXI reported Thursday.
+James Green, the top police officer for the Butler Area School District, works at an easel in Broad Street Elementary's foyer, drawing Minions and Goofy to engage students.
 
-*Why it matters:* Survivors in potentially life-threatening situations gain a new way to summon help through the Pittsburgh-area agency.
+*Why it matters:* The approach gives Butler Area a model for school policing built on trust with elementary students.
 
-Sources: WPXI
-
-AROUND TOWN
-Salvation Army Preps 1,000 Senior Meals
+*Zoom in:* Second grader Harmony Scott peered over Green's shoulder in November as he finished a smiling Minion drawing, the Post-Gazette reported.
 
-Salvation Army volunteers prepared 1,000 Christmas meals Thursday for Allegheny County seniors, KDKA reported from the organization's kitchen.
-
-*Why it matters:* Homebound older residents across Allegheny County get a hot holiday meal and a doorstep visit on Christmas.
-
-Sources: KDKA
-
-AROUND TOWN
-Thunder Gives Way to Christmas Snow
-
-WTAE forecasters say Christmas Day turns cold and windy across Western Pennsylvania, with scattered snow showers possible overnight after Thursday's rain and temperatures near 60.
-
-*Why it matters:* Holiday drivers face a sharp turn to winter, after thousands of flight delays stacked up nationwide and snow closed Midwest highways.
-
-*By the numbers:* More than 121 million Americans are expected to travel for the holidays, the vast majority by car, TribLive reported.
-
-*What to watch:* The Post-Gazette says Christmas could be Pittsburgh's coldest day of the season so far, with flakes flying.
-
-Sources: WTAE, WPXI, TribLive, Pittsburgh Post-Gazette
-
-AROUND TOWN
-Pittsburgh Public Hires Northview School Designer
-
-Pittsburgh Public Schools approved up to $3.42 million for an architectural firm to design the new Northview elementary school, set to open in the 2030-31 year.
-
-*Why it matters:* The contract locks in one of the first construction projects under the district's reworked Future-Ready Facilities Plan.
-
-Sources: TribLive
-
-AROUND TOWN
-Valley Boroughs Split on 2027 Taxes
-
-Springdale Township passed a 2027 budget raising real estate taxes 10.5%, while Arnold held its rate flat and Harmar approved a slight increase, TribLive reported Thursday.
-
-*Why it matters:* Alleghany Valley property owners face sharply different bills next year depending on which municipality they live in.
-
-Sources: TribLive
-
-AROUND TOWN
-West Deer Tables 92-Home Subdivision
-
-The West Deer Planning Commission put off a decision on a proposed 92-home subdivision along Saxonburg Boulevard until at least January 28, TribLive reported Thursday.
-
-*Why it matters:* The delay extends West Deer's run of fights over new housing, days after the same panel recommended denying the Manchester Heights amendment.
-
-Sources: TribLive
-
-AROUND TOWN
-Fox Chapel Passes Budget Without Tax Hike
-
-Fox Chapel adopted a 2027 borough budget that holds real estate taxes flat and keeps current programs and services funded, TribLive reported Thursday.
-
-*Why it matters:* Fox Chapel property owners keep their current tax rate through 2027 as other Allegheny County boroughs raise theirs.
-
-Sources: TribLive
-
-AROUND TOWN
-Limani Retires as Shop With a Cop Organizer
-
-Pennsylvania State Police Trooper Steve Limani ran his final Westmoreland County Shop with a Cop as lead organizer Wednesday morning, 17 years after he started the event.
-
-*Why it matters:* The holiday program that has paired thousands of Westmoreland County families with officers now needs someone else to run it.
-
-Sources: WTAE
-
-AROUND TOWN
-Jeannette Schools Sue Social Media Companies
-
-Jeannette City School District joined a nationwide lawsuit against social media companies, claiming their platforms harm students' mental health, TribLive reported Thursday.
-
-*Why it matters:* The Westmoreland County district adds its name to litigation that could force platforms to pay schools for mental health costs.
-
-Sources: TribLive
-
-AROUND TOWN
-Aviary Kingfisher Released on Pacific Atoll
-
-A Guam kingfisher that hatched this year at the National Aviary on Pittsburgh's North Side was released on Palmyra Atoll, more than 4,000 miles away, KDKA reported.
-
-*Why it matters:* The species is extinct in the wild, so Pittsburgh's breeding work supplies the birds behind any return to the Pacific.
-
-Sources: KDKA
+Sources: Pittsburgh Post-Gazette
 
 EVENTS
-Big Guys Pizza Gives Away Christmas Pizzas
+Pizzerias Give Away Free Christmas Pizzas
 
-Big Guys Pizza will open on Christmas Day and hand out free pizzas to anyone hungry or looking for company, WPXI reported Thursday.
+Several pizza shops across western Pennsylvania, including Big Guys Pizza, are handing out free pizzas Friday to anyone hungry or looking for company.
 
-*Why it matters:* Residents without a holiday meal or a place to go get a hot one at no charge.
+*Why it matters:* Anyone without a holiday meal or a table can get a hot one today at no cost.
 
-*When:* Friday, December 25.
+*When:* Christmas Day, Friday, December 25.
 
-*Tickets:* Free.
-
-Sources: WPXI
+Sources: WTAE, WPXI
 
 EVENTS
-PlumLine Nursery Gives Away Extra Trees
+Antonio Brown Returns as Stand-Up Comic
 
-PlumLine Nursery in Murrysville is giving away its leftover Christmas trees to families that still need one, TribLive reported Thursday.
+Former Steelers receiver Antonio Brown plans a return to Pittsburgh as a stand-up comedian, TribLive reported Thursday.
 
-*Why it matters:* Westmoreland County households can pick up a tree at no cost in the final hours before Christmas.
-
-*Where:* PlumLine Nursery, Murrysville.
-
-*Tickets:* Free, while the remaining trees last.
-
-Sources: TribLive
-
-EVENTS
-TribLive Lists Five Pittsburgh Weekend Outings
-
-TribLive published five things to do in Pittsburgh for the Christmas weekend, aimed at residents entertaining out-of-town relatives or working off holiday calories.
-
-*Why it matters:* The guide points to museums, dancing, and other open venues during the week most of the city shuts down.
-
-*When:* Friday, December 25 through Sunday, December 27.
-
-Sources: TribLive
-
-EVENTS
-Duquesne Composer's Holiday Piece Premieres Christmas
-
-Todd Goodman, a Duquesne University alum, wrote a new holiday composition for the 100th anniversary of the Mary Pappert School of Music, and it gets its radio premiere Christmas Day.
-
-*Why it matters:* Listeners get a new Pittsburgh-written holiday work marking a century of Duquesne's music school.
-
-*When:* Friday, December 25.
-
-Sources: TribLive
-
-EVENTS
-City Paper Picks Events Through December 30
-
-Pittsburgh City Paper published its event picks Thursday for the holiday week, led by family-friendly movie screenings, Lord of the Rings trivia, coffee and conversation, and post-holiday parties.
-
-*Why it matters:* The list gives residents and visiting relatives something to do in the quiet stretch between Christmas and New Year's Eve.
-
-*When:* Thursday, December 24 through Wednesday, December 30.
-
-Sources: Pittsburgh City Paper
-
-EVENTS
-TribLive Lists Five Westmoreland Weekend Outings
-
-TribLive published five things to do in Westmoreland County for the first weekend after Christmas, aimed at families looking for more merriment once the holiday passes.
-
-*Why it matters:* Westmoreland residents get an itinerary for the long holiday weekend without driving into Pittsburgh.
-
-*When:* Saturday, December 26, and Sunday, December 27.
+*Why it matters:* Fans get a chance to see one of the franchise's most polarizing stars back in the city, this time on a comedy stage.
 
 Sources: TribLive
 
 PITTSBURGH
 Weather
 
-Tonight: Chance Snow Showers, low 25F.
-
 Christmas Day: Chance Snow Showers, high 32F.
 
-Friday Night: Mostly Clear, low 28F.
+Tonight: Mostly Clear, low 29F.
+
+Saturday: Partly Sunny, high 45F.
 
 SPORTS
 Scoreboard
@@ -483,86 +199,40 @@ Scoreboard
 *Penguins (15-19):* Next: Penguins @ Hurricanes, Sat Dec 26, 7:00 PM.
 
 AROUND THE TEAMS
-Howard and Allar Become Steelers' Future
+Hoge Breaks Down Panthers Offense
 
-The Post-Gazette reported head coach Mike McCarthy introduced Will Howard as the Steelers' new starting quarterback Wednesday, with rookie Drew Allar jumping to the backup job.
+Merril Hoge dissected the Carolina Panthers offense on the Steelers' Playbook show Thursday, laying out the challenge it creates for Pittsburgh's defense.
 
-*Why it matters:* Pittsburgh hands its playoff push to two young passers nobody planned on using this season.
+*Why it matters:* The breakdown previews the unit Pittsburgh must stop Sunday while its own offense breaks in a new starting quarterback.
 
-*What they're saying:* McCarthy finished his news conference, left the room, then popped his head back in to name the starter.
-
-Sources: Post-Gazette Sports
-
-AROUND THE TEAMS
-LeBeau Revisits Steelers Defense on NJF
-
-Hall of Fame coordinator Dick LeBeau joined Cam Heyward and Hayden Walsh for day 11 of Not Just Football's 12 Days of NJF to revisit the Steelers defenses he built.
-
-*Why it matters:* Heyward, who played for LeBeau, pulls first-hand history on the units that defined Pittsburgh's 2000s teams.
-
-*Zoom in:* LeBeau spent part of the episode on Troy Polamalu, the safety he turned loose in those schemes.
-
-Sources: Not Just Football with Cam Heyward
-
-AROUND THE TEAMS
-Steelers Close Panthers Prep Christmas Eve
-
-T.J. Watt, DK Metcalf, Cameron Heyward, and Mason McCormick met reporters Thursday alongside head coach Mike McCarthy as Pittsburgh finished its week of Carolina Panthers preparation.
-
-*Why it matters:* The Steelers return from the holiday to host Carolina with their postseason position unsettled.
-
-*Zoom in:* Merril Hoge broke down the Panthers offense on the team's Playbook show, framing the challenge for Patrick Graham's defense.
+*When:* Carolina at Pittsburgh kicks off Sunday, December 27, at 1 p.m. ET on FOX.
 
 Sources: Pittsburgh Steelers (YouTube)
 
 AROUND THE TEAMS
-Steelers Defense Embraces Offensive Instability
+Bruener Is Steelers' Man of the Year Nominee
 
-Post-Gazette reporting Thursday described defensive coordinator Patrick Graham using horse blinders as his message to the Steelers defense amid the offense's struggles and quarterback churn.
+The Steelers released a Forging Steel episode Friday on Carson Bruener, the team's Walter Payton NFL Man of the Year nominee, and his My Cause My Cleats initiative.
 
-*Why it matters:* Pittsburgh's defense now has to carry the team into Sunday's game against the Carolina Panthers with Will Howard making his second start.
-
-Sources: Post-Gazette Sports
-
-AROUND THE TEAMS
-Corenswet Joins Heyward's Not Just Football
-
-David Corenswet, who plays Superman, joined Cam Heyward and Hayden Walsh on Wednesday's Not Just Football to talk about his football movie Mr. Irrelevant, in theaters Christmas Day.
-
-*Why it matters:* Heyward's podcast keeps landing national guests during the Steelers' playoff push, widening the reach of a locker-room voice.
-
-*Zoom in:* Corenswet said he bulked up to 240 pounds to play running back John Tuggle and got shin splints because "Superman was all flying."
-
-Sources: Not Just Football with Cam Heyward
-
-AROUND THE TEAMS
-McCarthy and Howard Brief Media Wednesday
-
-The Steelers posted Wednesday press conferences from head coach Mike McCarthy and quarterback Will Howard as the team finished preparing to host the Carolina Panthers.
-
-*Why it matters:* Howard makes his second career start with Pittsburgh's playoff position on the line.
-
-*When:* Carolina visits Pittsburgh on Sunday, December 27, at 1 p.m. Eastern on FOX.
+*Why it matters:* Each club nominates one player for the league's top community service honor, and Bruener carries Pittsburgh's case.
 
 Sources: Pittsburgh Steelers (YouTube)
 
 TEAM USA
-Sophia Wilson Leaves Portland Thorns
+ESPN Calls Martinez Hire a Risk
 
-United States forward Sophia Wilson announced Wednesday that she will not return to the Portland Thorns for the 2027 season, ending seven years with the club.
+ESPN argued Friday that United States Soccer gambled in hiring Roberto Martinez, saying he must do three things as men's national team coach he has never done before.
 
-*Why it matters:* One of the United States women's national team's top strikers hits the market six months before the 2027 Women's World Cup.
-
-*The big picture:* The National Women's Soccer League market is already busy, with Seattle Reign negotiating with the Kansas City Current for United States forward Michelle Cooper.
+*Why it matters:* Martinez took the job after Mauricio Pochettino left for Manchester United, and he holds the full 2030 World Cup cycle to prove the choice.
 
 Sources: ESPN Soccer
 
 READING | ED ZITRON
 The 2026 Hater's Guide To The AI Bubble
 
-Zitron's annual year-end polemic lays out why he believes the artificial intelligence boom is a bubble headed for collapse.
+Zitron's year-end guide argues the artificial intelligence boom is a bubble, cataloging the financial engineering and weak underlying economics he says will bring it down.
 
 READING | STRATECHERY
 An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic...
 
-Amazon chief executive Andy Jassy argues artificial intelligence is the biggest opportunity Amazon has ever seen, and explains what agentic commerce means for retail.
+Ben Thompson interviews Amazon chief executive Andy Jassy on building AWS, why artificial intelligence is Amazon's biggest opportunity ever, and what agentic commerce actually means.
