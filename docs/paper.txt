@@ -1,11 +1,11 @@
 INFOSECFOLLOW
 Today's Briefing
 
-A year-old root backdoor in Linux anacron packages and a hijacked Temurin download link expose how deeply attackers have burrowed into software supply chains.
+Google found a year-old root backdoor in anacron packages across Debian, Ubuntu, and Kali, deepening a week of software supply chain compromises.
 
-*Edition:* Friday, December 25, 2026, 1:35 PM EST
+*Edition:* Friday, December 25, 2026, 7:36 PM EST
 
-*Inside:* 10 security, 16 business and local, 7 sports, 2 reading.
+*Inside:* 10 security, 20 business and local, 7 sports, 2 reading.
 
 *1 big thing:* Google Uncovers Root Backdoor in Anacron
 
@@ -14,15 +14,15 @@ Tap right for the next story, left to go back.
 AT A GLANCE
 What's Moving Today
 
-*Trend:* Attackers hit software distribution plumbing: a root backdoor in anacron, a signed Temurin listing repointed offsite, and five download sites hijacked with AI tooling.
+*Trend:* Attackers poisoned software distribution three ways today: an anacron root backdoor, a leaked Adoptium signing key, and ScyllaDB's breached build and production systems.
 
-*Trend:* Certificate trust failed at both ends, with Apple patching an AirDrop impersonation bug and three wolfSSL client auth bypasses shipping without CVE identifiers.
+*Trend:* A Russian-language operator aimed an AI pentest tool at five download sites, while banks say AI-assisted hacking has democratized intrusion work.
 
-*Trend:* Banks say AI-assisted attacks have democratized hacking, while Zitron's year-end guide argues the same AI boom rests on bubble economics.
+*Trend:* Identity checks keep failing: CVE-2026-114015 let a nearby attacker impersonate an iPhone owner over AirDrop, and three wolfSSL bypasses defeated client certificates.
 
-*New:* Adminer shipped 6.3.4 to close a 9.8-severity pre-auth code execution flaw, and Coinbase lost corporate crypto to a deposit processing bug.
+*New:* INTERPOL's Operation HAECHI-VII identified 5,760 fraud suspects and seized roughly $142 million in assets over a five-month, multi-country push.
 
-*New:* Finland shot down a Russian missile over NATO airspace, and Beijing warned Trump's chip export curbs will shock global supply chains.
+*Updated:* Finland reported its second Russian airspace breach this week as Moscow ended the Christmas truce with a missile attack on Kyiv.
 
 SECURITY | SUPPLY CHAIN SECURITY
 Google Uncovers Root Backdoor in Anacron
@@ -36,19 +36,6 @@ Google researchers said Friday the year-old anacron backdoor also ships in Kali 
 *What to do:* Check the installed anacron version against that range and update once distributions publish clean packages.
 
 Sources: The Hacker News, BleepingComputer
-
-SECURITY | VULNERABILITIES AND EXPLOITS
-Adminer Patches Critical Pre-Auth Code Execution
-
-Adminer shipped version 6.3.4 on Friday to close a 9.8-severity flaw that let a visitor without an account run code on the web server.
-
-*Why it matters:* The official Docker image still ships the vulnerable build, so teams that update the usual way remain exposed.
-
-*Zoom in:* The attack runs through the database management tool's PostgreSQL connection code and starts at the login page.
-
-*What to do:* Move to 6.3.4 and verify the Adminer version inside every container built from the official image.
-
-Sources: The Hacker News
 
 SECURITY | SUPPLY CHAIN SECURITY
 Leaked Adoptium Key Signs Altered Temurin Listing
@@ -64,28 +51,15 @@ A bot account belonging to Eclipse Adoptium repointed the marketplace download l
 Sources: The Hacker News
 
 SECURITY | VULNERABILITIES AND EXPLOITS
-Apple Patches iOS AirDrop Certificate Flaw
+Adminer Patches Critical Pre-Auth Code Execution
 
-Security firm Calif reported that CVE-2026-114015 let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.
+Adminer shipped version 6.3.4 on Friday to close a 9.8-severity flaw that let a visitor without an account run code on the web server.
 
-*Why it matters:* Phones configured to receive files only from contacts still accepted the transfer, so that setting offered users no protection.
+*Why it matters:* The official Docker image still ships the vulnerable build, so teams that update the usual way remain exposed.
 
-*What to do:* Install iOS 27.3.1, which Apple shipped Monday, on every managed iPhone and iPad.
+*Zoom in:* The attack runs through the database management tool's PostgreSQL connection code and starts at the login page.
 
-*Between the lines:* Apple's advisory for the fix described only a risk of traffic interception, understating the file delivery path Calif demonstrated.
-
-Sources: The Hacker News
-
-SECURITY | VULNERABILITIES AND EXPLOITS
-Researcher Bypasses wolfSSL Client Certificate Checks
-
-Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.
-
-*Why it matters:* Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.
-
-*Zoom in:* An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted.
-
-*What to do:* Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds.
+*What to do:* Move to 6.3.4 and verify the Adminer version inside every container built from the official image.
 
 Sources: The Hacker News
 
@@ -99,6 +73,30 @@ ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its dev
 *What to watch:* ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software.
 
 Sources: SecurityWeek
+
+SECURITY | VULNERABILITIES AND EXPLOITS
+Apple Patches iOS AirDrop Certificate Flaw
+
+Security firm Calif reported that CVE-2026-114015 let a nearby attacker pose as an iPhone's owner over AirDrop and push a file that opened without a tap.
+
+*Why it matters:* Phones configured to receive files only from contacts still accepted the transfer, so that setting offered users no protection.
+
+*What to do:* Install iOS 27.3.1, which Apple shipped Monday, on every managed iPhone and iPad.
+
+*Between the lines:* Apple's advisory for the fix described only a risk of traffic interception, understating the file delivery path Calif demonstrated.
+
+Sources: The Hacker News
+
+SECURITY | RANSOMWARE AND CYBERCRIME
+INTERPOL Operation Seizes $142 Million
+
+INTERPOL said Operation HAECHI-VII identified 5,760 suspects and seized roughly $142 million in assets during a five-month push against cyber-enabled financial fraud.
+
+*Why it matters:* Voice phishing and romance scams move stolen corporate and consumer funds through banks worldwide, and the seizures mark where recovery still works.
+
+*When:* The operation ran from July through November 2026.
+
+Sources: The Hacker News
 
 SECURITY | NATION-STATE ACTIVITY
 Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack
@@ -124,14 +122,16 @@ A Russian-language operator used an AI-powered penetration testing tool to compr
 
 Sources: The Hacker News
 
-SECURITY | RANSOMWARE AND CYBERCRIME
-Hackers Exploit Coinbase Deposit Processing Bug
+SECURITY | VULNERABILITIES AND EXPLOITS
+Researcher Bypasses wolfSSL Client Certificate Checks
 
-Coinbase said attackers exploited a deposit processing bug Friday morning and stole a small amount of the exchange's own corporate cryptocurrency.
+Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.
 
-*Why it matters:* Logic flaws in deposit handling drain money without any intrusion, so exchanges must monitor accounting paths as closely as logins.
+*Why it matters:* Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.
 
-*Zoom in:* Coinbase patched the bug and said attackers reached no systems or accounts. Customer funds were not affected.
+*Zoom in:* An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted.
+
+*What to do:* Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds.
 
 Sources: The Hacker News
 
@@ -149,13 +149,13 @@ Sources: BleepingComputer
 BUSINESS AND POLITICS
 Finland Downs Russian Missile in NATO Airspace
 
-Finland said Friday it shot down a Russian missile that violated NATO airspace, and European leaders warned that even accidental incursions risk unintended escalation of the Ukraine war.
+Finland said Friday that a Russian military aircraft breached its skies, the second violation this week, as Moscow marked the end of the Christmas truce with a missile attack on Kyiv.
 
 *Why it matters:* A NATO member firing on Russian ordnance raises the odds of direct alliance-Russia conflict, a tail risk markets have largely discounted.
 
-*Between the lines:* Russia and Ukraine opened a two-day Christmas truce brokered by President Trump on Thursday. Both sides have since accused each other of violations.
+*Between the lines:* Finnish President Alexander Stubb said the object shot down earlier this week was highly likely a Russian cruise missile carrying explosives. Both sides reported truce violations.
 
-Sources: WSJ World News, FT World
+Sources: WSJ World News, FT Home, FT World
 
 BUSINESS AND POLITICS
 Beijing Warns on U.S. Chip Export Curbs
@@ -189,6 +189,26 @@ The Financial Times reported Friday that banks are under especially intense fire
 *What to watch:* NATO and the European Union are racing to shield the bloc's energy grid from cyberattack and sabotage after Russia's strikes on Ukraine.
 
 Sources: FT World, WSJ World News
+
+PITTSBURGH BUSINESS
+Pitt Volleyball Title Gets Commemorative Bobblehead
+
+A commemorative bobblehead marking Pitt's NCAA women's volleyball national championship went on sale Friday, offered only through a museum online store, WPXI reported.
+
+*Why it matters:* Pitt fans get a keepsake from coach Dan Fisher's title run, won December 20 against Louisville in San Antonio.
+
+*By the numbers:* The collectibles cost $40 each, plus a flat-rate shipping fee of $8 per order.
+
+Sources: WPXI
+
+PITTSBURGH BUSINESS
+Sports Betting Losses Mount in Pennsylvania
+
+WPXI reported Friday that a Pennsylvania man lost $10 million over six years to sports betting as online wagering expands through partnerships with athletic leagues.
+
+*Why it matters:* Legal sportsbooks now reach Pennsylvania phones around the clock, and compulsive gambling cases are growing alongside them.
+
+Sources: WPXI
 
 PITTSBURGH BUSINESS
 Health Report Details Molly O's Violations
@@ -233,6 +253,37 @@ The Post-Gazette reported Friday that Pittsburgh-area high school seniors are ap
 Sources: Pittsburgh Post-Gazette
 
 AROUND TOWN
+Volunteers Serve Thousands of Christmas Meals
+
+Volunteers delivered nearly 1,800 Christmas meals Friday to seniors and families across Greene and Fayette counties, while a Greensburg church crew served more than 600 across Westmoreland County.
+
+*Why it matters:* Homebound seniors and families short on groceries got a hot holiday meal and a visit, filling gaps left by stretched household budgets.
+
+*Zoom in:* The Oakmont Elks hosted its Christmas dinner so no one had to eat alone. Volunteers at Christmas Day at Pitt handed out winter coats and meals.
+
+Sources: WPXI, TribLive
+
+AROUND TOWN
+Golden Angel Drops Gold Coin Again
+
+An anonymous donor left a gold coin with the Salvation Army in Washington for the eighth straight year, pushing the charity to its Christmas season goal, WTAE reported Friday.
+
+*Why it matters:* The donation closes out the Washington chapter's holiday fundraising, which pays for its assistance programs in Washington County.
+
+Sources: WTAE
+
+AROUND TOWN
+Snow and Wind Hit Christmas Day
+
+WTAE forecasters said Friday that a warmer weekend follows Christmas Day's snow showers and peak wind gusts of 35 to 40 mph across Western Pennsylvania.
+
+*Why it matters:* Travel conditions improve across the region, while storms on both coasts keep delaying and canceling flights through the long holiday weekend.
+
+*By the numbers:* Localized snow accumulations reached about an inch in spots, enough to count as a dusting but short of a white Christmas, TribLive reported.
+
+Sources: WTAE, WPXI, TribLive
+
+AROUND TOWN
 Fox Chapel Students Raise $88,000 in Telethon
 
 Fox Chapel Area School District students and staff raised more than $88,000 for local and regional charities in the district's annual telethon, WPXI reported Friday.
@@ -271,17 +322,6 @@ Spotlight PA traced Friday how Pennsylvania's General Assembly became one of the
 Sources: Pittsburgh Post-Gazette
 
 AROUND TOWN
-Snow and Wind Hit Christmas Day
-
-WTAE forecasters say snow showers have ended and peak wind gusts of 35 to 40 mph will continue across Western Pennsylvania through Friday afternoon.
-
-*Why it matters:* Gusts and slick spots complicate Christmas travel in a region already caught in a national storm that canceled more than 700 flights Thursday.
-
-*By the numbers:* Localized snow accumulations could reach an inch in spots, WPXI reported.
-
-Sources: WTAE, WPXI
-
-AROUND TOWN
 Butler Schools' Top Officer Draws Minions
 
 James Green, the top police officer for the Butler Area School District, works at an easel in Broad Street Elementary's foyer, drawing Minions and Goofy to engage students.
@@ -315,11 +355,11 @@ Sources: TribLive
 PITTSBURGH
 Weather
 
-Christmas Day: Slight Chance Light Snow, high 32F.
-
-Tonight: Mostly Clear, low 29F.
+Tonight: Clear, low 29F.
 
 Saturday: Partly Sunny, high 45F.
+
+Saturday Night: Mostly Cloudy, low 30F.
 
 SPORTS
 Scoreboard

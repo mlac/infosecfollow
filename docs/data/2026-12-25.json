@@ -1,23 +1,23 @@
 {
   "date": "2026-12-25",
-  "headline": "A year-old root backdoor in Linux anacron packages and a hijacked Temurin download link expose how deeply attackers have burrowed into software supply chains.",
+  "headline": "Google found a year-old root backdoor in anacron packages across Debian, Ubuntu, and Kali, deepening a week of software supply chain compromises.",
   "emerging_trends": [
     {
-      "text": "Attackers now target the plumbing of software distribution, planting a backdoor in anacron and repointing a signed Temurin listing at an outside web host.",
+      "text": "Attackers keep poisoning software distribution channels, with the anacron backdoor, a leaked Adoptium signing key, and ScyllaDB's breached build systems all surfacing today.",
       "topic_title": "Google Uncovers Root Backdoor in Anacron",
       "link_phrase": "anacron",
       "_anchor": "trend-1"
     },
     {
-      "text": "A Russian-language operator used an AI penetration testing tool to hijack download sites, putting agentic offensive tooling into ordinary criminal operations.",
+      "text": "A Russian-language operator pointed an AI penetration testing tool at five download sites, the latest case of attackers handing intrusion work to automation.",
       "topic_title": "Attacker Hijacks Five Download Sites With AI",
       "link_phrase": "download sites",
       "_anchor": "trend-2"
     },
     {
-      "text": "Certificate trust keeps failing at both ends, from AirDrop impersonation on iPhones to three wolfSSL client certificate bypasses that carry no CVE identifiers.",
-      "topic_title": "Researcher Bypasses wolfSSL Client Certificate Checks",
-      "link_phrase": "wolfSSL",
+      "text": "Signature and certificate checks keep failing defenders, from the AirDrop impersonation flaw to marketplace listings that verify cleanly against a stolen Adoptium key.",
+      "topic_title": "Apple Patches iOS AirDrop Certificate Flaw",
+      "link_phrase": "AirDrop",
       "_anchor": "trend-3"
     }
   ],
@@ -57,6 +57,34 @@
       "_anchor": "i-ed64ef5091"
     },
     {
+      "title": "Leaked Adoptium Key Signs Altered Temurin Listing",
+      "area": "Supply Chain Security",
+      "latest_developments": "A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.",
+      "why_it_matters": "The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.",
+      "details": [
+        {
+          "label": "When",
+          "text": "The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked."
+        },
+        {
+          "label": "What to do",
+          "text": "Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums."
+        }
+      ],
+      "tags": [
+        "supply-chain",
+        "code-signing"
+      ],
+      "sources": [
+        {
+          "source": "The Hacker News",
+          "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+        }
+      ],
+      "_anchor": "i-352d4106f9"
+    },
+    {
       "title": "Adminer Patches Critical Pre-Auth Code Execution",
       "area": "Vulnerabilities and Exploits",
       "latest_developments": "Adminer shipped version 6.3.4 on Friday to close a 9.8-severity flaw that let a visitor without an account run code on the web server.",
@@ -85,32 +113,29 @@
       "_anchor": "i-e0673355fb"
     },
     {
-      "title": "Leaked Adoptium Key Signs Altered Temurin Listing",
-      "area": "Supply Chain Security",
-      "latest_developments": "A bot account belonging to Eclipse Adoptium repointed the marketplace download link for a Linux build of Eclipse Temurin 17 to an outside web host for four minutes.",
-      "why_it_matters": "The altered listing carried fresh signatures that verify against the project's marketplace signing key, so routine verification would pass a swapped Java development kit.",
+      "title": "ScyllaDB Breach Exposes Source Code, Customer Data",
+      "area": "Data Breaches",
+      "latest_developments": "ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its development, continuous integration, and production environments, exposing customer data and source code.",
+      "why_it_matters": "A build pipeline compromise at a database vendor puts every downstream ScyllaDB Cloud customer at risk of tampered releases.",
       "details": [
         {
-          "label": "When",
-          "text": "The swap happened December 24, 2026, hours after the signing key and other continuous integration secrets leaked."
-        },
-        {
-          "label": "What to do",
-          "text": "Audit any Temurin 17 Linux build pulled from the marketplace on December 24, 2026 against project checksums."
+          "label": "What to watch",
+          "text": "ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software."
         }
       ],
       "tags": [
-        "supply-chain",
-        "code-signing"
+        "breach",
+        "zero-day",
+        "supply-chain"
       ],
       "sources": [
         {
-          "source": "The Hacker News",
-          "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+          "source": "SecurityWeek",
+          "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+          "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
         }
       ],
-      "_anchor": "i-352d4106f9"
+      "_anchor": "i-4586c4d4f4"
     },
     {
       "title": "Apple Patches iOS AirDrop Certificate Flaw",
@@ -142,57 +167,29 @@
       "_anchor": "i-7c88228240"
     },
     {
-      "title": "Researcher Bypasses wolfSSL Client Certificate Checks",
-      "area": "Vulnerabilities and Exploits",
-      "latest_developments": "Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.",
-      "why_it_matters": "Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.",
+      "title": "INTERPOL Operation Seizes $142 Million",
+      "area": "Ransomware and Cybercrime",
+      "latest_developments": "INTERPOL said Operation HAECHI-VII identified 5,760 suspects and seized roughly $142 million in assets during a five-month push against cyber-enabled financial fraud.",
+      "why_it_matters": "Voice phishing and romance scams move stolen corporate and consumer funds through banks worldwide, and the seizures mark where recovery still works.",
       "details": [
         {
-          "label": "Zoom in",
-          "text": "An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted."
-        },
-        {
-          "label": "What to do",
-          "text": "Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds."
+          "label": "When",
+          "text": "The operation ran from July through November 2026."
         }
       ],
       "tags": [
-        "patch",
-        "tls"
+        "fraud",
+        "law-enforcement",
+        "phishing"
       ],
       "sources": [
         {
           "source": "The Hacker News",
-          "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
-          "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+          "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+          "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html"
         }
       ],
-      "_anchor": "i-97f72a1908"
-    },
-    {
-      "title": "ScyllaDB Breach Exposes Source Code, Customer Data",
-      "area": "Data Breaches",
-      "latest_developments": "ScyllaDB said a threat actor exploited a zero-day vulnerability to reach its development, continuous integration, and production environments, exposing customer data and source code.",
-      "why_it_matters": "A build pipeline compromise at a database vendor puts every downstream ScyllaDB Cloud customer at risk of tampered releases.",
-      "details": [
-        {
-          "label": "What to watch",
-          "text": "ScyllaDB has not named the flaw the attacker exploited or said whether it sat in third-party software."
-        }
-      ],
-      "tags": [
-        "breach",
-        "zero-day",
-        "supply-chain"
-      ],
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
-          "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
-        }
-      ],
-      "_anchor": "i-4586c4d4f4"
+      "_anchor": "i-c160a64b50"
     },
     {
       "title": "Lazarus Rewrites BLINDINGCAN Backdoor for Japan Attack",
@@ -249,28 +246,32 @@
       "_anchor": "i-f53af1ab99"
     },
     {
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug",
-      "area": "Ransomware and Cybercrime",
-      "latest_developments": "Coinbase said attackers exploited a deposit processing bug Friday morning and stole a small amount of the exchange's own corporate cryptocurrency.",
-      "why_it_matters": "Logic flaws in deposit handling drain money without any intrusion, so exchanges must monitor accounting paths as closely as logins.",
+      "title": "Researcher Bypasses wolfSSL Client Certificate Checks",
+      "area": "Vulnerabilities and Exploits",
+      "latest_developments": "Security researcher Abhinav Agarwal disclosed three ways to defeat client certificate authentication in wolfSSL, the TLS library used by servers and embedded devices, all now patched.",
+      "why_it_matters": "Client certificates gate access to many embedded and machine-to-machine systems, so a bypass hands an attacker the identity those systems trust.",
       "details": [
         {
           "label": "Zoom in",
-          "text": "Coinbase patched the bug and said attackers reached no systems or accounts. Customer funds were not affected."
+          "text": "An nginx server that rejected a client's certificate accepted that client's next request, because the failed first attempt changed which certificate authorities the server trusted."
+        },
+        {
+          "label": "What to do",
+          "text": "Move wolfSSL deployments to the patched release. No CVE identifiers exist to track these fixes in vulnerability feeds."
         }
       ],
       "tags": [
-        "crypto",
-        "exploit"
+        "patch",
+        "tls"
       ],
       "sources": [
         {
           "source": "The Hacker News",
-          "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+          "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+          "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
         }
       ],
-      "_anchor": "i-89c144aa73"
+      "_anchor": "i-97f72a1908"
     },
     {
       "title": "Casio Says Yotpo Breach Exposed 1.35 Million",
@@ -342,9 +343,9 @@
     }
   ],
   "weather": [
-    "Christmas Day: Slight Chance Light Snow, high 32F.",
-    "Tonight: Mostly Clear, low 29F.",
-    "Saturday: Partly Sunny, high 45F."
+    "Tonight: Clear, low 29F.",
+    "Saturday: Partly Sunny, high 45F.",
+    "Saturday Night: Mostly Cloudy, low 30F."
   ],
   "sports": [
     {
@@ -374,19 +375,24 @@
     "business_politics": [
       {
         "title": "Finland Downs Russian Missile in NATO Airspace",
-        "latest_developments": "Finland said Friday it shot down a Russian missile that violated NATO airspace, and European leaders warned that even accidental incursions risk unintended escalation of the Ukraine war.",
+        "latest_developments": "Finland said Friday that a Russian military aircraft breached its skies, the second violation this week, as Moscow marked the end of the Christmas truce with a missile attack on Kyiv.",
         "why_it_matters": "A NATO member firing on Russian ordnance raises the odds of direct alliance-Russia conflict, a tail risk markets have largely discounted.",
         "details": [
           {
             "label": "Between the lines",
-            "text": "Russia and Ukraine opened a two-day Christmas truce brokered by President Trump on Thursday. Both sides have since accused each other of violations."
+            "text": "Finnish President Alexander Stubb said the object shot down earlier this week was highly likely a Russian cruise missile carrying explosives. Both sides reported truce violations."
           }
         ],
         "sources": [
           {
             "source": "WSJ World News",
-            "title": "Finland Says It Shot Down a Russian Missile Violating NATO Airspace",
+            "title": "Finland Says Russia Has Violated Its Airspace a Second Time This Week",
             "url": "https://www.wsj.com/world/finland-says-it-shot-down-russian-missile-that-was-in-violation-of-nato-airspace-546fa428?mod=rss_worldnews"
+          },
+          {
+            "source": "FT Home",
+            "title": "Finland says downed object was probably a Russian cruise missile",
+            "url": "https://www.ft.com/content/3e8bd92e-b0ad-4744-8a82-c7a07e742dc6?syn-25a6b1a6=1"
           },
           {
             "source": "FT World",
@@ -481,6 +487,39 @@
     ],
     "business": [
       {
+        "title": "Pitt Volleyball Title Gets Commemorative Bobblehead",
+        "latest_developments": "A commemorative bobblehead marking Pitt's NCAA women's volleyball national championship went on sale Friday, offered only through a museum online store, WPXI reported.",
+        "why_it_matters": "Pitt fans get a keepsake from coach Dan Fisher's title run, won December 20 against Louisville in San Antonio.",
+        "details": [
+          {
+            "label": "By the numbers",
+            "text": "The collectibles cost $40 each, plus a flat-rate shipping fee of $8 per order."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Commemorative bobblehead celebrates Pitt volleyball national championship",
+            "url": "https://www.wpxi.com/news/local/commemorative-bobblehead-celebrates-pitt-volleyball-national-championship/E6CPYKGOJFG6NFTC3OQ3TQOGSU/"
+          }
+        ],
+        "_anchor": "i-db1c81f410"
+      },
+      {
+        "title": "Sports Betting Losses Mount in Pennsylvania",
+        "latest_developments": "WPXI reported Friday that a Pennsylvania man lost $10 million over six years to sports betting as online wagering expands through partnerships with athletic leagues.",
+        "why_it_matters": "Legal sportsbooks now reach Pennsylvania phones around the clock, and compulsive gambling cases are growing alongside them.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Pennsylvania man’s sports betting addiction highlights growing gambling concerns",
+            "url": "https://www.wpxi.com/news/local/pennsylvania-mans-sports-betting-addiction-highlights-growing-gambling-concerns/S7S4B6FDQ5FXXPTYKYKSCHFXQQ/"
+          }
+        ],
+        "_anchor": "i-26ac52d5df"
+      },
+      {
         "title": "Health Report Details Molly O's Violations",
         "latest_developments": "WPXI reported Friday on an Allegheny County Health Department report cataloging the violations inspectors found at Molly O's Bar and Grill when police served a search warrant this week.",
         "why_it_matters": "The report documents what regulators found inside a business that drew crowds for years, and it supports the county's case to keep the doors closed.",
@@ -554,6 +593,88 @@
     ],
     "around_town": [
       {
+        "title": "Volunteers Serve Thousands of Christmas Meals",
+        "latest_developments": "Volunteers delivered nearly 1,800 Christmas meals Friday to seniors and families across Greene and Fayette counties, while a Greensburg church crew served more than 600 across Westmoreland County.",
+        "why_it_matters": "Homebound seniors and families short on groceries got a hot holiday meal and a visit, filling gaps left by stretched household budgets.",
+        "details": [
+          {
+            "label": "Zoom in",
+            "text": "The Oakmont Elks hosted its Christmas dinner so no one had to eat alone. Volunteers at Christmas Day at Pitt handed out winter coats and meals."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WPXI",
+            "title": "Nearly 2K meals delivered to seniors, families across Southwestern Pennsylvania on Christmas Day",
+            "url": "https://www.wpxi.com/news/local/nearly-2k-meals-delivered-seniors-families-across-southwestern-pennsylvania-christmas-day/OVGS2HQK5BHEFFXXUL3MSS2M44/"
+          },
+          {
+            "source": "TribLive",
+            "title": "Greensburg church, volunteers serve more than 600 Christmas meals to community",
+            "url": "https://triblive.com/local/westmoreland/greensburg-church-volunteers-serve-more-than-600-christmas-meals-to-community/"
+          },
+          {
+            "source": "TribLive",
+            "title": "At Oakmont Elks’ Christmas dinner, no one has to eat alone",
+            "url": "https://triblive.com/local/valley-news-dispatch/at-oakmont-elks-christmas-dinner-no-one-has-to-eat-alone/"
+          },
+          {
+            "source": "TribLive",
+            "title": "Volunteers share warmth, holiday meals at Christmas Day at Pitt",
+            "url": "https://triblive.com/local/volunteers-share-warmth-holiday-meals-at-christmas-day-at-pitt/"
+          }
+        ],
+        "_anchor": "i-aba17fad81"
+      },
+      {
+        "title": "Golden Angel Drops Gold Coin Again",
+        "latest_developments": "An anonymous donor left a gold coin with the Salvation Army in Washington for the eighth straight year, pushing the charity to its Christmas season goal, WTAE reported Friday.",
+        "why_it_matters": "The donation closes out the Washington chapter's holiday fundraising, which pays for its assistance programs in Washington County.",
+        "details": [],
+        "sources": [
+          {
+            "source": "WTAE",
+            "title": "'Golden Angel' donates gold coin to Washington Salvation Army",
+            "url": "https://www.wtae.com/article/golden-angel-donates-gold-coin-washington-salvation-army/74794621"
+          }
+        ],
+        "_anchor": "i-dc394c6860"
+      },
+      {
+        "title": "Snow and Wind Hit Christmas Day",
+        "latest_developments": "WTAE forecasters said Friday that a warmer weekend follows Christmas Day's snow showers and peak wind gusts of 35 to 40 mph across Western Pennsylvania.",
+        "why_it_matters": "Travel conditions improve across the region, while storms on both coasts keep delaying and canceling flights through the long holiday weekend.",
+        "details": [
+          {
+            "label": "By the numbers",
+            "text": "Localized snow accumulations reached about an inch in spots, enough to count as a dusting but short of a white Christmas, TribLive reported."
+          }
+        ],
+        "sources": [
+          {
+            "source": "WTAE",
+            "title": "Warmer Weekend Ahead",
+            "url": "https://www.wtae.com/article/christmas-impact-day-morning-snow-windy-all-day/74793330"
+          },
+          {
+            "source": "WPXI",
+            "title": "Christmas morning will start with gusty winds, scattered snow showers",
+            "url": "https://www.wpxi.com/weather/christmas-morning-will-start-with-gusty-winds-scattered-snow-showers/UK4GN5LK3RHU7M2C3YGRF62Z6M/"
+          },
+          {
+            "source": "WTAE",
+            "title": "Winter storm brings flooding. power outages to Northeast, disrupts thousands of flights nationwide",
+            "url": "https://www.wtae.com/article/winter-storm-flooding-outages-northeast-disrupt-flights-nationwide/74792864"
+          },
+          {
+            "source": "TribLive",
+            "title": "Dreaming of a white Christmas? Keep dreaming, Pittsburgh",
+            "url": "https://triblive.com/local/regional/dreaming-of-a-white-christmas-keep-dreaming-pittsburgh/"
+          }
+        ],
+        "_anchor": "i-e68bb00bd3"
+      },
+      {
         "title": "Fox Chapel Students Raise $88,000 in Telethon",
         "latest_developments": "Fox Chapel Area School District students and staff raised more than $88,000 for local and regional charities in the district's annual telethon, WPXI reported Friday.",
         "why_it_matters": "Western Pennsylvania nonprofits pick up year-end funding from a student-run fundraiser now in its fourth decade.",
@@ -613,35 +734,6 @@
           }
         ],
         "_anchor": "i-a2e519ff4d"
-      },
-      {
-        "title": "Snow and Wind Hit Christmas Day",
-        "latest_developments": "WTAE forecasters say snow showers have ended and peak wind gusts of 35 to 40 mph will continue across Western Pennsylvania through Friday afternoon.",
-        "why_it_matters": "Gusts and slick spots complicate Christmas travel in a region already caught in a national storm that canceled more than 700 flights Thursday.",
-        "details": [
-          {
-            "label": "By the numbers",
-            "text": "Localized snow accumulations could reach an inch in spots, WPXI reported."
-          }
-        ],
-        "sources": [
-          {
-            "source": "WTAE",
-            "title": "Christmas Impact Day: Snow ends, windy all day",
-            "url": "https://www.wtae.com/article/christmas-impact-day-morning-snow-windy-all-day/74793330"
-          },
-          {
-            "source": "WPXI",
-            "title": "Christmas morning will start with gusty winds, scattered snow showers",
-            "url": "https://www.wpxi.com/weather/christmas-morning-will-start-with-gusty-winds-scattered-snow-showers/UK4GN5LK3RHU7M2C3YGRF62Z6M/"
-          },
-          {
-            "source": "WTAE",
-            "title": "Winter storm brings flooding. power outages to Northeast, disrupts thousands of flights nationwide",
-            "url": "https://www.wtae.com/article/winter-storm-flooding-outages-northeast-disrupt-flights-nationwide/74792864"
-          }
-        ],
-        "_anchor": "i-e68bb00bd3"
       },
       {
         "title": "Butler Schools' Top Officer Draws Minions",
@@ -846,98 +938,91 @@
     {
       "kind": "Trend",
       "status": null,
-      "text": "Attackers hit software distribution plumbing: a root backdoor in anacron, a signed Temurin listing repointed offsite, and five download sites hijacked with AI tooling.",
+      "text": "Attackers poisoned software distribution three ways today: an anacron root backdoor, a leaked Adoptium signing key, and ScyllaDB's breached build and production systems.",
       "links": [
         {
           "anchor": "i-ed64ef5091",
           "phrase": "anacron",
-          "start": 65,
-          "end": 72,
+          "start": 62,
+          "end": 69,
           "title": "Google Uncovers Root Backdoor in Anacron"
         },
         {
           "anchor": "i-352d4106f9",
-          "phrase": "Temurin listing",
-          "start": 83,
-          "end": 98,
+          "phrase": "Adoptium",
+          "start": 94,
+          "end": 102,
           "title": "Leaked Adoptium Key Signs Altered Temurin Listing"
         },
         {
-          "anchor": "i-f53af1ab99",
-          "phrase": "download sites",
-          "start": 127,
-          "end": 141,
-          "title": "Attacker Hijacks Five Download Sites With AI"
+          "anchor": "i-4586c4d4f4",
+          "phrase": "ScyllaDB",
+          "start": 120,
+          "end": 128,
+          "title": "ScyllaDB Breach Exposes Source Code, Customer Data"
         }
       ]
     },
     {
       "kind": "Trend",
       "status": null,
-      "text": "Certificate trust failed at both ends, with Apple patching an AirDrop impersonation bug and three wolfSSL client auth bypasses shipping without CVE identifiers.",
+      "text": "A Russian-language operator aimed an AI pentest tool at five download sites, while banks say AI-assisted hacking has democratized intrusion work.",
+      "links": [
+        {
+          "anchor": "i-f53af1ab99",
+          "phrase": "download sites",
+          "start": 61,
+          "end": 75,
+          "title": "Attacker Hijacks Five Download Sites With AI"
+        },
+        {
+          "anchor": "i-3c4e14ccbf",
+          "phrase": "banks",
+          "start": 83,
+          "end": 88,
+          "title": "Banks Absorb AI-Assisted Hacking Onslaught"
+        }
+      ]
+    },
+    {
+      "kind": "Trend",
+      "status": null,
+      "text": "Identity checks keep failing: CVE-2026-114015 let a nearby attacker impersonate an iPhone owner over AirDrop, and three wolfSSL bypasses defeated client certificates.",
       "links": [
         {
           "anchor": "i-7c88228240",
           "phrase": "AirDrop",
-          "start": 62,
-          "end": 69,
+          "start": 101,
+          "end": 108,
           "title": "Apple Patches iOS AirDrop Certificate Flaw"
         },
         {
           "anchor": "i-97f72a1908",
           "phrase": "wolfSSL",
-          "start": 98,
-          "end": 105,
+          "start": 120,
+          "end": 127,
           "title": "Researcher Bypasses wolfSSL Client Certificate Checks"
         }
       ]
     },
     {
-      "kind": "Trend",
-      "status": null,
-      "text": "Banks say AI-assisted attacks have democratized hacking, while Zitron's year-end guide argues the same AI boom rests on bubble economics.",
+      "kind": "Update",
+      "status": "new",
+      "text": "INTERPOL's Operation HAECHI-VII identified 5,760 fraud suspects and seized roughly $142 million in assets over a five-month, multi-country push.",
       "links": [
         {
-          "anchor": "i-3c4e14ccbf",
-          "phrase": "Banks",
-          "start": 0,
-          "end": 5,
-          "title": "Banks Absorb AI-Assisted Hacking Onslaught"
-        },
-        {
-          "anchor": "i-31ea0a9d4a",
-          "phrase": "Zitron's",
-          "start": 63,
-          "end": 71,
-          "title": "The 2026 Hater's Guide To The AI Bubble"
+          "anchor": "i-c160a64b50",
+          "phrase": "Operation HAECHI-VII",
+          "start": 11,
+          "end": 31,
+          "title": "INTERPOL Operation Seizes $142 Million"
         }
       ]
     },
     {
       "kind": "Update",
-      "status": "new",
-      "text": "Adminer shipped 6.3.4 to close a 9.8-severity pre-auth code execution flaw, and Coinbase lost corporate crypto to a deposit processing bug.",
-      "links": [
-        {
-          "anchor": "i-e0673355fb",
-          "phrase": "Adminer",
-          "start": 0,
-          "end": 7,
-          "title": "Adminer Patches Critical Pre-Auth Code Execution"
-        },
-        {
-          "anchor": "i-89c144aa73",
-          "phrase": "Coinbase",
-          "start": 80,
-          "end": 88,
-          "title": "Hackers Exploit Coinbase Deposit Processing Bug"
-        }
-      ]
-    },
-    {
-      "kind": "Update",
-      "status": "new",
-      "text": "Finland shot down a Russian missile over NATO airspace, and Beijing warned Trump's chip export curbs will shock global supply chains.",
+      "status": "updated",
+      "text": "Finland reported its second Russian airspace breach this week as Moscow ended the Christmas truce with a missile attack on Kyiv.",
       "links": [
         {
           "anchor": "i-b9f0551b79",
@@ -945,34 +1030,34 @@
           "start": 0,
           "end": 7,
           "title": "Finland Downs Russian Missile in NATO Airspace"
-        },
-        {
-          "anchor": "i-e5395af65b",
-          "phrase": "Beijing",
-          "start": 60,
-          "end": 67,
-          "title": "Beijing Warns on U.S. Chip Export Curbs"
         }
       ]
     },
     {
       "kind": "Update",
       "status": "new",
-      "text": "Fox Chapel students raised more than $88,000 in their telethon as USDA flagged an undeclared allergen in a Trader Joe's frozen burrito.",
+      "text": "Christmas in Western Pennsylvania: 1,800 delivered meals in Greene and Fayette counties, an eighth straight gold coin in Washington, and 40 mph gusts.",
       "links": [
         {
-          "anchor": "i-94586a44a9",
-          "phrase": "Fox Chapel",
-          "start": 0,
-          "end": 10,
-          "title": "Fox Chapel Students Raise $88,000 in Telethon"
+          "anchor": "i-aba17fad81",
+          "phrase": "1,800 delivered meals",
+          "start": 35,
+          "end": 56,
+          "title": "Volunteers Serve Thousands of Christmas Meals"
         },
         {
-          "anchor": "i-e8bb233a71",
-          "phrase": "Trader Joe's",
-          "start": 107,
-          "end": 119,
-          "title": "USDA Flags Trader Joe's Frozen Burritos"
+          "anchor": "i-dc394c6860",
+          "phrase": "gold coin",
+          "start": 108,
+          "end": 117,
+          "title": "Golden Angel Drops Gold Coin Again"
+        },
+        {
+          "anchor": "i-e68bb00bd3",
+          "phrase": "40 mph gusts",
+          "start": 137,
+          "end": 149,
+          "title": "Snow and Wind Hit Christmas Day"
         }
       ]
     }
@@ -984,18 +1069,21 @@
         "group": "security",
         "label": "Security",
         "feeds": 24,
-        "loaded": 24,
+        "loaded": 23,
         "window_hours": 24,
-        "in_window": 12,
-        "failed": [],
+        "in_window": 14,
+        "failed": [
+          {
+            "name": "Help Net Security",
+            "error": "HTTP 301"
+          }
+        ],
         "empty": [
           "Krebs on Security",
-          "Schneier on Security",
           "Dark Reading",
           "CISA Advisories",
           "The Record",
           "Ars Technica Security",
-          "Help Net Security",
           "Securelist (Kaspersky)",
           "Sophos News",
           "Unit 42 (Palo Alto)",
@@ -1012,13 +1100,13 @@
         "per_feed": {
           "The Hacker News": {
             "items": 50,
-            "in_window": 7,
-            "contributed": 7
+            "in_window": 9,
+            "contributed": 9
           },
           "BleepingComputer": {
             "items": 15,
-            "in_window": 2,
-            "contributed": 2
+            "in_window": 1,
+            "contributed": 1
           },
           "Krebs on Security": {
             "items": 10,
@@ -1027,8 +1115,8 @@
           },
           "Schneier on Security": {
             "items": 10,
-            "in_window": 0,
-            "contributed": 0
+            "in_window": 1,
+            "contributed": 1
           },
           "Dark Reading": {
             "items": 50,
@@ -1061,7 +1149,7 @@
             "contributed": 0
           },
           "Help Net Security": {
-            "items": 10,
+            "items": 0,
             "in_window": 0,
             "contributed": 0
           },
@@ -1147,12 +1235,12 @@
           "TribLive": {
             "items": 25,
             "in_window": 25,
-            "contributed": 21
+            "contributed": 25
           },
           "Pittsburgh Post-Gazette": {
-            "items": 13,
-            "in_window": 13,
-            "contributed": 3
+            "items": 14,
+            "in_window": 14,
+            "contributed": 5
           },
           "PublicSource": {
             "items": 10,
@@ -1176,18 +1264,18 @@
           },
           "KDKA": {
             "items": 30,
-            "in_window": 29,
-            "contributed": 5
+            "in_window": 22,
+            "contributed": 0
           },
           "WPXI": {
             "items": 15,
-            "in_window": 14,
-            "contributed": 12
+            "in_window": 15,
+            "contributed": 14
           },
           "WTAE": {
             "items": 20,
             "in_window": 20,
-            "contributed": 18
+            "contributed": 15
           }
         }
       },
@@ -1203,28 +1291,28 @@
         "per_feed": {
           "WSJ World News": {
             "items": 73,
-            "in_window": 17,
-            "contributed": 12
+            "in_window": 12,
+            "contributed": 11
           },
           "WSJ Markets": {
             "items": 60,
-            "in_window": 17,
-            "contributed": 10
+            "in_window": 13,
+            "contributed": 11
           },
           "WSJ US Business": {
             "items": 85,
-            "in_window": 21,
-            "contributed": 11
+            "in_window": 18,
+            "contributed": 14
           },
           "WSJ Politics": {
             "items": 21,
-            "in_window": 4,
+            "in_window": 2,
             "contributed": 2
           },
           "The Economist": {
             "items": 300,
-            "in_window": 8,
-            "contributed": 4
+            "in_window": 4,
+            "contributed": 2
           },
           "FT Home": {
             "items": 8,
@@ -1233,13 +1321,13 @@
           },
           "FT World": {
             "items": 25,
-            "in_window": 17,
+            "in_window": 16,
             "contributed": 11
           },
           "FT Markets": {
             "items": 25,
             "in_window": 5,
-            "contributed": 2
+            "contributed": 1
           }
         }
       },
@@ -1287,8 +1375,8 @@
           },
           "Not Just Football with Cam Heyward": {
             "items": 15,
-            "in_window": 11,
-            "contributed": 9
+            "in_window": 10,
+            "contributed": 10
           },
           "Pittsburgh Steelers (YouTube)": {
             "items": 15,
@@ -1301,9 +1389,9 @@
             "contributed": 1
           },
           "Post-Gazette Sports": {
-            "items": 5,
-            "in_window": 5,
-            "contributed": 5
+            "items": 4,
+            "in_window": 4,
+            "contributed": 4
           }
         }
       },
@@ -1313,7 +1401,7 @@
         "feeds": 3,
         "loaded": 3,
         "window_hours": 72,
-        "in_window": 28,
+        "in_window": 27,
         "failed": [],
         "empty": [],
         "per_feed": {
@@ -1324,8 +1412,8 @@
           },
           "ESPN Olympics": {
             "items": 25,
-            "in_window": 4,
-            "contributed": 4
+            "in_window": 3,
+            "contributed": 3
           },
           "Guardian Olympics": {
             "items": 20,
@@ -1386,24 +1474,24 @@
       "usage": {
         "claude-opus-5": {
           "inputTokens": 6,
-          "outputTokens": 24059,
+          "outputTokens": 29827,
           "cacheReadInputTokens": 0,
-          "cacheCreationInputTokens": 102100,
+          "cacheCreationInputTokens": 105925,
           "webSearchRequests": 0,
-          "costUSD": 1.622505,
+          "costUSD": 1.8049549999999999,
           "contextWindow": 3000000,
           "maxOutputTokens": 192000,
-          "thinkingTokens": 9173
+          "thinkingTokens": 13050
         }
       },
-      "cost_usd": 1.622505,
-      "duration_ms": 264299,
+      "cost_usd": 1.8049549999999999,
+      "duration_ms": 336357,
       "calls": 3
     }
   },
   "meta": {
-    "generated_at": "2026-12-25 13:35 EST",
-    "items_considered": 12,
+    "generated_at": "2026-12-25 19:36 EST",
+    "items_considered": 14,
     "window_hours": 24,
     "model": "opus",
     "fallback_model": "sonnet",
@@ -1482,9 +1570,11 @@
       "claude-opus-5"
     ],
     "model_calls": 3,
-    "model_cost_usd": 1.6225,
-    "model_duration_ms": 264299,
+    "model_cost_usd": 1.805,
+    "model_duration_ms": 336357,
     "local_from": null,
-    "feed_failures": []
+    "feed_failures": [
+      "Help Net Security"
+    ]
   }
 }
