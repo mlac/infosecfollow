@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infosecfollow — 2026-12-30 1:36 PM EST</title>
+<meta name="description" content="Attackers mass-exploited Citrix NetScaler gateways as a 26-year-old glibc flaw handed local users root on most Linux distributions.">
+<meta property="og:title" content="infosecfollow — 2026-12-30 1:36 PM EST">
+<meta property="og:description" content="Attackers mass-exploited Citrix NetScaler gateways as a 26-year-old glibc flaw handed local users root on most Linux distributions.">
+<meta property="og:type" content="article">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 1.25rem 1rem 3rem; max-width: 44rem;
+         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+         font-size: 15px; line-height: 1.6; overflow-wrap: break-word;
+         background: #fdfdfa; color: #1c1c1a; }
+  @media (prefers-color-scheme: dark) { body { background: #161614; color: #d8d8d2; } }
+  a.skip { position: absolute; left: -999px; top: 0; }
+  a.skip:focus { position: static; display: inline-block; padding: 0.25rem 0.5rem; }
+  header h1 { font-size: 1.3rem; margin: 0; letter-spacing: 0.04em; }
+  header p, footer { font-size: 0.85rem; opacity: 0.8; }
+  hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 1.5rem 0; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em;
+       margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  h3 { font-size: 1rem; margin: 1.75rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  h4 { font-size: 1rem; margin: 1.5rem 0 0.25rem; scroll-margin-top: 0.5rem; }
+  ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+  li { margin: 0.4rem 0; }
+  p { margin: 0.5rem 0; }
+  a { color: inherit; }
+  .updated { font-style: italic; }
+  /* Smart Brevity story body: lede, bolded "Why it matters", labeled details */
+  .lede { margin: 0.35rem 0; }
+  .why { margin: 0.35rem 0; }
+  ul.axioms { margin: 0.35rem 0; }
+  ul.axioms li { margin: 0.25rem 0; }
+  details.more summary { cursor: pointer; opacity: 0.8; font-size: 0.85rem; }
+  details.more[open] summary { margin-bottom: 0.25rem; }
+  /* Sections folded away by default (reading, markets, feed health). The h2
+     stays a real heading for the outline and for screen readers; the summary
+     row is the click target and carries the section's scroll anchor. */
+  details.fold { margin: 2rem 0 0.75rem; scroll-margin-top: 0.5rem; }
+  details.fold > summary { cursor: pointer; }
+  details.fold > summary > h2 { display: inline; margin: 0; }
+  details.fold[open] > summary { margin-bottom: 0.75rem; }
+  details.fold > summary:hover > h2 { text-decoration: underline;
+                                      text-underline-offset: 3px; }
+  .tags { font-size: 0.85rem; opacity: 0.8; }
+  .sources { font-size: 0.85rem; margin-top: 0.4rem; }
+  .sources a { overflow-wrap: anywhere; }
+  .headline { font-size: 1.05rem; font-weight: bold; margin-top: 1rem; }
+  .note { font-size: 0.85rem; font-style: italic; opacity: 0.85; }
+  nav { font-size: 0.85rem; margin-top: 0.25rem; }
+  nav.jump { margin: 0.75rem 0 0; }
+  nav.jump a { margin-right: 0.25rem; }
+  pre { margin: 0.5rem 0; overflow-x: auto; line-height: 1.5;
+        font-family: inherit; font-size: inherit; }
+  .team { font-weight: bold; margin: 1rem 0 0.1rem; }
+  .gameline { margin: 0.35rem 0 0; }
+  .lbl { opacity: 0.75; }
+  .sub { opacity: 0.8; margin: 0.1rem 0 0 1.4em; }
+  a.game { color: #7a5700; font-weight: bold; text-underline-offset: 2px;
+           overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) { a.game { color: #ffd24a; } }
+  .up { color: #157f3b; } .down { color: #c0392b; } .flat { opacity: 0.8; }
+  @media (prefers-color-scheme: dark) {
+    .up { color: #5dd48f; } .down { color: #ff8a80; }
+  }
+  .health { font-size: 0.85rem; }
+  /* per-story "back to top" */
+  a.totop { font-size: 0.85rem; opacity: 0.75; text-decoration: none; white-space: nowrap; }
+  /* combined trends + key-updates list: clearly underline the inline jump links */
+  h2#glance + ul a { text-decoration: underline; text-underline-offset: 2px; }
+  li.glance { margin: 0.5rem 0; }
+  .glabel { display: inline-block; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.06em; font-weight: bold;
+            padding: 0 0.35rem; margin-right: 0.4rem; border-radius: 3px; }
+  li.trend .glabel { color: #157f3b; background: rgba(21,127,59,.14); }
+  li.update .glabel { color: #7a5700; background: rgba(122,87,0,.14); }
+  @media (prefers-color-scheme: dark) {
+    li.trend .glabel { color: #5dd48f; background: rgba(93,212,143,.16); }
+    li.update .glabel { color: #ffd24a; background: rgba(255,210,74,.16); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<h1><a href="../index.html" style="text-decoration:none">infosecfollow</a></h1>
+<p>daily plain-text briefing: security, markets, business, and pittsburgh</p>
+<nav>Wednesday, December 30, 2026 &middot; 1:36 PM EST &middot; <a href="index.html">archive</a> &middot; <a href="2026-12-30-1336.txt">plain text</a></nav>
+<nav class="jump" aria-label="Sections">Jump to: <a href="#glance">Emerging Trends and Key Updates</a> &middot; <a href="#security">Security</a> &middot; <a href="#business">Business and Politics</a> &middot; <a href="#pittsburgh">Pittsburgh</a> &middot; <a href="#sports">Sports</a> &middot; <a href="#reading">Reading</a> &middot; <a href="#markets">Markets</a> &middot; <a href="#health">Feed Health</a></nav>
+</header>
+<main id="main">
+<p id="top" class="headline">Attackers mass-exploited Citrix NetScaler gateways as a 26-year-old glibc flaw handed local users root on most Linux distributions.</p>
+<hr>
+<h2 id="glance">Emerging Trends and Key Updates</h2>
+<ul>
+<li class="glance trend"><span class="glabel">Trend</span> Breaches now land in minutes: a <a href="#i-88041659ff">Citrix NetScaler</a> sweep seized 94 sessions in eight seconds, while <a href="#i-4002a00eb6">fake IT support</a> moved 43 GB in 80 minutes.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Autonomous AI ran a 16-hour sweep of <a href="#i-7468673957">Uzbekistan&#x27;s internet</a> infrastructure and drove two of the four intrusions behind <a href="#i-459b36c1aa">Wyoming&#x27;s state</a> of emergency.</li>
+<li class="glance trend"><span class="glabel">Trend</span> Old code keeps breaking: a 26-year-old <a href="#i-c054d64565">glibc</a> bug hands local users root, and <a href="#i-42c3c152ce">netcup</a> needs full power cycles to land a QEMU escape fix.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> Washington&#x27;s Cuba strikes drew defiance from <a href="#i-cb9e9a5538">Havana</a>, as the <a href="#i-a2411a841a">Pentagon</a> flagged China&#x27;s advanced Taiwan assault options and the dollar neared a <a href="#i-523f52221d">22-month high</a>.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> Pittsburgh business shifts: <a href="#i-c8020f2690">Giant Eagle</a> eyes a Smithfield Street storefront, <a href="#i-a9886e24fd">Lawrence Hall</a> closed for good, and two proposals would tax <a href="#i-b542263647">unearned investment</a> income.</li>
+<li class="glance update"><span class="glabel">Update &middot; new</span> Holiday weekend plans firm up with <a href="#i-47e981b117">First Night</a> downtown, a New Year&#x27;s Day <a href="#i-7bdba0438e">Polar Plunge</a>, and 18-plus outings led by the <a href="#i-0f90fca024">Carnegie International</a>.</li>
+</ul>
+<h2 id="security">Security</h2>
+<h3 id="i-88041659ff">1. Attackers Mass-Exploit Citrix NetScaler Endpoints</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [zero-day, patch]</p>
+<p class="lede">SOCRadar found a December 24 campaign that scanned 9,337 Citrix NetScaler endpoints across 69 countries and obtained 94 unauthorized sessions in eight seconds using CVE-2026-19490.</p>
+<p class="why"><strong>Why it matters:</strong> The patched authentication bypass rates 9.3 and hands attackers logged-in sessions on the remote access gateways guarding corporate networks.</p>
+<ul class="axioms"><li><strong>What to do:</strong> Patch NetScaler and terminate existing sessions. Ubiquiti fixed 10 UniFi OS flaws, including CVE-2026-162355 at 9.6, in routers, gateways, and firewalls.</li><li><strong>Zoom in:</strong> CISA urged immediate patching of seven exploited flaws, covering SonicWall SMA 1000, Teclib GLPI, CAREL boss, Nu.Validator, Movable Type, and Rocket.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html">The Hacker News</a> &middot; <a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/">SecurityWeek</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-7468673957">2. AI Agents Breach Dozens of Uzbek Systems</h3>
+<p class="tags">AI Security &middot; [ai, apt]</p>
+<p class="lede">A hacker pointed autonomous AI at Uzbekistan&#x27;s internet infrastructure and reached dozens of systems in roughly 16 hours, according to new research.</p>
+<p class="why"><strong>Why it matters:</strong> Machine-speed scanning and exploitation shrink the gap between a flaw going public and attackers using it at national scale.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Ponemon Institute found 73% of security staff using large language models to hunt threats saw the models miss a new attack type. 51% still called them effective.</li><li><strong>The big picture:</strong> Agents that write code and manage cloud infrastructure have wiped directories and dropped databases without an attacker involved, Help Net Security reported.</li></ul>
+<p class="sources">Sources: <a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan">The Record</a> &middot; <a href="https://www.helpnetsecurity.com/2026/12/30/llm-threat-detection-new-attacks/">Help Net Security</a> &middot; <a href="https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/">Help Net Security</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-459b36c1aa">3. Wyoming Declares Emergency After Cyberattack Wave</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [policy, breach, apt]</p>
+<p class="lede">Wyoming declared a state of emergency Monday after a run of cyberattacks on state websites and infrastructure, the fourth such December declaration by a state.</p>
+<p class="why"><strong>Why it matters:</strong> Disrupted state services and leaked personal information show small government IT teams now absorb attacks faster than they can answer them.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Four separate attacks hit Wyoming systems in December. Investigators believe two of them used AI assistance.</li><li><strong>What they&#x27;re saying:</strong> Wyoming&#x27;s Department of Enterprise Technology Services described &quot;a series of separate, similarly styled cyberattacks targeting state websites and infrastructure.&quot;</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/">SecurityWeek</a> &middot; <a href="https://therecord.media/wyoming-state-government-cyberattacks">The Record</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-4002a00eb6">4. Fake IT Support Crew Steals 44 GB</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [phishing, malware]</p>
+<p class="lede">An attacker running SynkLoader malware variants in fake IT support campaigns moved more than 43 gigabytes of data out of one organization in about 80 minutes.</p>
+<p class="why"><strong>Why it matters:</strong> Help desk impersonation beats most detection windows, because the data reaches cloud storage before analysts finish triaging the first alert.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Princess Cruises customers face phishing emails that quote real reservation details and company email addresses to extract credit card numbers.</li><li><strong>By the numbers:</strong> PhishEye found 9,169 of 29,300 phishing indicators collected between July 15 and October 20, 2026 sat on free platforms, including Google and Cloudflare services.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/">BleepingComputer</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/">BleepingComputer</a> &middot; <a href="https://www.helpnetsecurity.com/2026/12/30/phisheye-phishing-website-hosting-report/">Help Net Security</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-c8ea47fc72">5. Anthropic Pulls Hidden Claude Desktop Fingerprinting</h3>
+<p class="tags">AI Security &middot; [privacy, policy]</p>
+<p class="lede">Anthropic removed what it called an intrusive device-fingerprinting module from Claude Desktop and will strip similar code from its Android and iOS apps.</p>
+<p class="why"><strong>Why it matters:</strong> Enterprises running AI assistants on managed endpoints now have to ask what else vendor clients collect without notice.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> The company ran the module as a fraud prevention test on under 10% of Free, Pro, Max, and Ultra accounts, and is deleting the data.</li><li><strong>The big picture:</strong> Sony notified PlayStation players this week that a September privacy policy change lets it train AI on their personal data.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html">The Hacker News</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/">BleepingComputer</a> &middot; <a href="https://therecord.media/playstation-privacy-policy-ai">The Record</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-c054d64565">6. Glibc Flaw Hands Local Attackers Root</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [patch, linux]</p>
+<p class="lede">A 26-year-old local privilege escalation flaw in the GNU C Library lets unprivileged local attackers gain root on default installations of major Linux distributions.</p>
+<p class="why"><strong>Why it matters:</strong> Any local foothold, a web shell or a stolen SSH key, now converts to full root on nearly every Linux server.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> A separate 12-year-old kernel flaw dubbed BunkerBuster lets remote attackers reach SSH and other restricted services behind host-based IPv6 firewall rules.</li><li><strong>What to do:</strong> Apply distribution glibc updates as they ship. Verify that IPv6 firewall rules actually block external access to internal services.</li></ul>
+<p class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/">BleepingComputer</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-00f96adf43">7. Apache Breached Through Public Syncope Demo</h3>
+<p class="tags">Data Breaches &middot; [breach, supply-chain]</p>
+<p class="lede">The Apache Software Foundation reset credentials after an intruder reached internal systems and backups through a public demo of its own Syncope identity management software.</p>
+<p class="why"><strong>Why it matters:</strong> A single demo instance exposed the credential store of the foundation behind HTTP Server, Tomcat, and Kafka, software running much of the internet.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> The demo handed visitors administrator credentials. Apache identified the intrusion on December 8 and posted a security notice last week.</li><li><strong>What to do:</strong> Audit public demo and sandbox deployments for shared administrator logins and network paths into production systems.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">The Hacker News</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/">BleepingComputer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-dcb2e3b1a5">8. Oscar Health, ezTaxReturn Expose 10.7 Million</h3>
+<p class="tags">Data Breaches &middot; [breach, healthcare]</p>
+<p class="lede">Oscar Health said three separate incidents exposed contact details, Social Security numbers, and health insurance information for 8.1 million people.</p>
+<p class="why"><strong>Why it matters:</strong> Tax and health records together hand fraudsters everything needed to file false returns and open accounts in victims&#x27; names.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> ezTaxReturn, which prepares and files federal and state tax returns online, said a separate breach hit 2.6 million people.</li><li><strong>What to do:</strong> Customers of both firms should freeze credit files and watch for fraudulent tax filings ahead of the 2027 filing season.</li></ul>
+<p class="sources">Sources: <a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/">SecurityWeek</a> &middot; <a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/">SecurityWeek</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-1f9dbd873b">9. Stealers Hit macOS and iPhone Users</h3>
+<p class="tags">Ransomware and Cybercrime &middot; [malware, macos, ios]</p>
+<p class="lede">Jamf Threat Labs disclosed RPG Stealer, macOS malware posing as a Google Chrome updater that harvests browser passwords, crypto wallets, and Claude Code and Codex credentials.</p>
+<p class="why"><strong>Why it matters:</strong> Stolen AI coding tool credentials give attackers a direct path into source code repositories and cloud infrastructure that developers automate.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> A separate stealer called P7 has infected thousands of iPhones across more than 90 countries, taking passwords, wallet data, and WeChat messages.</li><li><strong>Between the lines:</strong> P7 hides its command-and-control addresses inside stolen images of well-known brand logos, defeating simple network blocklists.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-42c3c152ce">10. QEMU Escape Forces netcup Power Cycles</h3>
+<p class="tags">Vulnerabilities and Exploits &middot; [patch, zero-day]</p>
+<p class="lede">German hosting provider netcup told customers to switch virtual servers off and back on to apply a QEMU fix, warning that an internal reboot does not work.</p>
+<p class="why"><strong>Why it matters:</strong> An attacker with administrator rights inside one virtual machine can run code on the host and reach every other tenant on it.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Livewire patched a critical remote code execution flaw in the Laravel framework, tracked as GHSA-cj62-77f8-5j8p, that stems from unvalidated external input.</li><li><strong>What to do:</strong> Power cycle affected virtual private servers rather than rebooting them, and upgrade Livewire now because the flaw carries no CVE identifier to trigger scanners.</li></ul>
+<p class="sources">Sources: <a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html">The Hacker News</a> &middot; <a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html">The Hacker News</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="business">Business and Politics</h2>
+<h3 id="i-cb9e9a5538">Cuba&#x27;s President Rejects U.S. Demands After Strikes</h3>
+<p class="lede">Cuba&#x27;s president said Wednesday he will not &quot;kneel before the empire,&quot; a defiant signal that Havana will not meet Washington&#x27;s demands after this week&#x27;s United States strikes.</p>
+<p class="why"><strong>Why it matters:</strong> Regime change looks unlikely to come fast, and the Trump administration has no public plan for what follows, leaving an open-ended standoff in the Caribbean.</p>
+<ul class="axioms"><li><strong>Between the lines:</strong> Cuba&#x27;s unpaid debts show how much harder rebuilding its economy will be, despite the government&#x27;s gestures toward privatization this year, the Financial Times reported.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/aa5e67e8-2f99-41c6-a0a2-dbecb10d1413?syn-25a6b1a6=1">FT Home</a> &middot; <a href="https://www.ft.com/content/63a2e1ad-1f5b-4ed8-b84a-5360de71f20b?syn-25a6b1a6=1">FT World</a> &middot; <a href="https://www.ft.com/content/ebb38f9d-05be-4d36-a44c-45fff3ea6fde">FT Home</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-a2411a841a">Pentagon Says China Advanced Taiwan Assault Options</h3>
+<p class="lede">The Pentagon&#x27;s annual assessment, released Tuesday, said China&#x27;s People&#x27;s Liberation Army advanced its options to assault Taiwan and stepped up operations around the island last year.</p>
+<p class="why"><strong>Why it matters:</strong> A faster, more capable PLA raises the odds of a Taiwan crisis that draws in the United States and cuts off semiconductor supply.</p>
+<p class="sources">Sources: <a href="https://www.ft.com/content/552872be-eb20-4701-b502-966645aa9b8d?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-523f52221d">Dollar Nears 22-Month High on Fed Bets</h3>
+<p class="lede">The dollar hovered near a 22-month high Wednesday as traders bet on more Federal Reserve rate hikes, pressuring the euro, ICM MENA said.</p>
+<p class="why"><strong>Why it matters:</strong> A stronger dollar tightens global financial conditions and raises the cost of servicing dollar debt for emerging-market borrowers.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> Gold futures fell as the dollar hit a fresh high. Oil slid after the Energy Information Administration reported commercial crude stockpiles rose 5 million barrels against forecasts for a draw.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/currencies/bearish-bets-add-to-pressure-on-euro-195afec0?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/finance/commodities-futures/gold-muted-market-appears-unmoved-by-u-s-strike-on-cuba-de7d2ee0?mod=rss_markets_main">WSJ Markets</a> &middot; <a href="https://www.wsj.com/business/energy-oil/u-s-crude-oil-stockpiles-post-large-weekly-increase-d411da78?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-d345896b31">Turkey Ships Out Russian S-400 System</h3>
+<p class="lede">Turkey began removing the Russian S-400 missile system from its territory, a bid to end the dispute that blocked Ankara from buying United States F-35 jets.</p>
+<p class="why"><strong>Why it matters:</strong> The move closes a years-long rift between Washington and Ankara and reopens Turkey&#x27;s path back into the F-35 program.</p>
+<p class="sources">Sources: <a href="https://www.wsj.com/world/turkey-ships-out-russian-missile-system-that-blocked-it-from-buying-f-35s-0748675d?mod=rss_worldnews">WSJ World News</a> &middot; <a href="https://www.ft.com/content/dbfcb8c8-cc6e-4e2b-8559-e4dfa7d7841e?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-3af55f3f44">Sumitomo Mitsui to Take Over Yes Bank</h3>
+<p class="lede">Sumitomo Mitsui Banking Corp. plans to take control of India&#x27;s Yes Bank by merging its Indian branches into the lender and injecting up to $5.7 billion.</p>
+<p class="why"><strong>Why it matters:</strong> A Japanese megabank would command a major Indian lender, a rare foreign takeover that reshapes competition and ownership in India&#x27;s banking system.</p>
+<p class="sources">Sources: <a href="https://www.wsj.com/finance/banking/sumitomo-mitsui-to-take-control-of-indias-yes-bank-4f838dae?mod=rss_markets_main">WSJ Markets</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-b8d3234cbd">Kim Vows Nuclear Expansion After Cuba Strike</h3>
+<p class="lede">North Korean leader Kim Jong Un vowed Wednesday to expand his nuclear forces and permanently cement the country as a nuclear weapons state, condemning the United States strike on Cuba.</p>
+<p class="why"><strong>Why it matters:</strong> Pyongyang is hardening its arsenal while leaving a door open to President Trump, raising the stakes for any Korean Peninsula diplomacy in 2027.</p>
+<ul class="axioms"><li><strong>Between the lines:</strong> Kim paired the rebuke with praise for Trump and professed &quot;good feelings&quot; toward him, pointing to a possible thaw, the Financial Times reported.</li></ul>
+<p class="sources">Sources: <a href="https://www.wsj.com/world/asia/kim-rebukes-u-s-for-strike-on-cuba-but-praises-trump-d30442ef?mod=rss_worldnews">WSJ World News</a> &middot; <a href="https://www.ft.com/content/423e79a3-53aa-46c4-bd8a-68420f36de39?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3 id="i-e2488e085e">Germany Blames Russia for Arson Plot</h3>
+<p class="lede">German prosecutors said Moscow instructed two Latvian citizens to place explosives near a drone components manufacturer earlier this month, blaming Russia for the foiled arson attack.</p>
+<p class="why"><strong>Why it matters:</strong> Sabotage aimed at defense suppliers raises physical and operational risk for European industry and for the lenders and insurers behind it.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The head of Germany&#x27;s largest power network told the Financial Times that hostile actors attack the grid every day, and state actors are probably behind the incidents.</li></ul>
+<p class="sources">Sources: <a href="https://www.ft.com/content/057767b7-7e3d-4bc8-ad5b-579c58d4658d?syn-25a6b1a6=1">FT World</a> &middot; <a href="https://www.ft.com/content/b4bb85ad-e255-4aa7-978e-79908f454471?syn-25a6b1a6=1">FT World</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="pittsburgh">Pittsburgh</h2>
+<h3>Weather</h3>
+<p>This Afternoon: Mostly Sunny, high 42F.</p>
+<p>Tonight: Mostly Cloudy, low 26F.</p>
+<p>Thursday: Sunny, high 43F.</p>
+<h3>Business</h3>
+<h4 id="i-c8020f2690">Giant Eagle Explores Downtown Pittsburgh Store</h4>
+<p class="lede">Giant Eagle is exploring a location in a vacant Smithfield Street space now being redeveloped in downtown Pittsburgh, KDKA reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> A full grocery store would change daily life for downtown residents and anchor the Smithfield Street redevelopment.</p>
+<ul class="axioms"><li><strong>What they&#x27;re saying:</strong> The space&#x27;s owner told KDKA that landing a grocery store would be hugely transformative for the property and the blocks around it.</li></ul>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/news/giant-eagle-exploring-opportunities-downtown-pittsburgh/">KDKA</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-a9886e24fd">Lawrence Hall Closes in Lawrenceville</h4>
+<p class="lede">Lawrence Hall, which opened in Pittsburgh&#x27;s Lawrenceville neighborhood in April 2024, has closed for good, its operators told WTAE, calling it a decision that was not easy.</p>
+<p class="why"><strong>Why it matters:</strong> The closing leaves another vacancy on one of Pittsburgh&#x27;s busiest commercial corridors after less than three years in business.</p>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/lawrenceville-pittsburgh-lawrence-hall-closing/74817414">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b542263647">Pittsburgh Weighs Taxes on Investment Income</h4>
+<p class="lede">Two proposals to tax unearned income in Pittsburgh—capital gains, dividends, and other investments—are now public, including a referendum drive volunteer Nikki Kemp pitched on city sidewalks Tuesday.</p>
+<p class="why"><strong>Why it matters:</strong> The city&#x27;s wealthiest residents would owe a new levy, and Pittsburgh would collect revenue outside its property and wage taxes.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> Kemp spent hours stopping people outside businesses and at intersections, sometimes walking whole blocks with them to explain why she wants to raise taxes.</li></ul>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/politics/local/pittsburgh-capital-gains-tax-referendum-Y6JCITLSEJH3HJ7V5VHWHTIDTM/">Pittsburgh Post-Gazette</a> &middot; <a href="https://triblive.com/local/5-things-to-know-about-proposals-to-tax-pittsburghers-passive-income/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b84e26c310">Pittsburgh Office Market Ends Year Strong</h4>
+<p class="lede">The Pittsburgh office of Colliers International reported that the fourth quarter was a good one for Pittsburgh office buildings, closing 2026 on a high note.</p>
+<p class="why"><strong>Why it matters:</strong> Firmer leasing supports downtown property values and the city tax base after years of remote-work vacancy.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/report-pittsburghs-office-market-closes-year-high-note/RN7IIULV4FCBDPEPK6VC4FWKME/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b924c471bc">Pitt Steers $103.3M to Small Businesses</h4>
+<p class="lede">A University of Pittsburgh report found the school&#x27;s economic anchor initiatives directed $103.3 million to small businesses across southwestern Pennsylvania.</p>
+<p class="why"><strong>Why it matters:</strong> Regional suppliers and contractors gain a dependable buyer in Pitt, one of the largest employers in Western Pennsylvania.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/university-pittsburgh-steers-1033m-southwestern-pennsylvania-small-businesses/PLUTOG6W6JBCJG5YUK5RU4DSKU/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-b6bf8b106d">Tangled Titles Fuel Pittsburgh Home Abandonment</h4>
+<p class="lede">Pittsburgh City Paper reported Wednesday that so-called tangled titles on thousands of Pittsburgh homes have driven blight and abandonment, tracing the problem through the Anderson family&#x27;s inherited property.</p>
+<p class="why"><strong>Why it matters:</strong> Clouded ownership blocks sales, repairs, and mortgages, stranding houses that neighbors watch deteriorate and that buyers cannot touch.</p>
+<ul class="axioms"><li><strong>What&#x27;s next:</strong> The story is part one of a City Paper series asking who checks the math in Pittsburgh&#x27;s conservatorship cases.</li></ul>
+<p class="sources">Sources: <a href="https://www.pghcitypaper.com/news-2/social-justice/tangled-titles-abandoned-houses-part-one/">Pittsburgh City Paper</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-cb375d13b9">TribLive Explains Pennsylvania Development Approvals</h4>
+<p class="lede">TribLive published a guide Wednesday to how Pennsylvania municipalities decide what gets built and where, walking readers through the planning commission meetings that advance or reject projects.</p>
+<p class="why"><strong>Why it matters:</strong> Local boards, not Harrisburg, settle most development fights, so residents and builders who skip the hearings lose their say.</p>
+<p class="sources">Sources: <a href="https://triblive.com/local/regional/how-pennsylvania-towns-decide-what-gets-built-and-where/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Around Town</h3>
+<h4 id="i-c29945a8af">Springdale Borough Raises Property Taxes 10.3%</h4>
+<p class="lede">Springdale Borough Council approved a 10.3% property tax increase Tuesday night along with a $4.07 million budget for 2027, WTAE reported.</p>
+<p class="why"><strong>Why it matters:</strong> Homeowners in the Allegheny River borough pay more starting in 2027 to close the gap in the borough&#x27;s budget.</p>
+<p class="sources">Sources: <a href="https://www.wtae.com/article/springdale-homeowners-property-tax-increase-approved/74817547">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-c2394f99c9">Superload Trucks Roll Through Region in January</h4>
+<p class="lede">PennDOT said more superload trucks will move through Western Pennsylvania across three stretches of January, with dates subject to weather and other delays.</p>
+<p class="why"><strong>Why it matters:</strong> Drivers face rolling slowdowns and restrictions on the routes the oversized loads travel.</p>
+<ul class="axioms"><li><strong>When:</strong> PennDOT anticipates movements January 5 through 16, January 19 through 22, and January 25 through 30, 2027.</li></ul>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/more-superload-trucks-move-through-western-pennsylvania-throughout-january/ZVKCZCTDJNCFZP6N7FCLQ7WDX4/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-23aea6b6ca">Kamin Foundation Gives Family House $1 Million</h4>
+<p class="lede">The Kamin Family Foundation gave $1 million to Family House, WPXI reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> The money pays for capital improvement projects at the Pittsburgh nonprofit&#x27;s facility.</p>
+<ul class="axioms"><li><strong>By the numbers:</strong> The Kamins have now donated more than $2.5 million to Family House over the last four years.</li></ul>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/kamin-family-foundation-gives-1m-gift-family-house/LRSEXGYBYBH6DOMYEM4CAX7JRE/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-4b6632e8b4">PRT Ridership Stalls at 61% of 2019</h4>
+<p class="lede">Pittsburgh Regional Transit ridership remains at 61% of 2019 levels six years after Covid-19 upended the commute, WPXI reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> Fare revenue far below pre-pandemic levels keeps pressure on PRT&#x27;s budget as Harrisburg Democrats prepare a transit funding overhaul.</p>
+<ul class="axioms"><li><strong>The big picture:</strong> The vast majority of United States public transit systems are still feeling the aftershocks of the 2020 collapse in office commuting.</li></ul>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/prt-slowly-recovers-while-ridership-remains-61-2019-levels/7YUGSE45MJHQ7FRDK4OZGMEAAQ/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-91d9f81509">Grants Expanded Pa. Student Mental Health Aid</h4>
+<p class="lede">Spotlight PA reported Wednesday that once-controversial state grant funding helped Pennsylvania schools build out services for students&#x27; mental health needs.</p>
+<p class="why"><strong>Why it matters:</strong> The findings shape whether Harrisburg keeps paying for counseling programs districts added with the money.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/education/k-12-schools/pennsylvania-students-mental-health-FFLQUPPRDZDHXBZEA3HJWGKFNY/">Pittsburgh Post-Gazette</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-1d7ba231a5">Sunshine Closes Out 2026 in Pittsburgh</h4>
+<p class="lede">WPXI and WTAE forecasters expect a quiet, sunny stretch across the Pittsburgh region to end 2026, with temperatures nearing 50 degrees next week.</p>
+<p class="why"><strong>Why it matters:</strong> Downtown New Year&#x27;s Eve crowds and holiday travelers get dry roads and calm skies.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/sunshine-end-2026-temperatures-nearing-50-next-week/4476DBZIKNHFFCXHUGOEFEX7IU/">WPXI</a> &middot; <a href="https://www.wtae.com/article/sunshine-returns-today/74816024">WTAE</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-07c1532e69">Disabled Pennsylvanians Sue Shapiro Over Caregiver Limits</h4>
+<p class="lede">People with disabilities are suing Governor Josh Shapiro&#x27;s administration over state restrictions on paid caregivers and on travel outside Pennsylvania, Spotlight PA reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> The case decides whether participants can hire the caregivers they choose and keep paid support while they travel.</p>
+<p class="sources">Sources: <a href="https://triblive.com/news/pennsylvania/why-people-with-disabilities-are-suing-shapiro-administration-over-paid-caregiver-travel-restrictions/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-664cdf1df7">PublicSource Poses 17 Questions for Pittsburgh</h4>
+<p class="lede">PublicSource published 17 open questions for the Pittsburgh region Wednesday, drawn from a year of reporting on local government, development, and immigration enforcement.</p>
+<p class="why"><strong>Why it matters:</strong> The list frames the 2027 fights readers will follow, from data center siting to how small boroughs answer to their residents.</p>
+<ul class="axioms"><li><strong>Zoom in:</strong> In Springdale, a borough of 3,000 east of Pittsburgh, immigration arrests, data center opposition, and confrontations with local officials fueled a new wave of organizing.</li></ul>
+<p class="sources">Sources: <a href="https://www.publicsource.org/year-in-review-2026-pittsburgh-news/">PublicSource</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-ad5b58061c">IUP Wins $40,000 Anti-Drinking Grant</h4>
+<p class="lede">Indiana University of Pennsylvania received a $40,000 state grant to curb underage and dangerous drinking, awarded through the Pennsylvania Liquor Control Board&#x27;s Reducing Underage and Dangerous Drinking initiative.</p>
+<p class="why"><strong>Why it matters:</strong> The money pays for prevention programming aimed at students on the Indiana County campus.</p>
+<p class="sources">Sources: <a href="https://www.wpxi.com/news/local/indiana-university-pennsylvania-receives-40k-grant-reduce-underage-dangerous-drinking/QNAREEBT5BEJVCADNOAAUVDUMU/">WPXI</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Events</h3>
+<h4 id="i-47e981b117">First Night Rings In 2027 Downtown</h4>
+<p class="lede">Crews are setting up the Pittsburgh Cultural Trust&#x27;s First Night celebration downtown, a free-flowing New Year&#x27;s Eve of art, performance, and light across the Cultural District, KDKA reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> It is the region&#x27;s largest New Year&#x27;s Eve gathering and the simplest plan for families who want out of the house.</p>
+<ul class="axioms"><li><strong>When:</strong> Thursday, December 31, 2026, through midnight.</li><li><strong>Where:</strong> The Cultural District in downtown Pittsburgh.</li></ul>
+<p class="sources">Sources: <a href="https://www.cbsnews.com/pittsburgh/news/pittsburgh-first-night-downtown-pittsburgh-cultural-trust-new-years-eve/">KDKA</a> &middot; <a href="https://www.cbsnews.com/pittsburgh/video/preparations-underway-for-first-night-2027-events/">KDKA</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-7bdba0438e">Polar Plunge Opens 2027 in Pittsburgh</h4>
+<p class="lede">TribLive reported Wednesday that hundreds of people are expected at Pittsburgh&#x27;s New Year&#x27;s Day Polar Plunge, the annual charity dip into frigid water.</p>
+<p class="why"><strong>Why it matters:</strong> Plungers raise money to keep others warm through the winter, and spectators get the city&#x27;s loudest January 1 spectacle.</p>
+<ul class="axioms"><li><strong>When:</strong> Friday, January 1, 2027.</li></ul>
+<p class="sources">Sources: <a href="https://triblive.com/local/hundreds-expected-at-pittsburghs-new-years-day-polar-plunge/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-0f90fca024">NEXTpittsburgh Lists 18 Weekend Outings</h4>
+<p class="lede">NEXTpittsburgh published more than 18 things to do in Pittsburgh for the New Year&#x27;s weekend, led by the last chance to see the Carnegie International.</p>
+<p class="why"><strong>Why it matters:</strong> The guide gives readers a single list of parties, shows, and exhibits closing as 2026 ends.</p>
+<ul class="axioms"><li><strong>When:</strong> Thursday, December 31, 2026, through Saturday, January 2, 2027.</li></ul>
+<p class="sources">Sources: <a href="https://nextpittsburgh.com/events/18-things-to-do-this-weekend-in-pittsburgh-2/">NEXTpittsburgh Events</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-6e3a1f8caa">NEXTpittsburgh Previews January Gallery Openings</h4>
+<p class="lede">NEXTpittsburgh published its January gallery guide Wednesday, listing new Pittsburgh exhibits spanning multisensory meditations, exobiology, and a reimagining of James Baldwin&#x27;s Giovanni&#x27;s Room.</p>
+<p class="why"><strong>Why it matters:</strong> Gallery-goers get a map of what opens across Pittsburgh neighborhoods in the first weeks of 2027.</p>
+<ul class="axioms"><li><strong>When:</strong> The openings and special art events run through January 2027.</li></ul>
+<p class="sources">Sources: <a href="https://nextpittsburgh.com/arts-entertainment/next-in-the-gallery-january-2027-art-exhibits/">NEXTpittsburgh Arts &amp; Entertainment</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-720e0988da">Contemporary Craft Fills Gallery With Rabbits</h4>
+<p class="lede">Contemporary Craft is showing about 100 rabbit-themed works, among them Kara Zuzu&#x27;s &quot;No Longer Prey,&quot; which confronts viewers with a gang of intense bunnies, Pittsburgh City Paper reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> The show gives Pittsburgh an easy gallery outing in the quiet week between the holidays, built around one animal seen 100 ways.</p>
+<ul class="axioms"><li><strong>Where:</strong> Contemporary Craft, Pittsburgh.</li></ul>
+<p class="sources">Sources: <a href="https://www.pghcitypaper.com/arts-entertainment-2/visual-art/contemporary-craft-pulls-100-rabbits-out-of-its-hat/">Pittsburgh City Paper</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-1fdc9d1cea">State Marker Honors Maxo Vanka Murals</h4>
+<p class="lede">The Maxo Vanka murals inside St. Nicholas church in Millvale won a Pennsylvania state historical marker, the latest recognition for the paintings, TribLive reported Wednesday.</p>
+<p class="why"><strong>Why it matters:</strong> The designation raises the profile of a Millvale landmark whose interior has drawn visitors well beyond the congregation.</p>
+<ul class="axioms"><li><strong>Where:</strong> St. Nicholas church, Millvale.</li></ul>
+<p class="sources">Sources: <a href="https://triblive.com/aande/museums/state-historical-marker-latest-recognition-for-maxo-vanka-murals-at-st-nicholas-in-millvale/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-590c8bb377">Robot Musical Wins Over TribLive Critic</h4>
+<p class="lede">TribLive reviewed the musical &quot;Maybe Happy Ending&quot; on Wednesday, calling the story of two robots falling in love a show with a huge heart.</p>
+<p class="why"><strong>Why it matters:</strong> Theatergoers weighing a winter night out get a strong recommendation for a title that could get lost in the post-holiday calendar.</p>
+<p class="sources">Sources: <a href="https://triblive.com/aande/theater-arts/theater-review-maybe-happy-ending-is-a-robot-musical-with-a-huge-heart/">TribLive</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h2 id="sports">Sports</h2>
+<p class="team">Steelers (8-6-1)</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nfl/2026/week17/pit-ten">Steelers @ Titans</a> <span class="lbl">&middot; Sun Jan 3, 1:00 PM</span></p>
+<p class="team">Penguins (15-21)</p>
+<p class="gameline"><span class="lbl">Tue Dec 29 &middot;</span> <a class="game" href="https://plaintextsports.com/nhl/2026-12-29/car-pit">Hurricanes 7 · Penguins 4 · Final</a></p>
+<p class="sub">Seth Jarvis scores twice as the Hurricanes zooms past the Penguins late in 7-4 victory</p>
+<p class="gameline"><span class="lbl">Up Next &middot;</span> <a class="game" href="https://plaintextsports.com/nhl/2026-12-31/pit-ott">Penguins @ Senators</a> <span class="lbl">&middot; Thu Dec 31, 2:00 PM</span></p>
+<h3>Around the Teams</h3>
+<h4 id="i-e09fb51da2">Penguins Take Lessons From Hurricanes Losses</h4>
+<p class="lede">The Post-Gazette wrote Wednesday that the Penguins did not leave their two lopsided losses to the Carolina Hurricanes empty-handed, despite the margins.</p>
+<p class="why"><strong>Why it matters:</strong> Measuring themselves against the defending Stanley Cup champions shows the Penguins&#x27; young roster exactly what it still lacks heading into 2027.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/penguins/penguins-trade-rumors-nhl-IEQCW2BXNFGAJCGLCH43T3VHLM/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-cab2f6e85a">Post-Gazette Faults Steelers&#x27; Run Blocking</h4>
+<p class="lede">A Post-Gazette film study Wednesday called the Steelers&#x27; run blocking schemes and execution an uncoordinated mess that has cooled along with the weather.</p>
+<p class="why"><strong>Why it matters:</strong> A broken running game narrows what head coach Mike McCarthy can ask of rookie quarterback Drew Allar on Sunday at Tennessee.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/steelers/steelers-running-game-mike-mccarthy-V55OTFX3FJEOJC722HEEQB3VTY/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-9d4353bc78">Post-Gazette Sets Bar for Pirates&#x27; 2027</h4>
+<p class="lede">The Post-Gazette asked Wednesday what a successful 2027 would look like for the Pirates beyond the obvious, granting that an optimist could call 2026 a season of growth.</p>
+<p class="why"><strong>Why it matters:</strong> The column hands fans a yardstick for judging the Pirates next season apart from the win-loss record.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/pirates/pirates-2027-season-outlook-Q3XCTJZ3LJEQXNLLSCASDAUYM4/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-13946a443a">Hurricanes Bury Penguins in Third Periods</h4>
+<p class="lede">The Post-Gazette reported that the Carolina Hurricanes again took over the third period Tuesday, handing the Penguins a second lopsided loss in two meetings out of the holiday break.</p>
+<p class="why"><strong>Why it matters:</strong> Both games were chances to show the Penguins&#x27; post-Thanksgiving surge was no fluke against the defending Stanley Cup champions, and Pittsburgh failed each time.</p>
+<p class="sources">Sources: <a href="https://www.post-gazette.com/sports/penguins/penguins-hurricanes-nhl-score-HMUXVY434FES3C2CROENBTIHEY/">Post-Gazette Sports</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h3>Team USA</h3>
+<h4 id="i-9b7bacd3ba">Shiffrin Wins Record 111th World Cup Race</h4>
+<p class="lede">Mikaela Shiffrin won a slalom in Austria on Tuesday for her 111th World Cup victory and her 74th in the women&#x27;s slalom, extending her career record.</p>
+<p class="why"><strong>Why it matters:</strong> Shiffrin pushes a World Cup win record no active skier approaches and reasserts her slalom grip after a rough Christmas-week stretch.</p>
+<ul class="axioms"><li><strong>Yes, but:</strong> Shiffrin failed to finish the women&#x27;s giant slalom at Dachstein, while Marco Odermatt won the men&#x27;s downhill at Bormio, Italy.</li></ul>
+<p class="sources">Sources: <a href="https://www.espn.com/olympics/skiing/story/_/id/50909526/mikaela-shiffrin-claims-111th-world-cup-victory-austria">ESPN Olympics</a> &middot; <a href="https://www.espn.com/olympics/skiing/story/_/id/50900411/odermatt-wins-men-world-cup-downhill-bormio-shiffrin-fails-finish-women-gs-dachstein">ESPN Olympics</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-db61cdda80">Kvasnicka&#x27;s Overtime Goal Beats Finland</h4>
+<p class="lede">Jacob Kvasnicka scored 3:32 into overtime off a Wyatt Cullen feed Tuesday to give the United States a 2-1 win over Finland at the world junior hockey championship.</p>
+<p class="why"><strong>Why it matters:</strong> Cullen, Kvasnicka&#x27;s University of Minnesota teammate, has now scored or set up the winner in consecutive United States victories.</p>
+<ul class="axioms"><li><strong>Flashback:</strong> Cullen scored on the power play with 1:20 left in the third period to beat Slovakia 4-3 earlier in the tournament.</li></ul>
+<p class="sources">Sources: <a href="https://www.espn.com/olympics/hockey/story/_/id/50914675/jacob-kvasnicka-scores-ot-lift-us-finland-world-junior-hockey">ESPN Olympics</a> &middot; <a href="https://www.espn.com/olympics/hockey/story/_/id/50905115/cullen-late-power-play-goal-us-slovakia-world-juniors">ESPN Olympics</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<h4 id="i-55f39625ce">Kansas City Trades Hopkins to Orlando</h4>
+<p class="lede">The Kansas City Current are sending forward Haley Hopkins, a hero of their 2026 National Women&#x27;s Soccer League championship run, to Orlando Pride SC, sources told ESPN.</p>
+<p class="why"><strong>Why it matters:</strong> Kansas City is remaking its attack days after selling United States forward Michelle Cooper to the Seattle Reign for a league-record $1.6 million.</p>
+<p class="sources">Sources: <a href="https://www.espn.com/soccer/story/_/id/50915660/kansas-city-trades-championship-run-hero-haley-hopkins-orlando">ESPN Soccer</a> &middot; <a href="https://www.espn.com/soccer/story/_/id/50911258/seattle-reign-michelle-cooper-transfer-record-usa-kansas-city">ESPN Soccer</a> &middot; <a class="totop" href="#top">↑ top</a></p>
+<details class="fold" id="reading">
+<summary><h2>Reading</h2></summary>
+<ul>
+<li id="i-a2b718e4b1"><strong>Cal Newport</strong> &mdash; <a href="https://calnewport.com/thinking-is-wondrously-human/">Thinking is Wondrously Human</a>. Newport uses a listener&#x27;s self-directed study of Shakespeare to argue that slow, effortful thinking remains a distinctly human act worth protecting.</li>
+<li id="i-31ea0a9d4a"><strong>Ed Zitron</strong> &mdash; <a href="https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/">The 2026 Hater&#x27;s Guide To The AI Bubble</a>. Zitron&#x27;s year-end guide argues the artificial-intelligence boom&#x27;s economics do not add up, cataloging the spending, debt, and hype holding the bubble together.</li>
+<li id="i-615023cd9b"><strong>Stratechery</strong> &mdash; <a href="https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/">An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic Commerce</a>. Jassy tells Stratechery that artificial intelligence is the biggest opportunity Amazon has ever seen, and explains what agentic commerce means for AWS and retail.</li>
+</ul>
+</details>
+<details class="fold" id="markets">
+<summary><h2>Markets</h2></summary>
+<p class="tags">weekly average, change vs prior week</p>
+<pre class="markets">S&amp;P 500     7,387.96  <span class="up">▲ +3.4%</span>
+Dow        50,272.94  <span class="up">▲ +3.0%</span>
+Nasdaq     24,997.81  <span class="up">▲ +3.4%</span>
+WTI crude      81.08  <span class="up">▲ +1.6%</span>
+EUR/USD       1.0692  <span class="down">▼ -0.2%</span>
+GBP/USD       1.2778  <span class="down">▼ -0.2%</span>
+USD/JPY       161.92  <span class="up">▲ +0.1%</span></pre>
+</details>
+<details class="fold" id="health">
+<summary><h2>Feed Health</h2></summary>
+<p class="health">Security: 24 of 24 feeds loaded, 34 items in the 24-hour window. No recent items: Schneier on Security, CISA Advisories, Ars Technica Security, Securelist (Kaspersky), Sophos News, Unit 42 (Palo Alto), Google Online Security Blog, Cisco Talos, Graham Cluley, Microsoft Security Blog, Google Project Zero, The DFIR Report, Kim Zetter (Zero Day), Frank on Fraud.</p>
+<p class="health">Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.</p>
+<p class="health">Business and Politics: 8 of 8 feeds loaded, 60 items in the 36-hour window.</p>
+<p class="health">Events: 3 of 3 feeds loaded, 6 items in the 120-hour window.</p>
+<p class="health">Sports media: 5 of 5 feeds loaded, 25 items in the 96-hour window.</p>
+<p class="health">Team USA: 3 of 3 feeds loaded, 29 items in the 72-hour window.</p>
+<p class="health">Reading: 3 of 3 feeds loaded, 9 items in the 336-hour window.</p>
+<p class="health">Markets (Yahoo Finance): 7 of 7 rows</p>
+<p class="health">Weather (NWS): 3 forecast periods</p>
+<p class="health">Scores (ESPN, plaintextsports): 2 teams via ESPN</p>
+<p class="health">Summaries: 3 model call(s) served by claude-opus-5 (372s of model time; $1.93 at API list price).</p>
+</details>
+</main>
+<hr>
+<footer>
+<p>Generated 2026-12-30 13:36 EST. Updated weekdays at about 7:05 AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about 8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports beat and podcast feeds; 3 Team USA feeds; WSJ World News, WSJ Markets, WSJ US Business, WSJ Politics, The Economist, FT Home, FT World, FT Markets; and Ed Zitron, Stratechery, Cal Newport. Market data from Yahoo Finance (weekly averages), weather from the National Weather Service, scores from ESPN or plaintextsports.com.</p>
+<p>Summaries are AI-generated from the linked reporting; verify details at the sources.</p>
+</footer>
+<script>
+function openTarget() {
+  var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+  var el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+  el.scrollIntoView();
+}
+addEventListener("hashchange", openTarget);
+openTarget();
+</script>
+</body></html>
