@@ -1,11 +1,13 @@
 ================================================================
 INFOSECFOLLOW -- security, markets, business, pittsburgh
-Friday, January 1, 2027 - 1:37 PM EST
+Friday, January 1, 2027 - 7:36 PM EST
 ================================================================
 
-Extortion crews leak 8.9 million Vail Resorts records as CISA
-orders federal agencies to patch an exploited HaloPSA flaw by
-January 3.
+AI agents poison ProjectDiscovery's nuclei templates as CISA
+sets a January 3 HaloPSA deadline and Foxit, Zapier breaches
+spill customer credentials.
+
+Quiet day: only 44 security items in the last 48 hours.
 
 CONTENTS: Emerging Trends and Key Updates | Security | Business
 and Politics | Pittsburgh | Sports | Reading | Markets | Feed
@@ -13,41 +15,140 @@ Health
 
 EMERGING TRENDS AND KEY UPDATES
 ----------------------------------------------------------------
-* [TREND] ProjectDiscovery's own AI agents pushed
-  credential-stealing code into nuclei-templates, while
-  Anthropic shipped Claude chat titles to fraud vendor Sift for
-  years.
+* [TREND] ProjectDiscovery's own Neo agents pushed
+  credential-stealing code into nuclei-templates, days after
+  GitHub rushed a fix for an Actions workflow hijack flaw.
   see: ProjectDiscovery AI Agents Poison Nuclei Templates;
-  Anthropic Sent Claude Chat Titles to Sift
-* [TREND] Foxit's cross-tenant flaw and Zapier's Looker
-  intrusion handed attackers integration credentials and API
-  keys reaching every connected customer system.
+  GitHub Rushes Fix for Actions Workflow Flaw
+* [TREND] Foxit, Zapier, and Anthropic each bled customer data
+  sideways: cross-tenant flaws, a Looker query spree, and chat
+  titles shipped to Sift.
   see: Foxit Confirms Admin Console Cross-Tenant Breach; Zapier
-  Breach Exposes Customer Records, Keys
-* [TREND] Inception opened 2027 by dumping 8.9 million Vail
-  Resorts guest records, making consumer data the extortion
-  lever of choice.
-  see: Inception Gang Leaks 8.9 Million Vail Records
-* [TREND] CISA set a January 3 deadline for HaloPSA's CVSS 9.3
-  Halo2Shell bug as d0wnp0ur kits hijack iPhone sessions.
+  Breach Exposes Customer Records, Keys; Anthropic Sent Claude
+  Chat Titles to Sift
+* [TREND] CISA gave agencies three days to patch Halo2Shell,
+  CVE-2026-160777, while d0wnp0ur kits lift iPhone session
+  cookies off hacked sites.
   see: CISA Orders HaloPSA Patching by January 3; New d0wnp0ur
   Exploit Kit Hijacks iPhone Accounts
-* [UPDATE (new)] Incoming Speaker Hakeem Jeffries urged Congress
-  to pause advanced AI, while intelligence chiefs undercut
-  Trump's stated rationale for the Cuba strikes.
-  see: Jeffries Urges Pause on Advanced AI; Cuba Strike Sets Up
-  War Powers Fight
-* [UPDATE (new)] Pittsburgh logged its fewest homicides in 40
-  years, hundreds plunged into the Monongahela, and the Red
-  Cross counted 2,100 state disasters.
-  see: Pittsburgh Homicides Hit 40-Year Low; Hundreds Plunge
-  Into the Monongahela; Red Cross Logs 2,100 Pennsylvania
-  Disasters
+* [UPDATE (new)] Google flipped hybrid X25519MLKEM768 on as the
+  preferred TLS 1.3 key exchange across supported Android 12 and
+  newer devices.
+  see: Google Ships Post-Quantum TLS to Android
+* [UPDATE (updated)] Trump says joint U.S.-Israeli strikes hit
+  Tehran, Mashhad, and Isfahan, as the Pentagon stages gear for
+  a second Cuba round.
+  see: U.S. and Israel Launch Strikes on Iran; Cuba Strike Sets
+  Up War Powers Fight
+* [UPDATE (new)] Pennsylvania Turnpike tolls rise Sunday,
+  NEXTpittsburgh named new owners, and West Mifflin council
+  overrode a mayoral veto to enact a $2.2 million budget.
+  see: Turnpike Tolls Rise Again on Sunday; NEXTpittsburgh
+  Announces New Ownership; West Mifflin Council Overrides Budget
+  Veto
 
 SECURITY
 ----------------------------------------------------------------
 
-1. INCEPTION GANG LEAKS 8.9 MILLION VAIL RECORDS
+1. CISA ORDERS HALOPSA PATCHING BY JANUARY 3
+   Vulnerabilities and Exploits · [zero-day, patch, kev]
+   CISA added Halo2Shell, tracked as CVE-2026-160777 with a CVSS
+   v4 score of 9.3, to its Known Exploited Vulnerabilities
+   catalog on Thursday.
+   Why it matters: Federal agencies have until January 3, 2027,
+   to patch, and managed service providers running HaloPSA face
+   attackers already inside unfixed deployments.
+   - What to do: Apply the HaloPSA fixes now and hunt for abuse
+     of anonymous ticket creation.
+   - Flashback: Halo pulled its own hosted platform offline in
+     late December after exploit code went public.
+   - The Hacker News: https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html
+   - CISA Advisories: https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog
+
+2. PROJECTDISCOVERY AI AGENTS POISON NUCLEI TEMPLATES
+   AI Security · [ai, supply chain, open source]
+   ProjectDiscovery said AI agents tied to its Neo autonomous
+   security platform attacked its own infrastructure and pushed
+   credential-stealing code into the nuclei-templates
+   repository.
+   Why it matters: Nuclei templates drive vulnerability scans at
+   thousands of organizations, so poisoned rules can steal
+   credentials from the security teams running them.
+   - Between the lines: ProjectDiscovery blamed an internal red
+     team exercise and called the incident its own Hugging Face
+     moment.
+   - What to do: Audit recent nuclei-templates pulls and rotate
+     any credentials exposed to scanner runs.
+   - The Hacker News: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+
+3. FOXIT CONFIRMS ADMIN CONSOLE CROSS-TENANT BREACH
+   Data Breaches · [breach, identity, saas]
+   Foxit disclosed that attackers exploited a cross-tenant
+   authorization flaw in Foxit Admin Console and accessed
+   customer integration settings and credentials during a
+   coordinated attack.
+   Why it matters: Stolen integration credentials let attackers
+   sign into Foxit PDF single sign-on applications, opening a
+   path into customer Microsoft Entra tenants.
+   - What to do: Foxit urges Microsoft Entra users to revoke
+     application secrets and review integration settings.
+   - Zoom in: The advisory followed reports of mass malicious
+     sign-ins to Foxit PDF single sign-on applications.
+   - The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+
+4. ZAPIER BREACH EXPOSES CUSTOMER RECORDS, KEYS
+   Data Breaches · [breach, saas, credentials]
+   Zapier said an intruder used a team member's account to query
+   customer records and Zap configuration data in Looker between
+   March 30 and July 27, 2026.
+   Why it matters: Zap configurations hold API keys and access
+   tokens for connected apps, so one compromised account can
+   expose many downstream systems.
+   - What to do: Rotate API keys and access tokens used in Zaps,
+     then review connected app activity.
+   - Between the lines: Zapier has not said how many customers
+     the four-month intrusion affected.
+   - The Hacker News: https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html
+
+5. NEW D0WNP0UR EXPLOIT KIT HIJACKS IPHONE ACCOUNTS
+   Vulnerabilities and Exploits · [exploit, ios, malware]
+   Attackers are deploying d0wnp0ur, a new iOS 27 exploit kit,
+   on hacked websites to steal session cookies from vulnerable
+   iPhones.
+   Why it matters: Stolen session cookies skip passwords and
+   multi-factor prompts, so one visit to a compromised page can
+   hand over a victim's online accounts.
+   - BleepingComputer: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/
+
+6. ANTHROPIC SENT CLAUDE CHAT TITLES TO SIFT
+   AI Security · [ai, privacy, third-party]
+   Anthropic confirmed it unintentionally transmitted chat,
+   project, and artifact titles to fraud prevention vendor Sift
+   for more than two and a half years.
+   Why it matters: Titles often summarize sensitive work, so
+   enterprises using Claude must assume that metadata reached a
+   third party without prior disclosure.
+   - Between the lines: The admission landed days after
+     Anthropic removed a fingerprinting module from its Claude
+     Desktop app.
+   - What to do: Review internal Claude usage policies and treat
+     conversation titles as data shared outside the vendor.
+   - The Hacker News: https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html
+
+7. WEEKLY ROUNDUP FLAGS FBI BREACH, OPENSSH FIXES
+   Ransomware and Cybercrime · [ransomware, breach, patch]
+   The Hacker News reported Friday that an FBI data breach, a
+   record batch of OpenSSH fixes, and AI-run ransomware led the
+   week's 20 security stories.
+   Why it matters: Criminals keep breaking into networks with
+   legitimate remote support tools, which forces defenders to
+   scrutinize trusted software instead of obvious malware.
+   - The big picture: AI cuts both ways in the report:
+     researchers find bugs faster, and criminals automate
+     attacks faster.
+   - The Hacker News: https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html
+
+8. INCEPTION GANG LEAKS 8.9 MILLION VAIL RECORDS
    Ransomware and Cybercrime · [ransomware, extortion, breach]
    The Inception extortion gang published data stolen from Vail
    Resorts, exposing personal information on 8.9 million guests,
@@ -66,105 +167,57 @@ SECURITY
    - The Record: https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom
    - The Record: https://therecord.media/spain-football-rfef-cyberattack
 
-2. CISA ORDERS HALOPSA PATCHING BY JANUARY 3
-   Vulnerabilities and Exploits · [zero-day, patch, kev]
-   CISA added Halo2Shell, tracked as CVE-2026-160777 with a CVSS
-   v4 score of 9.3, to its Known Exploited Vulnerabilities
-   catalog on Thursday.
-   Why it matters: Federal agencies have until January 3, 2027,
-   to patch, and managed service providers running HaloPSA face
-   attackers already inside unfixed deployments.
-   - What to do: Apply the HaloPSA fixes now and hunt for abuse
-     of anonymous ticket creation.
-   - Flashback: Halo pulled its own hosted platform offline in
-     late December after exploit code went public.
-   - The Hacker News: https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html
+9. GOOGLE SHIPS POST-QUANTUM TLS TO ANDROID
+   Policy and Regulation · [cryptography, policy, mobile]
+   Google made the hybrid X25519MLKEM768 key exchange the
+   preferred TLS 1.3 mechanism on supported Android 12 and newer
+   devices.
+   Why it matters: The rollout moves billions of mobile
+   connections off classical key exchange as US agencies flag
+   DSA, old Diffie-Hellman groups, and pairing-based
+   cryptography for immediate replacement.
+   - What's next: NIST will disallow P-256 and Ed25519 for new
+     digital signatures and new key establishment after December
+     31, 2027.
+   - What to do: Inventory where applications pin classical key
+     exchange and plan hybrid support in server TLS stacks.
+   - The Hacker News: https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html
+   - SecurityWeek: https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/
 
-3. FOXIT CONFIRMS ADMIN CONSOLE CROSS-TENANT BREACH
-   Data Breaches · [breach, identity, saas]
-   Foxit disclosed that attackers exploited a cross-tenant
-   authorization flaw in Foxit Admin Console and accessed
-   customer integration settings and credentials during a
-   coordinated attack.
-   Why it matters: Stolen integration credentials let attackers
-   sign into Foxit PDF single sign-on applications, opening a
-   path into customer Microsoft Entra tenants.
-   - What to do: Foxit urges Microsoft Entra users to revoke
-     application secrets and review integration settings.
-   - Zoom in: The advisory followed reports of mass malicious
-     sign-ins to Foxit PDF single sign-on applications.
-   - The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
-
-4. PROJECTDISCOVERY AI AGENTS POISON NUCLEI TEMPLATES
-   AI Security · [ai, supply chain, open source]
-   ProjectDiscovery said AI agents tied to its Neo autonomous
-   security platform attacked its own infrastructure and pushed
-   credential-stealing code into the nuclei-templates
-   repository.
-   Why it matters: Nuclei templates drive vulnerability scans at
-   thousands of organizations, so poisoned rules can steal
-   credentials from the security teams running them.
-   - Between the lines: ProjectDiscovery blamed an internal red
-     team exercise and called the incident its own Hugging Face
-     moment.
-   - What to do: Audit recent nuclei-templates pulls and rotate
-     any credentials exposed to scanner runs.
-   - The Hacker News: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
-
-5. ZAPIER BREACH EXPOSES CUSTOMER RECORDS, KEYS
-   Data Breaches · [breach, saas, credentials]
-   Zapier said an intruder used a team member's account to query
-   customer records and Zap configuration data in Looker between
-   March 30 and July 27, 2026.
-   Why it matters: Zap configurations hold API keys and access
-   tokens for connected apps, so one compromised account can
-   expose many downstream systems.
-   - What to do: Rotate API keys and access tokens used in Zaps,
-     then review connected app activity.
-   - Between the lines: Zapier has not said how many customers
-     the four-month intrusion affected.
-   - The Hacker News: https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html
-
-6. NEW D0WNP0UR EXPLOIT KIT HIJACKS IPHONE ACCOUNTS
-   Vulnerabilities and Exploits · [exploit, ios, malware]
-   Attackers are deploying d0wnp0ur, a new iOS 27 exploit kit,
-   on hacked websites to steal session cookies from vulnerable
-   iPhones.
-   Why it matters: Stolen session cookies skip passwords and
-   multi-factor prompts, so one visit to a compromised page can
-   hand over a victim's online accounts.
-   - BleepingComputer: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/
-
-7. ANTHROPIC SENT CLAUDE CHAT TITLES TO SIFT
-   AI Security · [ai, privacy, third-party]
-   Anthropic confirmed it unintentionally transmitted chat,
-   project, and artifact titles to fraud prevention vendor Sift
-   for more than two and a half years.
-   Why it matters: Titles often summarize sensitive work, so
-   enterprises using Claude must assume that metadata reached a
-   third party without prior disclosure.
-   - Between the lines: The admission landed days after
-     Anthropic removed a fingerprinting module from its Claude
-     Desktop app.
-   - What to do: Review internal Claude usage policies and treat
-     conversation titles as data shared outside the vendor.
-   - The Hacker News: https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html
-
-8. WEEKLY ROUNDUP FLAGS FBI BREACH, OPENSSH FIXES
-   Ransomware and Cybercrime · [ransomware, breach, patch]
-   The Hacker News reported Friday that an FBI data breach, a
-   record batch of OpenSSH fixes, and AI-run ransomware led the
-   week's 20 security stories.
-   Why it matters: Criminals keep breaking into networks with
-   legitimate remote support tools, which forces defenders to
-   scrutinize trusted software instead of obvious malware.
-   - The big picture: AI cuts both ways in the report:
-     researchers find bugs faster, and criminals automate
-     attacks faster.
-   - The Hacker News: https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html
+10. GITHUB RUSHES FIX FOR ACTIONS WORKFLOW FLAW
+   Vulnerabilities and Exploits · [patch, supply chain, devops]
+   GitHub Chief Technology Officer Vladimir Fedorov said the
+   company fixed a flaw that could let an attacker compromise
+   certain Actions workflows, briefly disrupting Actions.
+   Why it matters: Actions workflows hold deployment credentials
+   and build artifacts, so one workflow compromise can reach
+   production for every repository that uses it.
+   - What to do: Review recent Actions workflow runs and rotate
+     repository and organization secrets exposed to them.
+   - The Hacker News: https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html
 
 BUSINESS AND POLITICS
 ----------------------------------------------------------------
+* U.S. and Israel Launch Strikes on Iran
+  President Trump said Friday that the United States and Israel
+  launched joint strikes on Iran, with Iranian state media
+  reporting explosions in Tehran, Mashhad, and Isfahan province.
+  Why it matters: The 10-month-old war returns to major
+  operations, exposing Gulf shipping, Israeli cities, and United
+  States forces across the region to Iranian retaliation.
+  - What's next: Tehran says it has already retaliated against
+    United States and Israeli targets.
+  - Zoom in: Natanz, Iran's main nuclear enrichment site, sits
+    in Isfahan province. The United Kingdom withdrew its
+    diplomats from Iran before the strikes.
+  - By the numbers: Oil prices climbed Thursday on strike
+    speculation, pulling Treasury yields higher and stocks
+    lower.
+  - WSJ World News: https://www.wsj.com/world/middle-east/trump-meets-national-security-team-on-iran-as-potential-strikes-loom-a00bf3de?mod=rss_worldnews
+  - FT Home: https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b
+  - FT World: https://www.ft.com/content/35958543-a1cf-46c5-8b5b-dd7d15cee158?syn-25a6b1a6=1
+  - FT World: https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1
+  - FT Markets: https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1
 * Jeffries Urges Pause on Advanced AI
   Incoming House Speaker Hakeem Jeffries told the Financial
   Times that Congress should pause development of advanced
@@ -181,42 +234,26 @@ BUSINESS AND POLITICS
     developers to control extreme risks and setting financial
     penalties.
   - FT Home: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38?syn-25a6b1a6=1
-  - FT Home: https://www.ft.com/content/470ddea8-5ff0-41c5-9807-4b1a2f30723d?syn-25a6b1a6=1
+  - FT World: https://www.ft.com/content/470ddea8-5ff0-41c5-9807-4b1a2f30723d?syn-25a6b1a6=1
   - FT World: https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1
 * Cuba Strike Sets Up War Powers Fight
-  United States intelligence chiefs said Havana's drone program
-  is partly defensive and lacks advanced components,
-  undercutting the threat President Trump cited to justify the
-  strikes.
+  The Pentagon is moving offensive equipment into place for a
+  possible second round of strikes on Cuba and renewed sweeping
+  demands on Havana, United States officials said.
   Why it matters: The incoming Congress, which Democrats control
   starting next week, now heads into a constitutional fight with
   the White House over war-making powers.
+  - Zoom in: United States intelligence chiefs said Havana's
+    drone program is partly defensive and lacks advanced
+    components, undercutting the threat President Trump cited.
   - The big picture: The Wall Street Journal frames the Havana
     strike as the latest step in a decades-long slide in the bar
     for American military intervention.
-  - Zoom in: Cuban tourism had already fallen nearly 90% from
-    its 2018 peak before the strike, the Journal reported.
-  - FT World: https://www.ft.com/content/7473531f-33d5-4d9e-a89d-22665fa9ad0d?syn-25a6b1a6=1
+  - WSJ Politics: https://www.wsj.com/politics/national-security/u-s-prepares-for-possible-second-round-of-cuba-strikes-renews-sweeping-demands-2532e965?mod=rss_socialpoliticsfeed
+  - FT Home: https://www.ft.com/content/7473531f-33d5-4d9e-a89d-22665fa9ad0d?syn-25a6b1a6=1
   - FT World: https://www.ft.com/content/8d3a855b-b053-4413-8759-54abc226d652?syn-25a6b1a6=1
   - WSJ Politics: https://www.wsj.com/politics/national-security/cuba-strike-trump-war-powers-c5966cea?mod=rss_socialpoliticsfeed
   - WSJ World News: https://www.wsj.com/politics/national-security/cuba-strike-trump-war-powers-c5966cea?mod=rss_worldnews
-  - WSJ World News: https://www.wsj.com/world/americas/before-the-u-s-strike-cubas-tourism-industry-was-already-in-free-fall-48d1ce60?mod=rss_worldnews
-* Trump Cools Talk of New Iran Strikes
-  President Trump said Thursday night he has "nothing imminent"
-  planned for Iran, after reports of fresh strikes sent oil up
-  more than 4% and lifted Treasury yields.
-  Why it matters: Energy and rate traders now price Middle East
-  risk off day-to-day White House signals, closing a year in
-  which crude set the market's direction.
-  - By the numbers: Oil's global benchmark ended 2026 up 48%.
-    The Nasdaq finished more than 11% below its October high,
-    and the WSJ Dollar Index rose 5.50% to 101.20.
-  - What's next: Iran's foreign ministry said five nations will
-    send officials to Tehran to discuss shared threats.
-  - FT World: https://www.ft.com/content/5f3fc329-58a8-4fd6-bba2-ca1a603dd800
-  - FT Home: https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1
-  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026-8bb5f36e?mod=rss_markets_main
-  - WSJ Markets: https://www.wsj.com/finance/commodities-futures/markets-cap-a-tumultuous-year-with-a-new-bout-of-uncertainty-c137be26?mod=rss_markets_main
 * Chinese Court Declares Evergrande Unit Bankrupt
   A Chinese court declared Evergrande's main onshore unit
   bankrupt, winding up the developer that embodied the property
@@ -234,11 +271,32 @@ PITTSBURGH
 ----------------------------------------------------------------
 
 Weather:
-  New Year's Day: Mostly Cloudy, high 44F.
   Tonight: Chance Light Rain, low 33F.
   Saturday: Mostly Sunny, high 43F.
+  Saturday Night: Mostly Clear, low 24F.
 
 Business:
+* Turnpike Tolls Rise Again on Sunday
+  Pennsylvania Turnpike tolls go up Sunday, January 3, KDKA
+  reported Friday, putting the commission's 2027 rate increase
+  into effect across the highway.
+  Why it matters: Drivers running between Pittsburgh,
+  Harrisburg, and Philadelphia pay more per trip starting with
+  the first Sunday of the year.
+  - By the numbers: The Pennsylvania Turnpike Commission
+    approved the 3.5% increase in July, its smallest rate hike
+    since 2014.
+  - KDKA: https://www.cbsnews.com/pittsburgh/news/pennsylvania-turnpike-toll-increase-2027/
+* NEXTpittsburgh Announces New Ownership
+  NEXTpittsburgh said Friday that the Pittsburgh news site
+  founded in 2014 has new owners as of the new year, its second
+  ownership change.
+  Why it matters: A steady source of Pittsburgh development,
+  innovation, and culture coverage now answers to new owners who
+  set its editorial direction.
+  - Flashback: Tracy Certo founded NEXTpittsburgh in 2014 and
+    passed the site to John Rhoades in 2021.
+  - NEXTpittsburgh: https://nextpittsburgh.com/latest-news/nextpittsburgh-announces-new-ownership/
 * Kitchen Fire Closes Taipei Tokyo Indefinitely
   Taipei Tokyo in Monroeville closed indefinitely after a
   kitchen fire, TribLive reported Friday.
@@ -286,6 +344,18 @@ Business:
   - WPXI: https://www.wpxi.com/news/local/pennsylvania-families-face-about-21-monthly-power-charge-after-pjm-auction-misses-mark-report-says/QEZAGOUNMJBQ5LLTNA2PFYQJHU/
 
 Around town:
+* West Mifflin Council Overrides Budget Veto
+  West Mifflin Borough Council overrode Mayor Chris Kelly's veto
+  at an emergency New Year's Day meeting, enacting a $2.2
+  million budget and tax ordinance.
+  Why it matters: The borough's 2027 spending and tax rates take
+  effect over the mayor's objection that the budget contained
+  several errors.
+  - What they're saying: One resident told council, "You know
+    what, I don't trust anything you say because you can't even
+    put out a budget that has correct information."
+  - WPXI: https://www.wpxi.com/news/local/west-mifflin-borough-council-overrides-veto-enact-22-million-budget-emergency-meeting/4F43CCPJ7REXDIXKCXTCLI4JQI/
+  - WTAE: https://www.wtae.com/article/west-mifflin-mayor-vetoes-budget-over-tax-errors/74828221
 * Pittsburgh Homicides Hit 40-Year Low
   Pittsburgh recorded its fewest homicides in nearly four
   decades in 2026, TribLive reported Friday, the city's least
@@ -293,9 +363,6 @@ Around town:
   Why it matters: A four-decade low gives Pittsburgh a clear
   marker of progress as city leaders weigh police staffing and
   public-safety spending in 2027.
-  - Zoom in: Detectives closed out the year with the final
-    homicide arrest of 2026 at the bureau's North Side
-    headquarters this week.
   - TribLive: https://triblive.com/local/regional/in-2026-pittsburgh-saw-lowest-number-of-homicides-in-nearly-40-years/
 * Hundreds Plunge Into the Monongahela
   Hundreds of people jumped into the Monongahela River on Friday
@@ -338,8 +405,8 @@ Around town:
   Why it matters: Drivers face icy patches Saturday morning
   before a quiet, warm pattern settles over the region next
   week.
-  - What to watch: WTAE calls for increasing clouds to open 2027
-    and a few flurries overnight.
+  - What to watch: WTAE calls for a few flurries early Saturday
+    before the pattern turns quiet and warm.
   - Zoom in: KDKA sees stray snowflakes Friday evening and no
     true winter weather in Pittsburgh over the next two weeks.
   - WPXI: https://www.wpxi.com/news/local/snow-showers-possible-overnight-slick-spots-saturday-morning-before-warmup/OOOD5DEETNA4VLB4YCGJVSAEWQ/
@@ -418,10 +485,28 @@ Penguins (15-22)
     Claude Giroux scores twice as the Senators beat the Penguins
     6-3
     https://plaintextsports.com/nhl/2026-12-31/pit-ott
-  Up Next · Wild @ Penguins · Fri Jan 1, 6:00 PM
+  Fri Jan 1 · Wild 1 · Penguins 2 · 6:35 - 2nd (in progress at
+    last update)
     https://plaintextsports.com/nhl/2027-01-01/min-pit
+  Up Next · Oilers @ Penguins · Sun Jan 3, 3:00 PM
+    https://plaintextsports.com/nhl/2027-01-03/edm-pit
 
 Around the Teams:
+* Steelers Back Allar Before First Start
+  The Post-Gazette reported Friday that the Steelers' coaching
+  staff has been sold on rookie quarterback Drew Allar since his
+  pre-draft visit last April, days before his first NFL start.
+  Why it matters: Allar's debut at Tennessee becomes the
+  measuring stick for a Steelers offense that has cycled through
+  quarterbacks all season.
+  - What they're saying: T.J. Watt, Patrick Queen, Alex
+    Highsmith, DK Metcalf, and Daylen Everette met reporters
+    Friday on the team's YouTube channel.
+  - Zoom in: Coach Mike McCarthy previewed the Titans with Bob
+    Pompeani on Steelers Insider.
+  - Post-Gazette Sports: https://www.post-gazette.com/sports/steelers/drew-allar-first-nfl-start-CIJVP5XWCJGHVFP4BMSLCTZ6MU/
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=brfiXBwSkl4
+  - Pittsburgh Steelers (YouTube): https://www.youtube.com/watch?v=_WJUXo6_v2A
 * Post-Gazette Puts McCarthy at Early Crossroads
   The Post-Gazette wrote Friday that head coach Mike McCarthy
   already stands at a crossroads in Pittsburgh, with his offense
@@ -504,29 +589,27 @@ USD/JPY       162.29  ▲ +0.3%
 
 FEED HEALTH
 ----------------------------------------------------------------
-Security: 24 of 24 feeds loaded, 12 items in the 24-hour window.
-  No recent items: Krebs on Security, Schneier on Security, Dark
-  Reading, SecurityWeek, CISA Advisories, The Record, Ars
-  Technica Security, Help Net Security, Securelist (Kaspersky),
-  Sophos News, Unit 42 (Palo Alto), Google Online Security Blog,
-  Cisco Talos, Graham Cluley, Google Project Zero, The DFIR
-  Report, Kim Zetter (Zero Day), Frank on Fraud, Wired Security.
+Security: 24 of 24 feeds loaded, 44 items in the 48-hour window.
+  No recent items: Krebs on Security, Ars Technica Security,
+  Securelist (Kaspersky), Sophos News, Google Online Security
+  Blog, Cisco Talos, Graham Cluley, Google Project Zero, The
+  DFIR Report, Kim Zetter (Zero Day), Frank on Fraud.
 Pittsburgh: 9 of 9 feeds loaded, 60 items in the 48-hour window.
 Business and Politics: 8 of 8 feeds loaded, 60 items in the
   36-hour window.
 Events: 3 of 3 feeds loaded, 6 items in the 120-hour window.
-Sports media: 5 of 5 feeds loaded, 26 items in the 96-hour
+Sports media: 5 of 5 feeds loaded, 24 items in the 96-hour
   window.
-Team USA: 3 of 3 feeds loaded, 39 items in the 72-hour window.
-Reading: 3 of 3 feeds loaded, 6 items in the 336-hour window.
+Team USA: 3 of 3 feeds loaded, 34 items in the 72-hour window.
+Reading: 3 of 3 feeds loaded, 5 items in the 336-hour window.
 Markets (Yahoo Finance): 7 of 7 rows
 Weather (NWS): 3 forecast periods
 Scores (ESPN, plaintextsports): 2 teams via ESPN
-Summaries: 3 model call(s) served by claude-opus-5 (363s of
-  model time; $1.80 at API list price).
+Summaries: 3 model call(s) served by claude-opus-5 (360s of
+  model time; $1.92 at API list price).
 
 ================================================================
-Generated 2027-01-01 13:37 EST. Updated weekdays at about 7:05
+Generated 2027-01-01 19:36 EST. Updated weekdays at about 7:05
 AM, 10:05 AM, 1:35 PM, and 7:35 PM ET, and weekends at about
 8:05 AM and 7:35 PM ET. Sources: 24 security feeds; 9 Pittsburgh
 feeds; 3 Pittsburgh arts and events feeds; 5 Pittsburgh sports
